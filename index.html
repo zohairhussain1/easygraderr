@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m={"/about-us":"/about-us/","/contact-us":"/contact-us/","/privacy-policy":"/privacy-policy/","/terms-and-conditions":"/terms-and-conditions/"};var h=window.location.hash||"";if(h.indexOf("#/")!==0)return;var route=h.slice(1).replace(/\/$/,"");var target=m[route]||"/";if(window.location.pathname!==target){window.location.replace(target);}else{history.replaceState(null,"",window.location.pathname+window.location.search);}})();</script><meta name="description" content="Use the free Easy Grader (EZ Grader) to check test scores. Enter total questions and wrong answers to calculate percentages and grade results easily online.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easygraderr.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta property="og:title" content="Easy Grader (EZ Grader) | Grade Calculator To Check Test Scores">
+<meta property="og:description" content="Use the free Easy Grader (EZ Grader) to check test scores. Enter total questions and wrong answers to calculate percentages and grade results easily online.">
+<meta property="og:url" content="https://easygraderr.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Easy Grader (EZ Grader) | Grade Calculator To Check Test Scores">
+<meta name="twitter:description" content="Use the free Easy Grader (EZ Grader) to check test scores. Enter total questions and wrong answers to calculate percentages and grade results easily online.">
+<link rel="icon" href="data:,">
+<title>Easy Grader (EZ Grader) | Grade Calculator To Check Test Scores</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"EasyGraderr","url":"https://easygraderr.com/"},
+{"@type":"Organization","name":"EasyGraderr","url":"https://easygraderr.com/","email":"info@easygraderr.com","contactPoint":{"@type":"ContactPoint","email":"info@easygraderr.com","contactType":"customer support"}},
+{"@type":"WebApplication","name":"Easy Grader (EZ Grader)","url":"https://easygraderr.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Use the free Easy Grader (EZ Grader) to check test scores. Enter total questions and wrong answers to calculate percentages and grade results easily online."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I Use Easy Grader on My Phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can open the Easy (EZ) Grader online calculator on a smartphone, tablet, or computer. You only need a compatible web browser and an internet connection."}},
+{"@type":"Question","name":"Is Easy Grader Free to Use?","acceptedAnswer":{"@type":"Answer","text":"Yes, Easy (EZ) Grader is completely free to use on our website. You can calculate test scores without paying any fees or creating an account."}},
+{"@type":"Question","name":"Can Easy Grader Calculate Weighted Grades?","acceptedAnswer":{"@type":"Answer","text":"The basic Easy (EZ) Grader calculates test percentages from the total number of questions and wrong answers. It does not calculate weighted grades unless this feature is available. For weighted scores, use a separate weighted grade calculator."}},
+{"@type":"Question","name":"Can Easy Grader Calculate Scores with Decimal Percentages?","acceptedAnswer":{"@type":"Answer","text":"Yes, the percentage result can include decimal places when the calculator supports decimal precision. For example, a test score can appear as 87.5% instead of a rounded whole number."}},
+{"@type":"Question","name":"Does Easy Grader Save Student Results?","acceptedAnswer":{"@type":"Answer","text":"No, it does not automatically save student results. Record the scores separately if you need them later."}},
+{"@type":"Question","name":"Can I Use EZ Grader for True or False Tests?","acceptedAnswer":{"@type":"Answer","text":"Yes, the calculator only needs the total number of questions and the number of wrong answers. It works for true or false, multiple-choice, and short-answer tests when all questions have equal marks."}},
+{"@type":"Question","name":"What Is a Good Test Score?","acceptedAnswer":{"@type":"Answer","text":"A good test score depends on your school's grading scale and the difficulty of the exam. Many schools consider 70% or higher a passing score, but the exact passing mark can vary. You should check your school's grading rules for the correct result."}}
+]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1512; --surface:#16211d; --surface-2:#1d2b26; --ink:#e8f0ec; --muted:#9db3aa;
+    --line:#2c3d36; --teal:#2fbf9f; --teal-dark:#7fe3c8; --teal-soft:#173b31;
+    --amber:#f2a93b; --amber-soft:#3a2c12; --red:#ff8a7a; --red-soft:#3d1f1b; --green-soft:#173325;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+@media (prefers-color-scheme: dark){.logo-mark{color:#06231c}}
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+@media (prefers-color-scheme: dark){.result{background:#0f2c24;color:#e8f0ec}}
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#06231c}}
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.pill{color:var(--teal)}}
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+@media (prefers-color-scheme: dark){.checklist li::before{color:var(--teal)}}
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.article strong,.prose strong,.callout strong,.miss-box strong{color:var(--teal)}}
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.site-nav a.active{color:var(--teal)}}
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+@media (prefers-color-scheme: dark){.calc-out{background:#0f2c24;color:#e8f0ec}}
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body data-page="home">
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" data-route-link="home" class="active" aria-current="page">Home</a>
+        <a href="/about-us/" data-route-link="about-us">About Us</a>
+        <a href="/contact-us/" data-route-link="contact-us">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<div class="wrap home-view">
+  <header class="hero">
+    <h1>Free Easy Grader: <span class="hl">EZ Grader</span> To Calculate Test Scores Online</h1>
+    <p class="lede">Use the free Easy Grader (EZ Grader) to calculate test scores in seconds. Enter the total number of questions and the number of wrong answers to get the percentage and check student grades easily.</p>
+    <div class="badges" aria-label="Highlights">
+      <span class="badge"><strong>100% Free</strong> · No Pro</span>
+      <span class="badge">No account, no sign-up</span>
+      <span class="badge">Nothing is uploaded. Grades stay in your browser</span>
+      <span class="badge">Print &amp; CSV free</span>
+    </div>
+  </header>
+
+  <section id="grader">
+    <div class="grid-2">
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Grader mode">
+          <button class="tab" id="tab-q" role="tab" aria-selected="true">Questions &amp; Wrong</button>
+          <button class="tab" id="tab-m" role="tab" aria-selected="false">Obtained / Total Marks</button>
+        </div>
+
+        <div id="mode-q">
+          <div class="field">
+            <label for="q-total">Total questions</label>
+            <div class="stepper">
+              <button class="step-btn" data-step-target="q-total" data-step="-1" aria-label="Decrease total questions">−</button>
+              <input type="number" id="q-total" value="20" min="1" max="1000" step="1" inputmode="numeric">
+              <button class="step-btn" data-step-target="q-total" data-step="1" aria-label="Increase total questions">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-wrong">Wrong answers <span class="muted">(use +½ for half points)</span></label>
+            <div class="stepper">
+              <button class="step-btn" data-step-target="q-wrong" data-step="-0.5" aria-label="Decrease wrong answers by half">−</button>
+              <input type="number" id="q-wrong" value="2" min="0" step="0.5" inputmode="decimal">
+              <button class="step-btn" data-step-target="q-wrong" data-step="0.5" aria-label="Increase wrong answers by half">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mode-m" class="hidden">
+          <div class="field-row">
+            <div class="field">
+              <label for="m-obtained">Marks obtained</label>
+              <input type="number" id="m-obtained" value="43" min="0" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="m-total">Total marks</label>
+              <input type="number" id="m-total" value="50" min="1" step="1" inputmode="decimal">
+            </div>
+          </div>
+          <p class="small muted">The mode no other EZ Grader offers. It is perfect for essays, labs and any test scored in marks instead of question counts.</p>
+        </div>
+
+        <div class="field-row stack-mobile" style="margin-top:14px">
+          <div class="field">
+            <label for="scale-select">Grade scale</label>
+            <select id="scale-select">
+              <option value="us-plus">US Plus / Minus (default)</option>
+              <option value="us-10">US 10-Point (A 90, B 80…)</option>
+              <option value="us-7">US 7-Point (stricter)</option>
+              <option value="uk-alevel">UK A-Level (A*–U)</option>
+              <option value="ca-uni">Canada University (Ontario)</option>
+              <option value="au-85">Australia 85-Scale (HD/D/C/P)</option>
+              <option value="custom">Custom cutoffs…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="decimals">Decimals shown</label>
+            <select id="decimals">
+              <option value="0">0: 90%</option>
+              <option value="1" selected>1: 90.0%</option>
+              <option value="2">2: 90.00%</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="custom-box" class="hidden">
+          <p class="small" style="font-weight:500;margin-bottom:8px">Your school's cutoffs: minimum % for each grade</p>
+          <div class="field-row">
+            <div class="field"><label for="c-a">A at ≥ %</label><input type="number" id="c-a" value="90" min="1" max="100"></div>
+            <div class="field"><label for="c-b">B at ≥ %</label><input type="number" id="c-b" value="80" min="1" max="100"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="c-c">C at ≥ %</label><input type="number" id="c-c" value="70" min="1" max="100"></div>
+            <div class="field"><label for="c-d">D at ≥ %</label><input type="number" id="c-d" value="60" min="1" max="100"></div>
+          </div>
+        </div>
+
+        <div class="btn-row no-print">
+          <button class="btn primary" id="btn-copy-result">Copy result</button>
+          <button class="btn" id="btn-reset">Reset</button>
+        </div>
+        <p class="small muted keyboard-hint" style="margin-top:12px">Keyboard: <span class="mono">↑ ↓</span> adjust wrong answers · <span class="mono">Q</span> +1 question · <span class="mono">W</span> +1 wrong · <span class="mono">E</span> +½ wrong · <span class="mono">R</span> reset. Letter grade is taken from the exact percentage, before rounding.</p>
+      </div>
+
+      <div>
+        <div class="result" aria-live="polite">
+          <div class="big">
+            <div>
+              <div class="small" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75">Your score</div>
+              <div class="pct" id="r-pct">90.0%</div>
+            </div>
+            <div class="letter" id="r-letter">A−</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k" id="r-k1">Correct</div><div class="v" id="r-correct">18 / 20</div></div>
+            <div class="stat"><div class="k">Grade points</div><div class="v" id="r-gpa">3.7</div></div>
+            <div class="stat"><div class="k">Scale</div><div class="v" id="r-scale" style="font-size:.92rem;font-family:inherit;font-weight:500">US +/−</div></div>
+          </div>
+          <p class="verdict" id="r-verdict"></p>
+          <div class="error" id="r-error"></div>
+        </div>
+        <div class="miss-box" id="miss-box" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chart-sec">
+    <div class="sec-head">
+      <h2 id="chart">Full grading chart</h2>
+      <p id="chart-sub">Every possible score for a 20-question test on the US Plus/Minus scale. Your current row is highlighted.</p>
+    </div>
+    <div class="table-wrap chart-scroll">
+      <table aria-label="Grading chart">
+        <thead><tr><th class="num" id="th-wrong">Wrong</th><th class="num" id="th-correct">Correct</th><th class="num">Percentage</th><th>Grade</th><th class="num">Points</th></tr></thead>
+        <tbody id="chart-body"></tbody>
+      </table>
+    </div>
+    <div class="btn-row no-print">
+      <button class="btn primary" id="btn-copy-chart">Copy chart</button>
+      <button class="btn" id="btn-csv">Download CSV</button>
+    </div>
+    <p class="small muted" style="margin-top:10px">Tip: use your browser's Print (Ctrl/Cmd + P) to print the chart. The print layout shows the chart only.</p>
+    <p class="small muted" style="margin-top:10px">Free printable charts are the feature other graders lock behind a $2.99 Pro plan. Here they are free for any test length and any scale.</p>
+  </section>
+</div>
+
+<div class="wrap home-view">
+  <section id="bulk">
+    <div class="sec-head">
+      <h2>Bulk Checker</h2>
+      <p>Check a whole set of papers at once. Enter one wrong count per line. No names needed. It uses the grade scale selected in the grader above, and gives you the average, median and grade distribution for the set.</p>
+    </div>
+    <div class="card tool">
+      <div class="field-row stack-mobile">
+        <div class="field"><label for="b-total">Total questions</label><input type="number" id="b-total" value="20" min="1" max="1000"></div>
+        <div class="field" style="display:flex;align-items:end"><button class="btn primary" id="b-run" style="width:100%">Check all grades</button></div>
+      </div>
+      <div class="field"><label for="b-list">Wrong counts (one per line)</label><textarea id="b-list" style="min-height:130px">1
+3
+0
+5
+2
+4
+7</textarea></div>
+      <div class="out hidden" id="b-stats"></div>
+      <div class="table-wrap hidden" id="b-wrap" style="margin-top:12px">
+        <table aria-label="Bulk checking results">
+          <thead><tr><th>#</th><th class="num">Wrong</th><th class="num">Correct</th><th class="num">%</th><th>Grade</th></tr></thead>
+          <tbody id="b-body"></tbody>
+        </table>
+      </div>
+      <div class="btn-row hidden" id="b-actions">
+        <button class="btn" id="b-csv">Download CSV</button>
+        <button class="btn" id="b-copy">Copy results</button>
+      </div>
+    </div>
+  </section>
+
+
+<section id="guide" class="article">
+    <p>Do you spend too much time checking test papers and calculating student scores? Grading a full class can be tiring, especially when you have to count wrong answers and work out percentages for every student. A small calculation mistake can also affect the final result.</p>
+    <p>The EZ Grader calculator makes this task easier by doing the math for you. The Easy Grader helps you check scores for short quizzes and 100-question exams without using formulas or mental math. We’ll show you how to use our tool and calculate test grades step by step.</p>
+
+    <nav class="toc" aria-label="Table of contents">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#what-is-easy-grader">What Is an Easy Grader (EZ Grader)</a></li>
+        <li><a href="#how-ez-grader-works">How Does the Easy (EZ) Grader Work?</a></li>
+        <li><a href="#how-to-use-ez-grader">How to Use the EZ Grader Online Calculator</a></li>
+        <li><a href="#easy-grader-formula">Easy Grader Formula to Calculate Test Scores</a></li>
+        <li><a href="#ez-grader-example">EZ Grader Calculation Example</a></li>
+        <li><a href="#key-features">Key Features of the Easy Grader</a></li>
+        <li><a href="#chart-20-questions">Easy Grader Chart for a 20-Question Quiz</a></li>
+        <li><a href="#who-can-use">Who Can Use an Easy Grader?</a></li>
+        <li><a href="#grade-levels">Easy Grader for Different Grade Levels</a></li>
+        <li><a href="#examples">How to Calculate Test Scores: Examples</a></li>
+        <li><a href="#how-many-wrong">How Many Wrong Answers Can a Student Afford?</a></li>
+        <li><a href="#ez-grader-vs-manual">Easy Grader vs. Manual Test Scoring</a></li>
+        <li><a href="#letter-grade-scale">Common Letter Grade Scale for Test Scores</a></li>
+        <li><a href="#final-grade">How Different Assignments Shape Your Final Grade</a></li>
+        <li><a href="#partial-marks">How Partial Marks Change Your Test Percentage</a></li>
+        <li><a href="#grading-curve">How Can You Use Easy (EZ) Grader with a Grading Curve?</a></li>
+        <li><a href="#common-mistakes">Common Easy Grader Mistakes to Avoid</a></li>
+        <li><a href="#tips">Tips for Getting Accurate Results with Easy Grader</a></li>
+        <li><a href="#pros-and-cons">Pros and Cons of the EZ Grader</a></li>
+        <li><a href="#faq">Frequently Asked Questions</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="what-is-easy-grader">What Is an Easy Grader (EZ Grader)</h2>
+    <p>An Easy Grader (EZ) Calculator is an online tool that helps teachers quickly calculate student grades and test scores. You only need to enter the total number of test questions and the number of incorrect answers. The grading calculator uses this information to find correct answers, calculate the score percentage, and show the final grade.</p>
+    <p>Teachers can use an EZ grader for quizzes, class tests, grade assessments, and exams from 1st to 4th grade, middle school, and high school. It reduces manual calculations, saves time, and helps avoid common calculation errors. You can access it on a phone, tablet, or computer to check student results without calculating each score by hand.</p>
+
+    <h2 id="how-ez-grader-works">How Does the Easy (EZ) Grader Work?</h2>
+    <p>The EZ Grader uses the number of questions and the number of mistakes that a student makes to determine a student’s score on a test. To calculate percentages, it takes two steps:</p>
+    <ul>
+      <li><strong>Correct Answers</strong>: The easy grade calculator takes the wrong answers away from the total number of questions to find how many answers are correct.</li>
+      <li><strong>Percentage Score</strong>: It divides the number of correct answers by the number of questions and then multiplies the answer by 100 to give the percentage.</li>
+    </ul>
+
+    <h2 id="how-to-use-ez-grader">How to Use the EZ Grader Online Calculator</h2>
+    <p>Manual grading is time-consuming, particularly for large classes. The online EZ Grader takes seconds to grade students. Here are the steps to follow:</p>
+    <h3>Step 2: Add the Total Test Questions</h3>
+    <p>List the number of questions on your test. For example, you can have 20 questions on your quiz and 100 questions on your final exam.</p>
+    <h3>Step 2: Insert Wrong or Blank Answer</h3>
+    <p>Record the number of questions the student got wrong in the wrong answers box. If your marking scheme considers blank answers to be wrong, then fill them in.</p>
+    <h3>Step 3: View the Easy Grader Chart</h3>
+    <p>Enter the two numbers and verify them on the screen. The <a href="#chart">chart</a> shows the percentage of the score that is given for wrong answers.</p>
+    <h3>Step 4: Record Student Grades</h3>
+    <p>Update the gradebook or report sheet with the results. Repeat the process for each student’s paper to check to see that the whole class is correct.</p>
+
+    <h2 id="easy-grader-formula">Easy Grader Formula to Calculate Test Scores</h2>
+    <p>The test grade calculator uses a basic formula to calculate the percentage. It first finds the number of correct answers. Then, it divides the correct answers by the total questions and multiplies the result by 100 to get the final percentage.</p>
+    <ul>
+      <li><strong>Correct Answers</strong> = Total Questions − Wrong Answers</li>
+      <li><strong>Percentage</strong> = (Correct Answers ÷ Total Questions) × 100</li>
+    </ul>
+
+    <h2 id="ez-grader-example">EZ Grader Calculation Example</h2>
+    <p>Suppose your test has 40 questions, and a student gets 5 answers wrong.</p>
+    <div class="table-wrap">
+      <table aria-label="EZ Grader calculation example">
+        <thead><tr><th>Test Details</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Total Questions</td><td class="num">40</td></tr>
+          <tr><td>Wrong Answers</td><td class="num">5</td></tr>
+          <tr><td>Correct Answers</td><td class="num">35</td></tr>
+          <tr><td>Percentage Score</td><td class="num">87.5%</td></tr>
+          <tr><td>Letter Grade</td><td>Depends on your grading scale</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The student answers 35 out of 40 questions correctly. The final percentage is 87.5%. The letter grade depends on the <a href="#letter-grade-scale">grading scale</a> used by your school. The EZ Grader calculator completes this calculation for you in seconds.</p>
+
+    <h2 id="key-features">Key Features of the Easy Grader</h2>
+    <p>The EZ calculator has numerous features to assist in checking test scores. Calculate percentages, view grades and save time marking papers.</p>
+    <h3>1. Calculate Test Scores Quickly</h3>
+    <p>Type in the total number of questions and incorrect answers to find the answer. The easy grade calculator calculates the percentage in seconds. It’s not necessary to work out each score manually.</p>
+    <h3>2. Automatic Percentage Conversion</h3>
+    <p>The EZ online calculator grades wrong answers as a percentage. It is easy to see at a glance how many marks a student has achieved. This simplifies the scoring of tests.</p>
+    <h3>3. Simple Grading Chart</h3>
+    <p>The <a href="#chart">grading chart</a> shows percentages for various numbers of incorrect answers. It is useful for teachers to compare test results and to review student performance. This eliminates the need for the separate computation of each score.</p>
+    <h3>4. Easy-to-Use Interface</h3>
+    <p>A clear layout allows teachers to easily grade. Fill in the total number of questions and incorrect answers in the appropriate boxes. This easy grade calculator doesn’t require any complex configurations.</p>
+    <h3>5. Multiple Device Access</h3>
+    <p>The online EZ Grader is compatible with phones, tablets and computers. It can be opened by teachers in a web browser, without requiring any separate app. It is convenient to check the score in the classroom or at home.</p>
+    <h3>6. Can Support Different Test Sizes</h3>
+    <p>The calculator can be used for quizzes or longer exams. Write the number of questions in each test. This grade percentage calculator works out the percentage on the basis of the information given.</p>
+    <h3>7. No Manual Math Required</h3>
+    <p>The automatic calculations eliminate the need for a separate calculator and memorising grading formulas. This will save time when marking several papers. It also minimises errors when manually repeating calculations.</p>
+    <h3>8. Free and Easy Online Access</h3>
+    <p>If there is no cost to access, teachers can use the Easy Grader or EZ Grader without purchasing grading software. No separate installation is required for the calculator.</p>
+
+    <h2 id="chart-20-questions">Easy Grader Chart for a 20-Question Quiz</h2>
+    <p>The Easy Grader chart shows how wrong answers affect your final test score. It lists the correct answers, percentage, and letter grade for each result. You can use this chart to check a student’s marks quickly.</p>
+    <div class="table-wrap">
+      <table aria-label="Easy Grader chart for a 20-question quiz">
+        <thead><tr><th class="num">Questions Wrong</th><th class="num">Questions Correct</th><th class="num">Percentage</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">20</td><td class="num">100%</td></tr>
+          <tr><td class="num">1</td><td class="num">19</td><td class="num">95%</td></tr>
+          <tr><td class="num">2</td><td class="num">18</td><td class="num">90%</td></tr>
+          <tr><td class="num">3</td><td class="num">17</td><td class="num">85%</td></tr>
+          <tr><td class="num">4</td><td class="num">16</td><td class="num">80%</td></tr>
+          <tr><td class="num">5</td><td class="num">15</td><td class="num">75%</td></tr>
+          <tr><td class="num">6</td><td class="num">14</td><td class="num">70%</td></tr>
+          <tr><td class="num">7</td><td class="num">13</td><td class="num">65%</td></tr>
+          <tr><td class="num">8</td><td class="num">12</td><td class="num">60%</td></tr>
+          <tr><td class="num">9</td><td class="num">11</td><td class="num">55%</td></tr>
+          <tr><td class="num">10</td><td class="num">10</td><td class="num">50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Note:</strong> Letter grades can vary between schools. Check your school’s grading scale before assigning a letter grade.</p>
+
+    <h2 id="who-can-use">Who Can Use an Easy Grader?</h2>
+    <p>An Easy (EZ) Grader calculator is useful for anyone who needs to check test results. Teachers, students, tutors, and parents can use it for different grading tasks.</p>
+    <h3>Teachers</h3>
+    <p>Teachers can use the EZ Grader to check quizzes, class tests, and exams. Enter the total number of questions and the number of wrong answers to find the percentage. It can make grading easier when you have many papers to check.</p>
+    <h3>Students</h3>
+    <p>You can use an Easy (EZ) Grader calculator to estimate your test score after an exam. Enter the total number of questions and your incorrect answers. The result helps you understand your performance before receiving your official grade.</p>
+    <h3>Tutors</h3>
+    <p>Tutors can use the calculator to check practice tests and student assessments. It helps them spend less time on calculations. They can use that time to explain mistakes and help students improve.</p>
+    <h3>Parents</h3>
+    <p>Parents can use an EZ Grader online tool to check homework, quizzes, and practice tests. You do not need special grading skills to use it. The percentage result helps you follow your child’s progress.</p>
+
+    <h2 id="grade-levels">Easy Grader for Different Grade Levels</h2>
+    <p>Younger students usually take short quizzes with 5 to 20 questions, so each wrong answer has a big effect on the score. On a 10-question quiz, one mistake lowers the percentage by 10 points. Middle school and high school tests often have 30 to 100 questions, so each mistake has a smaller effect. The same calculator works for every level, but the meaning of a single mistake changes with the length of the test.</p>
+
+    <h2 id="examples">How to Calculate Test Scores: Examples</h2>
+    <p>You can use the Easy (EZ) Grader calculator for tests with different numbers of questions. These examples show how the same calculation works for short and long exams.</p>
+    <h3>Example 1: 20-Question Quiz</h3>
+    <ul class="example-points"><li>Total questions: 20</li><li>Wrong answers: 2</li><li>Correct answers: 18</li><li>Percentage: 90%</li></ul>
+    <h3>Example 2: 50-Question Test</h3>
+    <ul class="example-points"><li>Total questions: 50</li><li>Wrong answers: 7</li><li>Correct answers: 43</li><li>Percentage: 86%</li></ul>
+    <h3>Example 3: 100-Question Exam</h3>
+    <ul class="example-points"><li>Total questions: 100</li><li>Wrong answers: 14</li><li>Correct answers: 86</li><li>Percentage: 86%</li></ul>
+    <p>These examples show how you can get the same percentage from tests with different question totals. For example, 7 wrong answers out of 50 and 14 wrong answers out of 100 both give you 86%. Your final letter grade depends on the grading scale used by your school.</p>
+    <h3>Popular Scores: “X Out of Y”</h3>
+    <p>The lookups people search for every day, on the US Plus/Minus scale:</p>
+    <div class="table-wrap">
+      <table aria-label="Popular scores">
+        <thead><tr><th>Score</th><th class="num">Percentage</th><th>Grade</th></tr></thead>
+        <tbody id="xy-body"></tbody>
+      </table>
+    </div>
+
+    <h2 id="how-many-wrong">How Many Wrong Answers Can a Student Afford?</h2>
+    <p>Sometimes you need to work backwards. A student may ask how many questions they can miss and still earn a certain grade. You can find the answer with a simple formula.</p>
+    <div class="formula" style="margin-bottom:14px">Maximum Wrong Answers = Total Questions × (1 − Target Percentage ÷ 100)</div>
+    <p>For example, on a 40-question test, a student who wants 90% can miss 40 × 0.10 = 4 questions. To score at least 80%, the student can miss 8. If the result has a decimal, round down to a whole number. On a 25-question quiz, a 90% target gives 25 × 0.10 = 2.5, so the student can miss only 2 questions.</p>
+
+    <h2 id="ez-grader-vs-manual">Easy Grader vs. Manual Test Scoring</h2>
+    <p>You can calculate test scores by hand or use an Easy (EZ) Grader calculator. Both methods can help you find percentages, but the calculator reduces the amount of manual work.</p>
+    <div class="table-wrap">
+      <table class="vs-table" aria-label="Easy Grader vs manual test scoring">
+        <thead><tr><th>Feature</th><th>EZ Grader Calculator</th><th>Manual Grading</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Speed</strong></td><td>Calculates scores quickly</td><td>Requires manual calculations</td></tr>
+          <tr><td><strong>Accuracy</strong></td><td>Calculates based on your inputs</td><td>Mistakes can happen during calculations</td></tr>
+          <tr><td><strong>Convenience</strong></td><td>Easy to use on a device</td><td>Requires a calculator or formula</td></tr>
+          <tr><td><strong>Grade Checking</strong></td><td>Helps you check different scores</td><td>Requires separate calculations</td></tr>
+          <tr><td><strong>Cost</strong></td><td>Free to use, if offered by the tool</td><td>No extra cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>When you have 30 or more papers, manual calculations can take extra time. The Easy (EZ) Grader online calculator helps you check each student’s percentage with fewer steps. You still need to enter the correct details and follow your school’s grading rules.</p>
+
+    <h2 id="letter-grade-scale">Common Letter Grade Scale for Test Scores</h2>
+    <p>A percentage tells you how many marks a student earned. You can use a grading scale to turn that percentage into a letter grade. Here is one common grading example.</p>
+    <div class="table-wrap">
+      <table class="grade-table" aria-label="Common letter grade scale">
+        <thead><tr><th>Percentage</th><th>Letter Grade</th><th class="num">GPA Points</th><th>Performance</th></tr></thead>
+        <tbody>
+          <tr><td class="num">97%–100%</td><td><span class="pill">A+</span></td><td class="num">4.0</td><td>Outstanding</td></tr>
+          <tr><td class="num">93%–96%</td><td><span class="pill">A</span></td><td class="num">4.0</td><td>Excellent</td></tr>
+          <tr><td class="num">90%–92%</td><td><span class="pill">A-</span></td><td class="num">3.7</td><td>Excellent</td></tr>
+          <tr><td class="num">87%–89%</td><td><span class="pill">B+</span></td><td class="num">3.3</td><td>Very Good</td></tr>
+          <tr><td class="num">83%–86%</td><td><span class="pill">B</span></td><td class="num">3.0</td><td>Good</td></tr>
+          <tr><td class="num">80%–82%</td><td><span class="pill">B-</span></td><td class="num">2.7</td><td>Good</td></tr>
+          <tr><td class="num">77%–79%</td><td><span class="pill">C+</span></td><td class="num">2.3</td><td>Satisfactory</td></tr>
+          <tr><td class="num">73%–76%</td><td><span class="pill">C</span></td><td class="num">2.0</td><td>Average</td></tr>
+          <tr><td class="num">70%–72%</td><td><span class="pill">C-</span></td><td class="num">1.7</td><td>Average</td></tr>
+          <tr><td class="num">60%–69%</td><td><span class="pill">D</span></td><td class="num">1.0</td><td>Below Average</td></tr>
+          <tr><td class="num">Below 60%</td><td><span class="pill">F</span></td><td class="num">0.0</td><td>Failing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Note:</strong> Your school may follow a different grading system. Use the percentage from the Easy Grader calculator and match it with your school’s rules. Do not assume that every school uses the same letter grade or GPA scale.</p>
+
+    <h2 id="final-grade">How Different Assignments Shape Your Final Grade</h2>
+    <p>Your final course grade depends on more than one test score. Teachers often give different marks to homework, quizzes, class tests, and final exams. Each task can have a different value in your overall result.</p>
+    <p>For example, your course may follow this grading plan:</p>
+    <ul class="example-points"><li>Homework: 30%</li><li>Class Tests: 40%</li><li>Final Exam: 30%</li></ul>
+    <p>A high score in one task can help balance a lower score in another. You can use a <span>weighted grade calculator</span> to understand how these marks affect your final average. The Easy (EZ) Grader helps you calculate individual test percentages. An <span>average grade calculator</span> also helps you check your overall academic performance.</p>
+
+    <h2 id="partial-marks">How Partial Marks Change Your Test Percentage</h2>
+    <p>Teachers sometimes give students partial marks for answers that are not fully correct. These marks also count toward the final test score, so it is important to calculate them correctly.</p>
+    <ul>
+      <li><strong>Partial Marks:</strong> Some teachers award partial marks when a student gives an incomplete but partly correct answer. For example, a student can earn 2.5 out of 3 marks.</li>
+      <li><strong>Basic Easy Grader Formula:</strong> The basic Easy (EZ) Grader uses correct and wrong answers. It works best when all questions have equal marks.</li>
+      <li><strong>Different Question Values:</strong> If questions have different marks or include partial credit, calculate the percentage using total points earned and total possible points.</li>
+      <li><strong>Percentage Formula:</strong> Total Points Earned ÷ Total Possible Points × 100</li>
+    </ul>
+
+    <h2 id="grading-curve">How Can You Use Easy (EZ) Grader with a Grading Curve?</h2>
+    <h2 class="curve-text">Some teachers adjust scores when a test turns out harder than expected. Start by using the Easy (EZ) Grader to find each student's raw percentage. Then apply your curve to those results. A common method adds the same number of points to every score.</h2>
+    <h2 class="curve-text example-text">For example, if the highest score in the class is 92%, you can add 8 points so the top score becomes 100%. A student who scored 74% would then receive 82%. Whatever method you choose, apply it to every student. Record both the raw score and the curved score so you can explain the change to students and parents.</h2>
+
+    <h2 id="common-mistakes">Common Easy Grader Mistakes to Avoid</h2>
+    <p>The Easy (EZ) Grader can calculate percentages, but you must enter the correct details. Avoid these common mistakes when checking test scores.</p>
+    <h3>1. Using the Wrong Grading Scale</h3>
+    <p>Never use a letter grade without verifying with your school’s rules. There are schools that have varying percentage ranges for A, B, C and other grades. Match the percentage with the appropriate grading scale.</p>
+    <h3>2. The Last Number of Questions</h3>
+    <p>Before using the calculator, check the number of questions. If there are 45 questions on your test, don’t enter 50. An incorrect total will give you the wrong percentage.</p>
+    <h3>3. Miscounting Wrong Answers</h3>
+    <p>Check the answer sheet before entering the number of incorrect answers. Count each wrong response carefully. Also, follow the same rules for blank answers in every paper.</p>
+    <h3>4. Forgetting Bonus Questions</h3>
+    <p>Determine the grading of bonus questions before reading the papers. They can be added on top of each other or incorporated into the final score. Do the same procedure for all students.</p>
+
+    <h2 id="tips">Tips for Getting Accurate Results with Easy Grader</h2>
+    <p>Better results can be obtained if you verify your inputs and apply the same rules for grading. These are the tips to follow before recording student marks.</p>
+    <h3>1. Check Your Inputs</h3>
+    <p>See all the questions and incorrect responses before working out the score. Any input error can alter the outcome. You need to enter the correct details to obtain the correct percentage.</p>
+    <h3>2. Review the Answer Key</h3>
+    <p>Review your answer key before marking the papers. Student marks can be impacted if a mistake is made with the key. Ensure that all correct answers are given correct marks.</p>
+    <h3>3. Apply the Same Grading as Normal</h3>
+    <p>Follow the same rules for all students who are taking the same test. Use the same approach for blank answers, bonus questions and grade ranges. This will help you be consistent and fair in your grading.</p>
+    <h3>4. Review Scores Before Recording Them</h3>
+    <p>Confirm final percentages before entering them into your grade book. Ensure that each answer matches that of the student. This additional verification will prevent errors in official documents.</p>
+
+    <h2 id="pros-and-cons">Pros and Cons of the EZ Grader</h2>
+    <div class="pros-cons">
+      <div class="card">
+        <h3>Pros</h3>
+        <ul>
+          <li>Saves time on manual calculations.</li>
+          <li>Easy to use for teachers and students.</li>
+          <li>Calculates percentages in seconds.</li>
+          <li>Works on phones, tablets, and computers.</li>
+          <li>Free to use on our website.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cons</h3>
+        <ul>
+          <li>Requires an internet connection.</li>
+          <li>Needs correct inputs for accurate results.</li>
+          <li>Does not handle weighted grades.</li>
+          <li>Letter grades depend on school grading scales.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="faq">Frequently Asked Questions</h2>
+    <details><summary><h3>Can I Use Easy Grader on My Phone?</h3></summary><div class="body">Yes, you can open the Easy (EZ) Grader online calculator on a smartphone, tablet, or computer. You only need a compatible web browser and an internet connection.</div></details>
+    <details><summary><h3>Is Easy Grader Free to Use?</h3></summary><div class="body">Yes, Easy (EZ) Grader is completely free to use on our website. You can calculate test scores without paying any fees or creating an account.</div></details>
+    <details><summary><h3>Can Easy Grader Calculate Weighted Grades?</h3></summary><div class="body">The basic Easy (EZ) Grader calculates test percentages from the total number of questions and wrong answers. It does not calculate weighted grades unless this feature is available. For weighted scores, use our <span>weighted grade calculator</span>.</div></details>
+    <details><summary><h3>Can Easy Grader Calculate Scores with Decimal Percentages?</h3></summary><div class="body">Yes, the percentage result can include decimal places when the calculator supports decimal precision. For example, a test score can appear as 87.5% instead of a rounded whole number.</div></details>
+    <details><summary><h3>Does Easy Grader Save Student Results?</h3></summary><div class="body">No, it does not automatically save student results. Record the scores separately if you need them later.</div></details>
+    <details><summary><h3>Can I Use EZ Grader for True or False Tests?</h3></summary><div class="body">Yes, the calculator only needs the total number of questions and the number of wrong answers. It works for true or false, multiple-choice, and short-answer tests when all questions have equal marks.</div></details>
+    <details><summary><h3>What Is a Good Test Score?</h3></summary><div class="body">A good test score depends on your school’s grading scale and the difficulty of the exam. Many schools consider 70% or higher a passing score, but the exact passing mark can vary. You should check your school’s grading rules for the correct result.</div></details>
+    <details><summary><h3>Is 89.5% an A or a B+?</h3></summary><div class="body">On the standard US plus/minus scale, 89.5% is a B+. An A− starts at 90%. Some teachers round 89.5 up to 90 first; that’s why EasyGraderr grades from the exact percentage and tells you so. Your syllabus decides which rule your school uses.</div></details>
+    <details><summary><h3>What is 85% as a letter grade?</h3></summary><div class="body">US: B. UK A-Level: A. Canada (Ontario university): A. Australia: HD on the 85-scale, D on the 80-scale. Same percentage, different grades, so always check the scale, or pick it in the grader above.</div></details>
+    <details><summary><h3>How do I grade half points / partial credit?</h3></summary><div class="body">Use the + and − steppers next to “Wrong answers”. They move in halves, or press E to add a half wrong. A partly-right answer worth half a question is entered as 0.5 wrong, and the chart and percentage update instantly.</div></details>
+    <details><summary><h3>Can I use my school’s own grading scale?</h3></summary><div class="body">Yes. Choose “Custom cutoffs…” in the grade scale selector and enter the minimum percentage for A, B, C and D. The result and the full chart rebuild on your scale. It’s free here; other graders charge for custom tables.</div></details>
+    <details><summary><h3>What is a passing grade?</h3></summary><div class="body">It depends on the system: 60% (D−) in most US schools, 50% in Canada and Australia, and 40% at UK A-Level (an E).</div></details>
+
+    <h2 id="conclusion">Conclusion</h2>
+    <p>The Easy Grader calculator helps you check test scores without spending time on manual calculations. Enter the total number of questions and wrong answers to find the percentage score in seconds. It works for quizzes, class tests, and exams with different question counts. Use the results to review student performance and assign grades according to your school’s grading scale.</p>
+    <p><a href="#grader">Try the Easy Grader calculator above</a> to check your next test score in seconds.</p>
+  </section>
+  </div>
+
+<div class="wrap">
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="#grader">Easy Grader</a></li><li><a href="#bulk">Bulk Checker</a></li><li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      </div>
+    <div class="footer-bottom">
+      <span>© 2026 easygraderr. All rights reserved.</span>
+      <span>Free to use on phone, tablet and computer.</span>
+    </div>
+  </footer>
+</div>
+
+<nav class="bottom-nav no-print" aria-label="Sections">
+  <div class="inner">
+    <a href="#grader" data-nav="grader"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"></path></svg>Grader</a>
+    <a href="#chart" data-nav="chart"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"></path><path d="M7 15l4-5 3 3 5-7"></path></svg>Chart</a>
+    <a href="#bulk" data-nav="bulk"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Bulk</a>
+    <a href="#guide" data-nav="guide"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Guide</a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Grade scales ---------- */
+function band(letter, min, gpa){ return {letter:letter, min:min, gpa:gpa}; }
+var SCALES = {
+  "us-plus": { name:"US +/−", label:"US Plus/Minus", bands:[band("A+",97,4.0),band("A",93,4.0),band("A−",90,3.7),band("B+",87,3.3),band("B",83,3.0),band("B−",80,2.7),band("C+",77,2.3),band("C",73,2.0),band("C−",70,1.7),band("D+",67,1.3),band("D",63,1.0),band("D−",60,0.7),band("F",0,0)] },
+  "us-10": { name:"US 10-pt", label:"US 10-Point", bands:[band("A",90,4.0),band("B",80,3.0),band("C",70,2.0),band("D",60,1.0),band("F",0,0)] },
+  "us-7": { name:"US 7-pt", label:"US 7-Point", bands:[band("A",93,4.0),band("B",85,3.0),band("C",77,2.0),band("D",70,1.0),band("F",0,0)] },
+  "uk-alevel": { name:"UK A-Level", label:"UK A-Level", bands:[band("A*",90,null),band("A",80,null),band("B",70,null),band("C",60,null),band("D",50,null),band("E",40,null),band("U",0,null)] },
+  "ca-uni": { name:"CA Uni", label:"Canada University (Ontario)", bands:[band("A+",90,4.0),band("A",85,4.0),band("A−",80,3.7),band("B+",77,3.3),band("B",73,3.0),band("B−",70,2.7),band("C+",67,2.3),band("C",63,2.0),band("C−",60,1.7),band("D+",57,1.3),band("D",53,1.0),band("D−",50,0.7),band("F",0,0)] },
+  "au-85": { name:"AU 85", label:"Australia 85-Scale", bands:[band("HD",85,7),band("D",75,6),band("C",65,5),band("P",50,4),band("F",0,0)] }
+};
+function customScale(){
+  var a=num("c-a",90), b=num("c-b",80), c=num("c-c",70), d=num("c-d",60);
+  return { name:"Custom", label:"Custom scale", bands:[band("A",a,4.0),band("B",b,3.0),band("C",c,2.0),band("D",d,1.0),band("F",0,0)] };
+}
+function activeScale(){
+  var key = $("scale-select").value;
+  return key === "custom" ? customScale() : SCALES[key];
+}
+function gradeFor(pct, scale){
+  for (var i=0;i<scale.bands.length;i++){ if (pct >= scale.bands[i].min - 1e-9) return scale.bands[i]; }
+  return scale.bands[scale.bands.length-1];
+}
+function num(id, fallback){
+  var v = parseFloat($(id).value);
+  return isNaN(v) ? fallback : v;
+}
+function decimals(){ return parseInt($("decimals").value,10) || 0; }
+function fmtPct(p){ return p.toFixed(decimals()) + "%"; }
+function fmtNum(n){ return (Math.round(n*100)/100).toString(); }
+
+/* ---------- Toast & clipboard ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, msg){
+  function done(){ toast(msg); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function downloadCSV(filename, text){
+  var blob = new Blob([text], {type:"text/csv"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+/* ---------- Main grader ---------- */
+var mode = "q"; // "q" questions, "m" marks
+var lastResult = null; // {total, wrong, correct, pct, band, scale}
+var chartRows = []; // {wrong, correct, pct, band}
+
+function setMode(m){
+  mode = m;
+  $("tab-q").setAttribute("aria-selected", m==="q" ? "true" : "false");
+  $("tab-m").setAttribute("aria-selected", m==="m" ? "true" : "false");
+  $("mode-q").classList.toggle("hidden", m!=="q");
+  $("mode-m").classList.toggle("hidden", m!=="m");
+  calcMain();
+}
+$("tab-q").addEventListener("click", function(){ setMode("q"); });
+$("tab-m").addEventListener("click", function(){ setMode("m"); });
+
+function currentInputs(){
+  if (mode === "q") return { total: num("q-total", 0), wrong: num("q-wrong", 0) };
+  var total = num("m-total", 0), obtained = num("m-obtained", 0);
+  return { total: total, wrong: total - obtained };
+}
+
+function calcMain(){
+  var scale = activeScale();
+  var inp = currentInputs();
+  var total = inp.total, wrong = inp.wrong;
+  var err = $("r-error");
+  var invalid = null;
+  if (!(total > 0)) invalid = "Enter a total greater than zero.";
+  else if (wrong < 0) invalid = mode==="m" ? "Obtained marks can't be more than the total." : "Wrong answers can't be negative.";
+  else if (wrong > total) invalid = mode==="m" ? "Obtained marks can't be less than zero." : "Wrong answers can't be more than the total questions.";
+
+  if (invalid){
+    err.textContent = invalid; err.style.display = "block";
+    $("r-verdict").textContent = "";
+    $("miss-box").innerHTML = "";
+    chartRows = []; renderChart(scale, total, -1);
+    lastResult = null;
+    return;
+  }
+  err.style.display = "none";
+  var correct = total - wrong;
+  var pct = (correct / total) * 100;
+  var b = gradeFor(pct, scale);
+  lastResult = { total:total, wrong:wrong, correct:correct, pct:pct, band:b, scale:scale };
+
+  $("r-pct").textContent = fmtPct(pct);
+  $("r-letter").textContent = b.letter;
+  $("r-k1").textContent = mode==="q" ? "Correct" : "Obtained";
+  $("r-correct").textContent = fmtNum(correct) + " / " + fmtNum(total);
+  $("r-gpa").textContent = b.gpa === null ? "N/A" : b.gpa.toFixed(2).replace(/0$/,"");
+  $("r-scale").textContent = scale.name;
+  var verdicts = [
+    [97,"Outstanding. Top of the class."],[93,"Excellent work."],[90,"Great. A strong A-range score."],
+    [80,"Solid work, comfortably above average."],[70,"Passing. Review the missed topics and it climbs fast."],
+    [60,"Just passing. Focus revision on the wrong answers."],[0,"Below the pass line on this scale. Check the chart to see what each extra correct answer is worth."]
+  ];
+  var v = "";
+  for (var i=0;i<verdicts.length;i++){ if (pct >= verdicts[i][0]){ v = verdicts[i][1]; break; } }
+  $("r-verdict").textContent = (mode==="q"
+    ? fmtNum(correct) + " correct out of " + fmtNum(total) + " (" + fmtNum(wrong) + " wrong) = " + fmtPct(pct) + " → grade " + b.letter + ". "
+    : fmtNum(correct) + " marks out of " + fmtNum(total) + " = " + fmtPct(pct) + " → grade " + b.letter + ". ") + v;
+
+  /* How many can I miss */
+  var targets = [];
+  var familyMin = {};
+  scale.bands.forEach(function(bd){
+    var L = bd.letter.charAt(0);
+    if (L==="A"||L==="B"||L==="C") familyMin[L] = bd.min; /* last band in the family = its lowest threshold (e.g. A− 90) */
+  });
+  ["A","B","C"].forEach(function(L){
+    if (familyMin[L] === undefined) return;
+    var maxWrong = Math.floor(total - (familyMin[L]/100)*total + 1e-9);
+    if (maxWrong >= 0) targets.push("<strong>" + L + " range:</strong> miss up to " + maxWrong);
+  });
+  $("miss-box").innerHTML = targets.length
+    ? "<strong>How many can you miss</strong> on a " + fmtNum(total) + (mode==="q" ? "-question test" : "-mark test") + "? &nbsp;" + targets.join(" &nbsp;·&nbsp; ")
+    : "";
+
+  renderChart(scale, total, wrong);
+  var unit = mode==="q" ? "question" : "mark";
+  $("chart-sub").textContent = "Every possible score for a " + fmtNum(total) + "-" + unit + " test on the " + scale.label + " scale. Your current row is highlighted.";
+  $("th-wrong").textContent = mode==="q" ? "Wrong" : "Marks lost";
+  $("th-correct").textContent = mode==="q" ? "Correct" : "Obtained";
+}
+
+function renderChart(scale, total, currentWrong){
+  chartRows = [];
+  var body = $("chart-body");
+  body.innerHTML = "";
+  if (!(total > 0) || total > 1000) return;
+  var step = (mode==="q" && $("q-wrong").value.indexOf(".") > -1) || (total <= 50) ? 0.5 : 1;
+  if (total > 200) step = 1;
+  var frag = document.createDocumentFragment();
+  for (var w = 0; w <= total + 1e-9; w = Math.round((w + step)*100)/100){
+    var correct = Math.round((total - w)*100)/100;
+    var pct = (correct/total)*100;
+    var b = gradeFor(pct, scale);
+    chartRows.push({wrong:w, correct:correct, pct:pct, band:b});
+    var tr = document.createElement("tr");
+    if (Math.abs(w - currentWrong) < 1e-9) tr.className = "current";
+    tr.innerHTML = "<td class='num'>" + fmtNum(w) + "</td><td class='num'>" + fmtNum(correct) + "</td><td class='num'>" + fmtPct(pct) + "</td><td><span class='pill'>" + b.letter + "</span></td><td class='num'>" + (b.gpa===null ? "N/A" : b.gpa) + "</td>";
+    frag.appendChild(tr);
+  }
+  body.appendChild(frag);
+}
+
+/* Steppers */
+document.querySelectorAll(".step-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var input = $(btn.getAttribute("data-step-target"));
+    var step = parseFloat(btn.getAttribute("data-step"));
+    var v = (parseFloat(input.value) || 0) + step;
+    if (input.id === "q-total") v = Math.max(1, Math.round(v));
+    else v = Math.max(0, Math.round(v*100)/100);
+    input.value = v;
+    calcMain();
+  });
+});
+
+/* Inputs -> recalc */
+["q-total","q-wrong","m-obtained","m-total","c-a","c-b","c-c","c-d"].forEach(function(id){
+  $(id).addEventListener("input", calcMain);
+});
+$("scale-select").addEventListener("change", function(){
+  $("custom-box").classList.toggle("hidden", this.value !== "custom");
+  calcMain();
+});
+$("decimals").addEventListener("change", calcMain);
+
+/* Keyboard shortcuts */
+document.addEventListener("keydown", function(e){
+  if (document.body.getAttribute("data-page") !== "home") return;
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select"){
+    if (e.key === "ArrowUp" || e.key === "ArrowDown"){ /* let native steppers work in inputs */ }
+    return;
+  }
+  var wrong = $("q-wrong"), total = $("q-total");
+  if (e.key === "ArrowUp"){ wrong.value = Math.max(0, (parseFloat(wrong.value)||0) - 1); calcMain(); }
+  else if (e.key === "ArrowDown"){ wrong.value = (parseFloat(wrong.value)||0) + 1; calcMain(); }
+  else if (e.key === "q" || e.key === "Q"){ total.value = (parseFloat(total.value)||0) + 1; calcMain(); }
+  else if (e.key === "w" || e.key === "W"){ wrong.value = (parseFloat(wrong.value)||0) + 1; calcMain(); }
+  else if (e.key === "e" || e.key === "E"){ wrong.value = (parseFloat(wrong.value)||0) + 0.5; calcMain(); }
+  else if (e.key === "r" || e.key === "R"){ resetMain(); }
+});
+function resetMain(){
+  $("q-total").value = 20; $("q-wrong").value = 2;
+  $("m-obtained").value = 43; $("m-total").value = 50;
+  calcMain(); toast("Reset to 20 questions, 2 wrong");
+}
+$("btn-reset").addEventListener("click", resetMain);
+
+/* Main actions */
+$("btn-copy-result").addEventListener("click", function(){
+  if (!lastResult){ toast("Fix the inputs first"); return; }
+  var r = lastResult;
+  var text = (mode==="q"
+    ? fmtNum(r.correct) + " correct out of " + fmtNum(r.total) + " (" + fmtNum(r.wrong) + " wrong)"
+    : fmtNum(r.correct) + " out of " + fmtNum(r.total) + " marks")
+    + " = " + r.pct.toFixed(2) + "% → Grade " + r.band.letter
+    + (r.band.gpa !== null ? " (" + r.band.gpa + " grade points)" : "")
+    + " · " + r.scale.label + " scale · via easygraderr.com";
+  copyText(text, "Result copied");
+});
+
+function chartText(){
+  if (!lastResult) return "";
+  var lines = ["Wrong,Correct,Percentage,Grade,Points"];
+  chartRows.forEach(function(r){ lines.push([r.wrong, r.correct, r.pct.toFixed(2)+"%", r.band.letter, r.band.gpa===null?"":r.band.gpa].join(",")); });
+  return lines.join("\n");
+}
+$("btn-copy-chart").addEventListener("click", function(){
+  if (!chartRows.length){ toast("Nothing to copy yet"); return; }
+  var lines = chartRows.map(function(r){ return fmtNum(r.wrong) + " wrong → " + fmtNum(r.correct) + " correct → " + r.pct.toFixed(1) + "% → " + r.band.letter; });
+  copyText("Grading chart · " + fmtNum(lastResult.total) + " total · " + lastResult.scale.label + "\n" + lines.join("\n"), "Chart copied as text");
+});
+$("btn-csv").addEventListener("click", function(){
+  if (!chartRows.length){ toast("Nothing to download yet"); return; }
+  downloadCSV("grading-chart-" + fmtNum(lastResult.total) + ".csv", chartText());
+  toast("CSV downloaded");
+});
+
+/* Restore state from a shared link */
+(function(){
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get("scale") && (SCALES[p.get("scale")] || p.get("scale")==="custom")) $("scale-select").value = p.get("scale");
+    if (p.get("mode") === "m"){
+      if (p.get("obtained")) $("m-obtained").value = p.get("obtained");
+      if (p.get("total")) $("m-total").value = p.get("total");
+      setMode("m"); return;
+    }
+    if (p.get("total")) $("q-total").value = p.get("total");
+    if (p.get("wrong")) $("q-wrong").value = p.get("wrong");
+  } catch(e){}
+})();
+
+/* ---------- Bulk checker ---------- */
+function usGrade(pct){ return gradeFor(pct, SCALES["us-plus"]); }
+
+/* Batch grader */
+var batchRows = [];
+function runBatch(){
+  var total = num("b-total",0);
+  var lines = $("b-list").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  batchRows = [];
+  lines.forEach(function(line, idx){
+    var wrong;
+    if (line.indexOf(",") > -1){ var parts = line.split(","); wrong = parseFloat(parts[parts.length-1]); }
+    else { wrong = parseFloat(line); }
+    if (isNaN(wrong) || !(total>0)) return;
+    wrong = Math.min(Math.max(wrong,0), total);
+    var correct = total - wrong, pct = correct/total*100;
+    batchRows.push({name:"#" + (batchRows.length+1), wrong:wrong, correct:correct, pct:pct, band:gradeFor(pct, activeScale())});
+  });
+  var wrap = $("b-wrap"), stats = $("b-stats"), actions = $("b-actions");
+  if (!batchRows.length){ stats.classList.remove("hidden"); stats.innerHTML = "No valid rows. Enter one wrong count per line, e.g. 3"; wrap.classList.add("hidden"); actions.classList.add("hidden"); return; }
+  var pcts = batchRows.map(function(r){ return r.pct; }).sort(function(a,b){ return a-b; });
+  var avg = pcts.reduce(function(a,b){ return a+b; },0)/pcts.length;
+  var med = pcts.length % 2 ? pcts[(pcts.length-1)/2] : (pcts[pcts.length/2-1]+pcts[pcts.length/2])/2;
+  var dist = {};
+  batchRows.forEach(function(r){ var L = r.band.letter.charAt(0); dist[L] = (dist[L]||0)+1; });
+  var distText = Object.keys(dist).sort().map(function(L){ return L + ": " + dist[L]; }).join(" · ");
+  stats.classList.remove("hidden");
+  stats.innerHTML = "<span class='big-out'>" + avg.toFixed(1) + "%</span> average<br><span class='small muted'>" + batchRows.length + " entries · median " + med.toFixed(1) + "% · highest " + pcts[pcts.length-1].toFixed(1) + "% · lowest " + pcts[0].toFixed(1) + "%<br>Distribution: " + distText + "</span>";
+  var body = $("b-body"); body.innerHTML = "";
+  batchRows.forEach(function(r){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td></td><td class='num'>" + fmtNum(r.wrong) + "</td><td class='num'>" + fmtNum(r.correct) + "</td><td class='num'>" + r.pct.toFixed(1) + "%</td><td><span class='pill'>" + r.band.letter + "</span></td>";
+    tr.firstChild.textContent = r.name;
+    body.appendChild(tr);
+  });
+  wrap.classList.remove("hidden"); actions.classList.remove("hidden");
+}
+$("b-run").addEventListener("click", runBatch);
+$("b-csv").addEventListener("click", function(){
+  if (!batchRows.length) return;
+  var lines = ["Entry,Wrong,Correct,Percentage,Grade"];
+  batchRows.forEach(function(r){ lines.push(r.name + "," + r.wrong + "," + r.correct + "," + r.pct.toFixed(2) + "%," + r.band.letter); });
+  downloadCSV("bulk-grades.csv", lines.join("\n")); toast("CSV downloaded");
+});
+$("b-copy").addEventListener("click", function(){
+  if (!batchRows.length) return;
+  copyText(batchRows.map(function(r){ return r.name + ": " + r.pct.toFixed(1) + "% (" + r.band.letter + ")"; }).join("\n"), "Results copied");
+});
+runBatch();
+
+/* X out of Y table */
+(function(){
+  var pairs = [[18,20],[9,10],[42,50],[38,40],[23,25],[27,30],[45,50],[17,20],[14,15],[36,40]];
+  var body = $("xy-body"), html = "";
+  pairs.forEach(function(pr){
+    var pct = pr[0]/pr[1]*100;
+    html += "<tr><td class='num'>" + pr[0] + " / " + pr[1] + "</td><td class='num'>" + pct.toFixed(0) + "%</td><td><span class='pill'>" + usGrade(pct).letter + "</span></td></tr>";
+  });
+  if (body) body.innerHTML = html;
+})();
+
+/* Bottom nav active state */
+(function(){
+  var links = document.querySelectorAll(".bottom-nav a");
+  var map = { grader:"grader", chart:"chart-sec", bulk:"bulk", guide:"guide" };
+  if (!("IntersectionObserver" in window)) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      links.forEach(function(a){
+        var key = a.getAttribute("data-nav");
+        a.classList.toggle("active", map[key] === en.target.id);
+      });
+    });
+  }, { rootMargin:"-40% 0px -50% 0px" });
+  ["grader","chart-sec","bulk","guide"].forEach(function(id){ var el = $(id); if (el) obs.observe(el); });
+})();
+
+
+/* Contact form: opens the visitor email app addressed to info@easygraderr.com.
+   Free forwarding for that address is enabled by the site owner in Cloudflare
+   Email Routing. Nothing typed here is uploaded or saved by this website. */
+var contactForm = $("contact-form");
+if (contactForm){
+  var contactDetails = function(){
+    var details = {
+      name: $("contact-name").value.trim(),
+      email: $("contact-email").value.trim(),
+      topic: $("contact-topic").value,
+      message: $("contact-message").value.trim()
+    };
+    if (!details.name || !details.email || !details.message){ toast("Please add your name, email and message"); return null; }
+    if (details.email.indexOf("@") < 1 || details.email.indexOf(".") < 0){ toast("Please check your email address"); return null; }
+    return details;
+  };
+  contactForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var d = contactDetails();
+    if (!d) return;
+    var subject = d.topic + " | EasyGraderr";
+    var body = "Name: " + d.name + "\nEmail: " + d.email + "\nTopic: " + d.topic + "\n\n" + d.message;
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:info@easygraderr.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    mailLink.remove();
+    toast("Opening your email app");
+  });
+  var contactCopy = $("contact-copy");
+  if (contactCopy){
+    contactCopy.addEventListener("click", function(){
+      var d = contactDetails();
+      if (!d) return;
+      var text = "To: info@easygraderr.com\nTopic: " + d.topic + "\nName: " + d.name + "\nEmail: " + d.email + "\n\n" + d.message;
+      copyText(text, "Message copied. Send it to info@easygraderr.com");
+    });
+  }
+}
+/* Init main grader */
+calcMain();
+})();
+</script></body>
+</html>
