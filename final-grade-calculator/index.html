@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var m={"/about-us":"/about-us/","/contact-us":"/contact-us/","/privacy-policy":"/privacy-policy/","/terms-and-conditions":"/terms-and-conditions/"};var h=window.location.hash||"";if(h.indexOf("#/")!==0)return;var route=h.slice(1).replace(/\/$/,"");var target=m[route]||"/";if(window.location.pathname!==target){window.location.replace(target);}else{history.replaceState(null,"",window.location.pathname+window.location.search);}})();</script><meta name="description" content="Use our free final grade calculator to find the exam score you need to reach your target grade. Check weighted grades and plan your final exam successfully.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easygraderr.com/final-grade-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta property="og:title" content="Final Grade Calculator: Calculate Required Final Exam Score">
+<meta property="og:description" content="Use our free final grade calculator to find the exam score you need to reach your target grade. Check weighted grades and plan your final exam successfully.">
+<meta property="og:url" content="https://easygraderr.com/final-grade-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Final Grade Calculator: Calculate Required Final Exam Score">
+<meta name="twitter:description" content="Use our free final grade calculator to find the exam score you need to reach your target grade. Check weighted grades and plan your final exam successfully.">
+<link rel="icon" href="data:,">
+<title>Final Grade Calculator: Calculate Required Final Exam Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1512; --surface:#16211d; --surface-2:#1d2b26; --ink:#e8f0ec; --muted:#9db3aa;
+    --line:#2c3d36; --teal:#2fbf9f; --teal-dark:#7fe3c8; --teal-soft:#173b31;
+    --amber:#f2a93b; --amber-soft:#3a2c12; --red:#ff8a7a; --red-soft:#3d1f1b; --green-soft:#173325;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+@media (prefers-color-scheme: dark){.logo-mark{color:#06231c}}
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+@media (prefers-color-scheme: dark){.result{background:#0f2c24;color:#e8f0ec}}
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#06231c}}
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.pill{color:var(--teal)}}
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+@media (prefers-color-scheme: dark){.checklist li::before{color:var(--teal)}}
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.article strong,.prose strong,.callout strong,.miss-box strong{color:var(--teal)}}
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.site-nav a.active{color:var(--teal)}}
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+@media (prefers-color-scheme: dark){.calc-out{background:#0f2c24;color:#e8f0ec}}
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Final Grade Calculator: competitor structure, easygraderr theme */
+.fg-wrap{max-width:1080px}
+.fg-wrap,.fg-tool,.fg-main,.fg-extra,.fg-table-sec{min-width:0;max-width:100%}
+.fg-tool{padding-top:0}
+.fg-main{max-width:680px;margin:0 auto;padding:24px}
+.fg-row{display:grid;grid-template-columns:minmax(170px,.85fr) minmax(0,1.15fr);align-items:center;gap:14px;margin-bottom:16px}
+.fg-row>label,.fg-row>.fg-scale-label{font-size:1rem;font-weight:600;margin:0}
+.fg-control{min-width:0}
+.fg-input-wrap{display:flex;align-items:stretch;min-width:0}
+.fg-input-wrap input{flex:1 1 auto;min-width:0;border-radius:10px 0 0 10px;text-align:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
+.fg-suffix{display:grid;place-items:center;flex:0 0 48px;border:1.5px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:var(--surface-2);color:var(--muted);font-weight:600}
+.fg-control select{width:100%;min-width:0;text-align:center;font-weight:600}
+.fg-scale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0}
+.fg-scale-btn{width:100%;min-width:0;min-height:48px;padding:10px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--muted);font:inherit;font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.fg-scale-btn:hover{border-color:var(--teal);color:var(--teal-dark)}
+.fg-scale-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff;box-shadow:inset 0 -3px 0 var(--amber)}
+.fg-scale-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-color-scheme:dark){.fg-scale-btn:hover{color:var(--teal)}.fg-scale-btn[aria-pressed="true"]{background:var(--teal);color:#06231c}}
+.fg-note{font-size:.88rem;color:var(--muted);margin:-4px 0 14px}
+.fg-reset{width:100%;min-height:48px;margin:4px 0 22px}
+.fg-output-label{font-size:1rem;font-weight:600;margin-bottom:8px}
+.fg-outputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fg-output{min-height:64px;display:grid;place-items:center;padding:10px;border:1.5px solid var(--teal);border-radius:12px;background:var(--teal-dark);color:#eafaf3;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(1.45rem,6vw,2rem);font-weight:600;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.fg-output-letter{background:var(--amber);border-color:var(--amber);color:#231600}
+.fg-msg{margin:14px 0 0;color:var(--muted)}
+.fg-extra{display:grid;grid-template-columns:1fr;gap:16px;max-width:680px;margin:16px auto 0}
+.fg-card{margin:0}
+.fg-card h2{font-size:1.25rem;margin-bottom:14px}
+.fg-slider{display:block;width:100%;max-width:100%;height:48px;min-height:48px;accent-color:var(--teal);margin:0 0 4px;touch-action:pan-y}
+.fg-whatif .tool-out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.fg-table-sec{max-width:680px;margin:0 auto;padding-top:22px}
+.fg-table-sec .table-wrap{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.fg-table{width:100%;min-width:272px;border-collapse:collapse}
+.fg-table th,.fg-table td{overflow-wrap:break-word}
+.fg-table tbody tr{cursor:pointer}
+.fg-table td:nth-child(2),.fg-table td:nth-child(3){font-family:"IBM Plex Mono",ui-monospace,monospace}
+.fg-table tbody tr.fg-on td{background:var(--amber-soft);font-weight:600}
+.fg-table tbody tr.fg-on td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.fg-row-btn{display:inline-block;min-width:2.2em;text-align:center;font:inherit;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark);border:0;cursor:pointer;min-height:44px}
+@media (prefers-color-scheme:dark){.fg-row-btn{color:var(--teal)}}
+.fg-table-note{font-size:.86rem;color:var(--muted);margin-top:10px}
+@media(max-width:640px){
+  .fg-main{padding:18px 16px}
+  .fg-row{grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:15px}
+  .fg-row>label,.fg-row>.fg-scale-label{font-size:.95rem}
+  .fg-tool input[type="number"],.fg-tool select{font-size:16px;min-height:48px}
+  .breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
+  .footer-grid li a{min-height:44px}
+  .fg-output{min-height:58px}
+  .fg-table th,.fg-table td{padding:8px 7px}
+}
+@media(max-width:380px){
+  .fg-main{padding:16px 14px}
+  .fg-outputs{gap:8px}
+  .fg-output{font-size:1.35rem;padding:8px 6px}
+  .fg-card h2{font-size:1.15rem;overflow-wrap:break-word}
+  .fg-table{min-width:264px}
+  .fg-table th,.fg-table td{padding:7px 6px}
+}
+
+/* Final Grade article integration */
+.fg-intro{max-width:780px;margin-top:12px}
+.fg-intro p{margin:0 0 12px;color:var(--muted);font-size:1.02rem}
+.fg-article{margin:8px auto 0}
+.fg-article .table-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:100%}
+.fg-article table{min-width:560px}
+.fg-article table.fg-letter-table{min-width:420px}
+.fg-article td,.fg-article th{overflow-wrap:break-word}
+@media(max-width:640px){.fg-article table{min-width:520px}.fg-article table.fg-letter-table{min-width:380px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How Much Does the Final Exam Affect Your Grade?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the exam weight. A 50% final exam affects your grade more than a 20% exam."}}, {"@type": "Question", "name": "What Score Do You Need on Your Final Exam?", "acceptedAnswer": {"@type": "Answer", "text": "Your required score depends on your current grade, exam weight, and target grade. Enter these values into the calculator to get your result."}}, {"@type": "Question", "name": "Can You Find the Score Needed to Pass?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, enter your school's passing grade as your target to find the exam score you need."}}, {"@type": "Question", "name": "Can My Final Grade Change After the Exam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, your final course grade changes when your final exam score is added to your completed coursework. Your result depends on your exam performance and its assigned weight."}}, {"@type": "Question", "name": "Does It Support Weighted Grades?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it uses your current grade and final exam weight to calculate your required score."}}, {"@type": "Question", "name": "What If My Required Score Exceeds 100%?", "acceptedAnswer": {"@type": "Answer", "text": "It means your target is not reachable through the final exam alone. Check your grades or ask about extra credit. You can also consider a lower target."}}, {"@type": "Question", "name": "How Accurate Is the Calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It gives accurate results when you enter correct values and follow the weighted grading method."}}, {"@type": "Question", "name": "How Is a Final Grade Different from GPA?", "acceptedAnswer": {"@type": "Answer", "text": "A final grade represents your result in one course. GPA measures your performance across multiple courses. Both help you understand your academic progress."}}]}</script>
+</head>
+<body data-page="home">
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/" data-route-link="home">Home</a>
+        <a href="/about-us/" data-route-link="about-us">About Us</a>
+        <a href="/contact-us/" data-route-link="contact-us">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main class="wrap page-view fg-wrap" id="page-final-grade">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Final Grade Calculator</span></nav>
+    <div class="page-head">
+      <h1>Final Grade Calculator: Find the Score You Need on Your Exam</h1>
+      <div class="fg-intro article"><p>Your final exam can change your overall course grade. You might need a certain score to pass, earn an A, or protect your current average. But guessing your required score can make exam planning difficult. A final grade calculator helps you find the exact percentage you need on your final exam.</p><p>You just need to enter your current course grade, final exam weight, and target grade. The calculator uses these numbers to show your required exam score. You can see how much your final exam can affect your course grade and plan your preparation. You can also check if your desired grade is still possible before exam day.</p></div>
+    </div>
+
+    <section class="fg-tool" aria-label="Final Grade Calculator tool">
+      <div class="card fg-main">
+        <div class="fg-row">
+          <span class="fg-scale-label" id="fg-scale-label">Select the grade scale:</span>
+          <div class="fg-control fg-scale" role="group" aria-labelledby="fg-scale-label">
+            <button type="button" class="fg-scale-btn" id="fg-mode-pct" aria-pressed="true">Percentage</button>
+            <button type="button" class="fg-scale-btn" id="fg-mode-letter" aria-pressed="false">Letters</button>
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <label for="fg-cur" id="fg-cur-label">Current Grade</label>
+          <div class="fg-control">
+            <div class="fg-input-wrap" id="fg-cur-pct-wrap">
+              <input type="number" id="fg-cur" value="82" min="0" max="120" step="any" inputmode="decimal" aria-label="Current Grade percentage">
+              <span class="fg-suffix" aria-hidden="true">%</span>
+            </div>
+            <select id="fg-curl" class="hidden" aria-label="Current Grade letter"></select>
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <label for="fg-w">Final Exam Weight</label>
+          <div class="fg-control">
+            <div class="fg-input-wrap">
+              <input type="number" id="fg-w" value="30" min="0" max="100" step="any" inputmode="decimal" aria-label="Final Exam Weight percentage">
+              <span class="fg-suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fg-row">
+          <label for="fg-des" id="fg-des-label">Target Grade</label>
+          <div class="fg-control">
+            <div class="fg-input-wrap" id="fg-des-pct-wrap">
+              <input type="number" id="fg-des" value="85" min="0" max="100" step="any" inputmode="decimal" aria-label="Target Grade percentage">
+              <span class="fg-suffix" aria-hidden="true">%</span>
+            </div>
+            <select id="fg-desl" class="hidden" aria-label="Target Grade letter"></select>
+          </div>
+        </div>
+
+        <div id="fg-letter-note" class="hidden">
+          <p class="fg-note" id="fg-assumed"></p>
+          <p class="fg-note">Letter grades cover a range of percentages. If you know your exact percentage, Percentage mode gives a more exact answer.</p>
+        </div>
+
+        <button class="btn fg-reset" type="button" id="fg-reset">Reset</button>
+
+        <div aria-live="polite">
+          <div class="fg-output-label">Required Final Exam Score:</div>
+          <div class="fg-outputs">
+            <output class="fg-output" id="fg-big" aria-label="Required final exam score percentage">92%</output>
+            <output class="fg-output fg-output-letter" id="fg-badge" aria-label="Required final exam score letter grade">A-</output>
+          </div>
+          <p class="fg-msg" id="fg-msg">Score at least 92% on the final to finish with 85% or higher in the class.</p>
+        </div>
+      </div>
+
+      <div class="fg-extra">
+        <div class="card fg-card fg-whatif">
+          <h2>What if I score this on the final?</h2>
+          <div class="field">
+            <label for="fg-sl">Final exam score: <span id="fg-sv">80%</span></label>
+            <input class="fg-slider" type="range" id="fg-sl" min="0" max="100" step="1" value="80">
+          </div>
+          <p class="tool-out" id="fg-wi" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="fg-table-sec">
+        <div class="sec-head">
+          <h2>What you need for each grade</h2>
+          <p>Tap a row to set that grade as your target grade. The table uses the common US plus/minus scale.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="fg-table">
+            <thead><tr><th>Grade</th><th class="num">Target class grade</th><th class="num">Required final score</th></tr></thead>
+            <tbody id="fg-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <article class="article fg-article">
+<h2>What Is a Final Grade Calculator?</h2>
+<p>A final grade calculator is an online tool that helps students find the exam score needed to reach a target course grade. It uses your current average, final exam weight, and desired grade to calculate your required percentage. For example, if your current grade is 80% and the final exam is worth 20%, it calculates the score needed to reach your target.</p>
+<h2>How to Use the Final Grade Calculator</h2>
+<p>There is only a little information needed to determine what final exam grade you need. Enter your course information into the calculator and proceed with the steps below, and you will see your results.</p>
+<h3>Step 1: Enter Your Current Average</h3>
+<p>Before the final exam, include your current course grade. Homework, quizzes, tests and projects should be included. Refer to your online gradebook for the proper percentage.</p>
+<h3>Step 2: Enter Your Final Exam Weight</h3>
+<p>Type in the percentage for your final exam. This information is typically included in your course syllabus. Be sure to input the correct weight.</p>
+<h3>Step 3: Set Your Target Grade</h3>
+<p>Choose the overall course grade you want to achieve. It may be a passing grade, a B or an A. See your school&#x27;s grading scale before you choose your target.</p>
+<h3>Step 4: Calculate Your Required Exam Score</h3>
+<p>Once you have all three values in, click calculate. The calculator will display what percentage you must achieve on the exam to achieve your desired target. Write a clear study objective using this result.</p>
+<h2>Final Grade Calculator Formula</h2>
+<p>A final grade calculator calculates what exam score you will need to achieve to get your desired course grade by using a weighted grade formula. It takes into account your current average, the weight of the courses you are currently taking, and the weight of the last exam.</p>
+<p class="formula"><strong>Required Final Exam Score = (Target Grade − (Current Grade × Remaining Course Weight)) ÷ Final Exam Weight</strong></p>
+<p>The remaining coursework weight is the weight of your course that excludes the final exam. For instance, if the final exam is 25% of the course, then the weight of the remaining coursework is 75%.</p>
+<h2>How to Understand Your Required Exam Score</h2>
+<p>The percentage you need on your final exam to achieve your target grade is shown on your result. It can be used as your exam target if the score you need is less than 100%. If the result is greater than 100%, your target is not achievable with the values you entered and the final exam.</p>
+<h2>How to Calculate Your Final Grade Manually</h2>
+<p>You can determine your desired final grade without an online calculator. To do this, you must know your current course average, final exam weight, and desired grade. Use the steps below to calculate your final grade.</p>
+<h3>Step 1: Collect Your Course Information</h3>
+<p>Before you begin your calculation, gather this information:</p>
+<p><strong>Current Course Average:</strong> Review the latest percentage of completed homework, quizzes, tests and projects.</p>
+<p><strong>Final Exam Weight:</strong> Determine the percentage that the final exam is worth in your course.</p>
+<p><strong>Target Grade:</strong> Decide what percentage you are aiming for, according to your school&#x27;s grading system.</p>
+<h3>Step 2: Use the Formula</h3>
+<p>Use the final grade calculator formula above to determine what you need on your exam to get your desired final grade.</p>
+<p>To determine your remaining coursework weight, subtract the final exam weight from 100%. If your final exam is 25% of your grade, then the other 75% is the weight of the rest of the course.</p>
+<h3>Step 3: Change Percentages to Decimals</h3>
+<p>Change all percentages into decimal values before using the formula. Convert each percentage to the decimal equivalent by dividing by 100.</p>
+<p><strong>For example:</strong></p>
+<ul class="example-points"><li>Current grade: 85% = 0.85</li><li>Final exam weight: 25% = 0.25</li><li>Remaining coursework weight: 75% = 0.75</li><li>Target grade: 90% = 0.90</li></ul>
+<h3>Step 4: Calculate Your Required Exam Score</h3>
+<p>Suppose your current course average is 85%, your final exam is worth 25%, and you want to finish with a 90% overall grade.</p>
+<p><strong>Calculation</strong></p>
+<ul class="example-points"><li>Required Score = (0.90 − (0.85 × 0.75)) ÷ 0.25</li><li>Required Score = (0.90 − 0.6375) ÷ 0.25</li><li>Required Score = 0.2625 ÷ 0.25</li><li>Required Score = 1.05 or 105%</li></ul>
+<p>To earn a 90% in the course, you must get 105% on your final exam. This target is not achievable by the final exam only, as a regular exam has a maximum score of 100%. Review grades or consult your teacher about extra credit opportunities.</p>
+<h3>Step 5: Check Your Calculation</h3>
+<p>Check these facts to prevent errors:</p>
+<ul><li>Make sure your current average is based on all of your work.</li><li>Verify that the weightage of your final exam is the same as that given in your syllabus.</li><li>Be sure to change percentages to decimals properly.</li><li>Check your manual calculation by comparing it with a final grade calculator.</li></ul>
+<h2>Final Grade Calculator Examples for Different Course Goals</h2>
+<p>The final exam score required is based on the student&#x27;s current average, exam weight, and desired score. Just a slight adjustment in these values can have an impact on your target. Below are a few examples of how students can determine the score they need.</p>
+<h3>Example 1: You Want to Keep Your 90% Average</h3>
+<p>If you have a 91% average in your course and the final exam is 15% of your overall grade, what will your final grade be? You want to complete the course with a minimum of 90%.</p>
+<p><strong>Your course details</strong></p>
+<ul class="example-points"><li>Current course average: 91%</li><li>Final exam weight: 15%</li><li>Target overall grade: 90%</li></ul>
+<p><strong>Calculation</strong></p>
+<ul class="example-points"><li>Required Score = \[0.90 − (0.91 × 0.85)\] ÷ 0.15</li><li>Required Score = (0.90 − 0.7735) ÷ 0.15</li><li>Required Score = 0.1265 ÷ 0.15</li><li>Required Exam Score = 84.33%</li></ul>
+<h3>Example 2: You Want to Raise Your Current Grade</h3>
+<p>Suppose that your grades in the course are 74% and that the final exam is worth 30% of your final grade. You would like to get your overall result to 78% before the end of the semester.</p>
+<p><strong>Your course details</strong></p>
+<ul class="example-points"><li>Current course average: 74%</li><li>Final exam weight: 30%</li><li>Target overall grade: 78%</li></ul>
+<p><strong>Calculation</strong></p>
+<ul class="example-points"><li>Required Score = \[0.78 − (0.74 × 0.70)\] ÷ 0.30</li><li>Required Score = (0.78 − 0.518) ÷ 0.30</li><li>Required Score = 0.262 ÷ 0.30</li><li>Required Exam Score = 87.33%</li></ul>
+<p>To achieve your target grade, you should get about 87.33% on your final exam.</p>
+<h3>Example 3: You Need a High Score to Reach Your Target</h3>
+<p>Suppose your current grade is 82%, and your final exam is worth 20% of the course. You want to finish with an overall grade of 85%.</p>
+<p><strong>Your course details</strong></p>
+<ul class="example-points"><li>Current course grade: 82%</li><li>Final exam weight: 20%</li><li>Target overall grade: 85%</li></ul>
+<p><strong>Calculation</strong></p>
+<ul class="example-points"><li>Required Score = \[0.85 − (0.82 × 0.80)\] ÷ 0.20</li><li>Required Score = (0.85 − 0.656) ÷ 0.20</li><li>Required Score = 0.194 ÷ 0.20</li><li>Required Exam Score = 97%</li></ul>
+<p>You need 97% on your final exam to reach an 85% overall grade.</p>
+<h2>What Happens When Your Required Score Is Above 100%?</h2>
+<p>A result above 100% can feel disappointing, but it gives you useful information. It means your target is higher than the maximum result you can reach through the final exam alone. This often happens when your current grade is low, or your final exam has a small weight.</p>
+<p>For example, imagine your current grade is 65%. Your final exam is worth 20%, and you want to finish with 85%. The required score would be:</p>
+<p>Required Score = (0.85 − (0.65 × 0.80)) ÷ 0.20</p>
+<p>Required Score = (0.85 − 0.52) ÷ 0.20</p>
+<p><strong>Required Score = 165%</strong></p>
+<p>You cannot earn 165% on a regular exam with a 100% maximum. You can check whether extra-credit work, remaining assignments, or grade changes are available. You should also confirm that your current grade and exam weight are correct.</p>
+<h2>What Are Weighted Grades?</h2>
+<p>Weighted grades give different values to course activities. For example, homework may count for 10%, quizzes for 20%, and the final exam for 40%. This means major exams have a greater effect on your overall grade than smaller assignments.</p>
+<h3>Weighted vs. Unweighted Grades</h3>
+<p>Weighted and unweighted grading systems affect how your scores contribute to your final grade. This helps you understand how each assignment or exam affects your final grade.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Weighted Grades</th><th>Unweighted Grades</th></tr></thead><tbody>
+<tr><td>Final Exam Impact</td><td>Depends on its assigned weight</td><td>Scores have equal value</td></tr>
+<tr><td>Calculation</td><td>Uses weighted averages</td><td>Uses a simple average</td></tr>
+<tr><td>Common Use</td><td>Many high schools and colleges</td><td>Some grading systems</td></tr>
+<tr><td>Grade Planning</td><td>Requires checking each weight</td><td>Usually simpler</td></tr>
+<tr><td>Final Result</td><td>Gives different values to course activities</td><td>Treats scores equally</td></tr>
+</tbody></table></div>
+<h2>How to Check If Your Current Grade Is Weighted Correctly</h2>
+<p>Check your syllabus or gradebook to see how your teacher calculates grades. For points-based grading, divide earned points by total possible points and multiply by 100. For example, 360 out of 400 equals 90%. You can also use an <strong>Average Grade Calculator</strong> to check your current course average before calculating your required final exam score.</p>
+<h2>Why You Should Use a Final Grade Calculator</h2>
+<p>A final grade calculator helps you understand what you need to achieve before your last exam. It also makes course planning easier by showing how your final exam score can affect your overall result.</p>
+<h3>Set a Clear Exam Target</h3>
+<p>Knowing your required score gives you a specific goal for your final exam. You can use this result to plan your revision and focus on the areas that need more attention.</p>
+<h3>Keep Track of Your Academic Progress</h3>
+<p>Your course average can change after every quiz, assignment, or test. You can use the calculator again when your grades change to check your new exam target. This helps you understand how close you are to your desired result.</p>
+<h2>How Your Final Exam Changes Your Course Grade</h2>
+<p>Your final exam score can raise or lower your overall average. Its effect depends on your current grade and exam weight. The examples below show these changes.</p>
+<div class="table-wrap"><table><thead><tr><th>Current Average</th><th>Exam Weight</th><th>Exam Score</th><th>Final Grade</th></tr></thead><tbody>
+<tr><td>75%</td><td>20%</td><td>90%</td><td>78%</td></tr>
+<tr><td>75%</td><td>30%</td><td>85%</td><td>78%</td></tr>
+<tr><td>82%</td><td>25%</td><td>70%</td><td>79%</td></tr>
+<tr><td>82%</td><td>35%</td><td>95%</td><td>86.55%</td></tr>
+<tr><td>88%</td><td>15%</td><td>75%</td><td>86.05%</td></tr>
+<tr><td>88%</td><td>40%</td><td>92%</td><td>89.6%</td></tr>
+<tr><td>70%</td><td>50%</td><td>88%</td><td>79%</td></tr>
+<tr><td>93%</td><td>20%</td><td>80%</td><td>90.4%</td></tr>
+</tbody></table></div>
+<h2>How Percentage Scores Convert Into Letter Grades</h2>
+<p>Your course percentage can represent a letter grade based on your school&#x27;s grading policy. The following table is an example of how percentages can match academic results.</p>
+<div class="table-wrap"><table class="fg-letter-table"><thead><tr><th>Percentage Range</th><th>Letter Grade</th><th>Grade Points</th></tr></thead><tbody>
+<tr><td>97%–100%</td><td>A+</td><td>4.0</td></tr>
+<tr><td>93%–96%</td><td>A</td><td>4.0</td></tr>
+<tr><td>90%–92%</td><td>A-</td><td>3.7</td></tr>
+<tr><td>87%–89%</td><td>B+</td><td>3.3</td></tr>
+<tr><td>83%–86%</td><td>B</td><td>3.0</td></tr>
+<tr><td>80%–82%</td><td>B-</td><td>2.7</td></tr>
+<tr><td>77%–79%</td><td>C+</td><td>2.3</td></tr>
+<tr><td>73%–76%</td><td>C</td><td>2.0</td></tr>
+<tr><td>70%–72%</td><td>C-</td><td>1.7</td></tr>
+<tr><td>67%–69%</td><td>D+</td><td>1.3</td></tr>
+<tr><td>63%–66%</td><td>D</td><td>1.0</td></tr>
+<tr><td>60%–62%</td><td>D-</td><td>0.7</td></tr>
+<tr><td>Below 60%</td><td>F</td><td>0.0</td></tr>
+</tbody></table></div>
+<p><strong>Note:</strong> This is an example grading scale, not a universal standard. Schools and colleges use different percentage ranges and GPA point systems. Check your institution&#x27;s grading policy for the correct letter grade and grade points.</p>
+<h2>Final Grade Calculator vs. GPA Calculator</h2>
+<p>A final grade calculator and a GPA calculator serve different academic purposes. One helps you find the exam score needed for a specific course, while the other helps you track your academic performance across multiple courses.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Final Grade Calculator</th><th>GPA Calculator</th></tr></thead><tbody>
+<tr><td>Main Purpose</td><td>Finds the exam score needed to reach your target grade</td><td>Calculates your grade point average</td></tr>
+<tr><td>Focus</td><td>One course</td><td>Multiple courses</td></tr>
+<tr><td>Required Inputs</td><td>Current grade, final exam weight, and target grade</td><td>Course grades and credit hours</td></tr>
+<tr><td>Main Result</td><td>Required final exam score or percentage</td><td>Semester or cumulative GPA</td></tr>
+<tr><td>Best Time to Use</td><td>Before a final exam</td><td>During or after a semester</td></tr>
+<tr><td>Academic Goal</td><td>Plan for a target course grade</td><td>Track overall academic progress</td></tr>
+<tr><td>Grade System</td><td>Uses percentages and exam weights</td><td>Uses grade points and credit hours</td></tr>
+</tbody></table></div>
+<h2>Common Errors in Computing Final Grade</h2>
+<p>If you enter the correct information, you will get a helpful result from a final grade calculator. But there are some minor errors that can result in a wrong answer. Do not do the following things when using the tool.</p>
+<h3>Entering the Wrong Current Grade</h3>
+<p>Avoid estimating the current average when the gradebook lists the actual average. A difference, no matter how small, can affect your exam score. Review your most recent grades before entering the number.</p>
+<h3>Using the Wrong Final Exam Weight</h3>
+<p>One of the most critical inputs is your exam weight. The calculator will display an incorrect answer if you type in 20% or any other percentage rather than 40%. Where the weight is not specified, refer to the syllabus or consult your teacher.</p>
+<h3>Forgetting Missing Assignments</h3>
+<p>Failure to complete assignments may impact the current grade. If there is a zero in your gradebook for an incomplete assignment, put it in your current grade. If there is missing work, do not leave it out unless it has been removed by your teacher.</p>
+<h3>Combine Percentages and Points</h3>
+<p>Some gradebooks show scores as points instead of percentages. For instance, you may have scored 80 out of 100 points. Before you enter the score into the calculator, convert it to a percentage.</p>
+<h2>How to Improve Your Final Course Grade Before Exams</h2>
+<p>When you want to get a specific grade, your final exam may be stressful. But there&#x27;s still time to boost your score. Try these strategies to plan more effectively and focus on achieving your goals.</p>
+<ul><li>Complete assignments and projects before the deadline.</li><li>Revisit past quiz errors and work on challenging areas.</li><li>Seek explanations from the teacher for lessons that are difficult.</li><li>Use review sessions to address questions or concerns before the final exam.</li><li>Take sample tests timed.</li><li>Spend extra time on challenging subjects.</li><li>It is important to keep your current grade up to date in the final grade calculator so you can monitor your needed exam grade.</li><li>Use <a href="/">EZ Grader</a> to convert your test scores into percentages and understand your performance.</li></ul>
+<h2>Frequently Asked Questions</h2>
+<h3>How Much Does the Final Exam Affect Your Grade?</h3>
+<p>It depends on the exam weight. A 50% final exam affects your grade more than a 20% exam.</p>
+<h3>What Score Do You Need on Your Final Exam?</h3>
+<p>Your required score depends on your current grade, exam weight, and target grade. Enter these values into the calculator to get your result.</p>
+<h3>Can You Find the Score Needed to Pass?</h3>
+<p>Yes, enter your school&#x27;s passing grade as your target to find the exam score you need.</p>
+<h3>Can My Final Grade Change After the Exam?</h3>
+<p>Yes, your final course grade changes when your final exam score is added to your completed coursework. Your result depends on your exam performance and its assigned weight.</p>
+<h3>Does It Support Weighted Grades?</h3>
+<p>Yes, it uses your current grade and final exam weight to calculate your required score.</p>
+<h3>What If My Required Score Exceeds 100%?</h3>
+<p>It means your target is not reachable through the final exam alone. Check your grades or ask about extra credit. You can also consider a lower target.</p>
+<h3>How Accurate Is the Calculator?</h3>
+<p>It gives accurate results when you enter correct values and follow the weighted grading method.</p>
+<h3>How Is a Final Grade Different from GPA?</h3>
+<p>A final grade represents your result in one course. GPA measures your performance across multiple courses. Both help you understand your academic progress.</p>
+<h2>Conclusion</h2>
+<p>Your final exam can make a big difference to your overall grade, but preparing without a clear target can feel stressful. A final grade calculator helps you understand the score you need before exam day. Enter your current grade, exam weight, and target grade to get your result. Use it to plan your studies, focus on important topics, and give your best effort to reach your academic goal.</p>
+</article>
+  </div>
+</main>
+
+
+<div class="wrap">
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li><li><a href="/#bulk">Bulk Checker</a></li><li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      </div>
+    <div class="footer-bottom">
+      <span>© 2026 easygraderr. All rights reserved.</span>
+      <span>Free to use on phone, tablet and computer.</span>
+    </div>
+  </footer>
+</div>
+
+<nav class="bottom-nav no-print" aria-label="Sections">
+  <div class="inner">
+    <a href="/#grader" data-nav="grader"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"></path></svg>Grader</a>
+    <a href="/#chart" data-nav="chart"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"></path><path d="M7 15l4-5 3 3 5-7"></path></svg>Chart</a>
+    <a href="/#bulk" data-nav="bulk"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Bulk</a>
+    <a href="/#guide" data-nav="guide"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Guide</a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+/* ---------- Toast & clipboard ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, msg){
+  function done(){ toast(msg); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function downloadCSV(filename, text){
+  var blob = new Blob([text], {type:"text/csv"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+/* Bottom nav active state */
+(function(){
+  var links = document.querySelectorAll(".bottom-nav a");
+  var map = { grader:"grader", chart:"chart-sec", bulk:"bulk", guide:"guide" };
+  if (!("IntersectionObserver" in window)) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      links.forEach(function(a){
+        var key = a.getAttribute("data-nav");
+        a.classList.toggle("active", map[key] === en.target.id);
+      });
+    });
+  }, { rootMargin:"-40% 0px -50% 0px" });
+  ["grader","chart-sec","bulk","guide"].forEach(function(id){ var el = $(id); if (el) obs.observe(el); });
+})();
+})();
+</script><script>
+(function(){
+"use strict";
+var GRADES=[
+ {g:"A+",mid:98.5,min:97},{g:"A",mid:94.5,min:93},{g:"A-",mid:91,min:90},
+ {g:"B+",mid:88,min:87},{g:"B",mid:84.5,min:83},{g:"B-",mid:81,min:80},
+ {g:"C+",mid:78,min:77},{g:"C",mid:74.5,min:73},{g:"C-",mid:71,min:70},
+ {g:"D+",mid:68,min:67},{g:"D",mid:64.5,min:63},{g:"D-",mid:61,min:60},
+ {g:"F",mid:30,min:0}
+];
+var $=function(id){return document.getElementById(id);};
+var mode="pct";
+var curEl=$("fg-cur"),desEl=$("fg-des"),curLEl=$("fg-curl"),desLEl=$("fg-desl"),wEl=$("fg-w"),slEl=$("fg-sl");
+function fmt(n){var r=Math.round(n*100)/100;return (r%1===0?String(r):String(r));}
+function letterFor(p){for(var i=0;i<GRADES.length;i++){if(p+1e-9>=GRADES[i].min)return GRADES[i].g;}return "F";}
+GRADES.forEach(function(x){
+ var o1=document.createElement("option");o1.value=x.g;o1.textContent=x.g+" (counted as "+fmt(x.mid)+"%)";if(x.g==="B")o1.selected=true;curLEl.appendChild(o1);
+ var o2=document.createElement("option");o2.value=x.g;o2.textContent=x.g+" (needs "+fmt(x.min)+"% or higher)";if(x.g==="A")o2.selected=true;desLEl.appendChild(o2);
+});
+function gradeObj(g){for(var i=0;i<GRADES.length;i++){if(GRADES[i].g===g)return GRADES[i];}return GRADES[GRADES.length-1];}
+function values(){
+ if(mode==="letter"){
+  var c=gradeObj(curLEl.value),d=gradeObj(desLEl.value);
+  return {cur:c.mid,des:d.min,curLabel:c.g,desLabel:d.g,assumed:"Your current "+c.g+" is counted as "+fmt(c.mid)+"%. Your target "+d.g+" is counted as "+fmt(d.min)+"%, the lowest percentage that earns that grade."};
+ }
+ return {cur:parseFloat(curEl.value),des:parseFloat(desEl.value),curLabel:"",desLabel:"",assumed:""};
+}
+function setMode(m){
+ mode=m;var p=m==="pct";
+ $("fg-mode-pct").setAttribute("aria-pressed",String(p));
+ $("fg-mode-letter").setAttribute("aria-pressed",String(!p));
+ $("fg-cur-pct-wrap").classList.toggle("hidden",!p);
+ $("fg-des-pct-wrap").classList.toggle("hidden",!p);
+ curLEl.classList.toggle("hidden",p);
+ desLEl.classList.toggle("hidden",p);
+ $("fg-letter-note").classList.toggle("hidden",p);
+ $("fg-cur-label").setAttribute("for",p?"fg-cur":"fg-curl");
+ $("fg-des-label").setAttribute("for",p?"fg-des":"fg-desl");
+ update();
+}
+function update(){
+ var v=values(),wt=parseFloat(wEl.value),sc=parseFloat(slEl.value);
+ var big=$("fg-big"),msg=$("fg-msg"),bd=$("fg-badge"),rows=$("fg-rows"),wi=$("fg-wi");
+ $("fg-sv").textContent=fmt(sc)+"%";
+ $("fg-assumed").textContent=v.assumed;
+ rows.innerHTML="";
+ var curOk=isFinite(v.cur)&&v.cur>=0&&v.cur<=120;
+ var desOk=isFinite(v.des)&&v.des>=0&&v.des<=100;
+ var wOk=isFinite(wt)&&wt>0&&wt<=100;
+ if(!curOk||!wOk){
+  big.textContent="—";bd.textContent="—";
+  msg.textContent="Enter a current grade from 0 to 120 and a final exam weight above 0 and up to 100.";
+  wi.textContent="Enter your current grade and the final exam weight to try scores.";
+  return;
+ }
+ var w=wt/100,base=v.cur*(1-w),fin=base+sc*w;
+ wi.textContent="You would finish with "+fmt(fin)+"% in the class, which is grade "+letterFor(fin)+".";
+ function need(d){return (d-base)/w;}
+ if(!desOk){
+  big.textContent="—";bd.textContent="—";
+  msg.textContent="Enter a target grade from 0 to 100.";
+ }else{
+  var n=need(v.des);
+  if(n<=0){
+   big.textContent="0%";bd.textContent="F";
+   msg.textContent="You already have it. Even a 0% on the final leaves you at "+fmt(base)+"%, grade "+letterFor(base)+", which meets your target grade.";
+  }else if(n>100){
+   var best=base+100*w;
+   big.textContent=fmt(n)+"%";bd.textContent=letterFor(n);
+   msg.textContent="That is over 100%, so this target grade is out of reach on the final alone. A perfect final would finish you at "+fmt(best)+"%, grade "+letterFor(best)+", which is the best possible course grade.";
+  }else{
+   big.textContent=fmt(n)+"%";bd.textContent=letterFor(n);
+   msg.textContent="Score at least "+fmt(n)+"% on the final to finish with "+fmt(v.des)+"% or higher in the class.";
+  }
+ }
+ GRADES.forEach(function(x){
+  var n=need(x.min),tr=document.createElement("tr");
+  var a=document.createElement("td"),b=document.createElement("td"),c=document.createElement("td"),btn=document.createElement("button");
+  btn.type="button";btn.className="fg-row-btn";btn.textContent=x.g;btn.setAttribute("aria-label","Set target grade to "+x.g);
+  a.appendChild(btn);b.textContent=fmt(x.min)+"% or higher";
+  c.textContent=n<=0?"Already safe":n>100?fmt(n)+"% (over 100%)":fmt(n)+"%";
+  if(desOk&&Math.abs(v.des-x.min)<1e-9)tr.className="fg-on";
+  function pick(){
+   if(mode==="letter"){desLEl.value=x.g;}else{desEl.value=x.min;}
+   update();
+  }
+  btn.addEventListener("click",function(e){e.stopPropagation();pick();});
+  tr.addEventListener("click",pick);
+  tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);rows.appendChild(tr);
+ });
+}
+[curEl,desEl,wEl,slEl].forEach(function(e){e.addEventListener("input",update);});
+curLEl.addEventListener("change",update);desLEl.addEventListener("change",update);
+$("fg-mode-pct").addEventListener("click",function(){setMode("pct");});
+$("fg-mode-letter").addEventListener("click",function(){setMode("letter");});
+$("fg-reset").addEventListener("click",function(){
+ curEl.value="82";desEl.value="85";wEl.value="30";slEl.value="80";
+ curLEl.value="B";desLEl.value="A";setMode("pct");
+});
+update();
+})();
+</script>
+</body>
+</html>
