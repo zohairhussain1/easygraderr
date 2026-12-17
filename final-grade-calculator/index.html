@@ -430,6 +430,28 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 .fg-article table.fg-letter-table{min-width:420px}
 .fg-article td,.fg-article th{overflow-wrap:break-word}
 @media(max-width:640px){.fg-article table{min-width:520px}.fg-article table.fg-letter-table{min-width:380px}}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.tools-button.active{color:var(--teal)}}
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How Much Does the Final Exam Affect Your Grade?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the exam weight. A 50% final exam affects your grade more than a 20% exam."}}, {"@type": "Question", "name": "What Score Do You Need on Your Final Exam?", "acceptedAnswer": {"@type": "Answer", "text": "Your required score depends on your current grade, exam weight, and target grade. Enter these values into the calculator to get your result."}}, {"@type": "Question", "name": "Can You Find the Score Needed to Pass?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, enter your school's passing grade as your target to find the exam score you need."}}, {"@type": "Question", "name": "Can My Final Grade Change After the Exam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, your final course grade changes when your final exam score is added to your completed coursework. Your result depends on your exam performance and its assigned weight."}}, {"@type": "Question", "name": "Does It Support Weighted Grades?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it uses your current grade and final exam weight to calculate your required score."}}, {"@type": "Question", "name": "What If My Required Score Exceeds 100%?", "acceptedAnswer": {"@type": "Answer", "text": "It means your target is not reachable through the final exam alone. Check your grades or ask about extra credit. You can also consider a lower target."}}, {"@type": "Question", "name": "How Accurate Is the Calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It gives accurate results when you enter correct values and follow the weighted grading method."}}, {"@type": "Question", "name": "How Is a Final Grade Different from GPA?", "acceptedAnswer": {"@type": "Answer", "text": "A final grade represents your result in one course. GPA measures your performance across multiple courses. Both help you understand your academic progress."}}]}</script>
 </head>
@@ -439,9 +461,14 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
     <div class="inner">
       <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/" data-route-link="home">Home</a>
-        <a href="/about-us/" data-route-link="about-us">About Us</a>
-        <a href="/contact-us/" data-route-link="contact-us">Contact Us</a>
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem" class="active" aria-current="page">Final Grade Calculator</a>
+          </div>
+        </div>
+        <a href="/contact-us/">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -714,12 +741,19 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
         <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
         <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
       </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Company">
         <h2>Company</h2>
         <ul>
-          <li><a href="/">Easy Grader</a></li><li><a href="/#bulk">Bulk Checker</a></li><li><a href="/about-us/">About Us</a></li>
+          <li><a href="/about-us/">About Us</a></li>
           <li><a href="/contact-us/">Contact Us</a></li>
-        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
           <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
         </ul>
       </nav>
@@ -890,6 +924,53 @@ $("fg-reset").addEventListener("click",function(){
  curLEl.value="B";desLEl.value="A";setMode("pct");
 });
 update();
+})();
+</script>
+
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
 })();
 </script>
 </body>
