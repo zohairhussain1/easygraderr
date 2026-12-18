@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://easygraderr.com/average-grade-calculator/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://easygraderr.com/privacy-policy/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
