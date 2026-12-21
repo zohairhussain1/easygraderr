@@ -812,7 +812,6 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
           <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
           <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
           <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
-          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
           <li><a href="/weighted-grade-calculator/" aria-current="page">Weighted Grade Calculator</a></li>
         </ul>
       </nav>
@@ -901,8 +900,8 @@ function targetNeeded(calc,target){
  const needed=(t*calc.denominator/100-calc.bankedWithExtra)/(calc.remaining/100);
  return{needed,status:needed<=0?"secured":needed>100?"out":"possible"};
 }
-function fmt(n,d=2){return Number.isFinite(n)?n.toFixed(d):"–"}
-function ceil2(n){return Math.ceil(n*100)/100}
+function fmt(n,d=2){if(!Number.isFinite(n))return"–";const f=10**d;return (Math.round((n+Math.sign(n)*1e-9)*f)/f).toFixed(d)}
+function ceil2(n){return Math.ceil((n-1e-9)*100)/100}
 
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
