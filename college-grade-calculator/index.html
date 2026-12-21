@@ -1,0 +1,2508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Calculate your college grade using weighted categories or total points. Find your current grade, remaining coursework, and the score needed to reach your target.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easygraderr.com/college-grade-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta property="og:title" content="College Grade Calculator – Calculate Your College Grade &amp; Final Score">
+<meta property="og:description" content="Calculate your college grade using weighted categories or total points. Find your current grade, remaining coursework, and the score needed to reach your target.">
+<meta property="og:url" content="https://easygraderr.com/college-grade-calculator/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="College Grade Calculator – Calculate Your College Grade &amp; Final Score">
+<meta name="twitter:description" content="Calculate your college grade using weighted categories or total points. Find your current grade, remaining coursework, and the score needed to reach your target.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>College Grade Calculator – Calculate Your College Grade &amp; Final Score</title>
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1512; --surface:#16211d; --surface-2:#1d2b26; --ink:#e8f0ec; --muted:#9db3aa;
+    --line:#2c3d36; --teal:#2fbf9f; --teal-dark:#7fe3c8; --teal-soft:#173b31;
+    --amber:#f2a93b; --amber-soft:#3a2c12; --red:#ff8a7a; --red-soft:#3d1f1b; --green-soft:#173325;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+@media (prefers-color-scheme: dark){.logo-mark{color:#06231c}}
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+@media (prefers-color-scheme: dark){.result{background:#0f2c24;color:#e8f0ec}}
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#06231c}}
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.pill{color:var(--teal)}}
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+@media (prefers-color-scheme: dark){.checklist li::before{color:var(--teal)}}
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.article strong,.prose strong,.callout strong,.miss-box strong{color:var(--teal)}}
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.site-nav a.active{color:var(--teal)}}
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+@media (prefers-color-scheme: dark){.calc-out{background:#0f2c24;color:#e8f0ec}}
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.tools-button.active{color:var(--teal)}}
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+@media (prefers-color-scheme:dark){.egavg-mode[aria-pressed=true]{color:#06231c}.egavg-btn{color:#06231c}.egavg-ghost{color:var(--teal)}}
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+</head>
+<body data-page="college-grade" class="redesign-page">
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem" class="active" aria-current="page">College Grade Calculator</a>
+          </div>
+        </div>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main class="wrap page-view" id="page-college-grade">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>College Grade Calculator</span></nav>
+    <div class="page-head">
+      <h1>College Grade Calculator: Calculate Your College Course Grade and Final Score</h1>
+      <div class="article">
+<p>The <a href="/">EasyGraderr</a> College Grade Calculator helps you calculate your current college grade, understand how different assignments contribute to your final result, and estimate the average score you need on your remaining coursework to reach your target grade.</p>
+      </div>
+    </div>
+
+    <section class="egcollege-tool-sec" aria-label="College Grade Calculator tool">
+<section class="egcollege-tool" id="egcollege-tool" aria-label="College Grade Calculator tool">
+    <div class="egcollege-seg" role="group" aria-label="Grading method">
+      <button type="button" id="egcollege-method-weighted" aria-pressed="true">Weighted Categories</button>
+      <button type="button" id="egcollege-method-total" aria-pressed="false">Total Points</button>
+    </div>
+    <p class="egcollege-instruction" id="egcollege-instruction">Leave Grade blank if not graded yet. Blank is pending, not zero.</p>
+
+    <div class="egcollege-inputs" id="egcollege-inputs"></div>
+    <button type="button" class="egcollege-linkbtn" id="egcollege-mode-link">Enter individual assignments instead (Advanced)</button>
+
+    <div class="egcollege-warnings" id="egcollege-warnings" aria-live="polite"></div>
+
+    <div class="egcollege-actions">
+      <button type="button" class="egcollege-linkbtn" id="egcollege-example">Use example</button>
+      <button type="button" class="egcollege-linkbtn" id="egcollege-clear">Clear all</button>
+      <button type="button" class="egcollege-linkbtn" id="egcollege-reset">Reset</button>
+    </div>
+
+    <div class="egcollege-result" id="egcollege-result" aria-live="polite">
+      <p class="egcollege-result-label">Current course grade, based on graded work so far</p>
+      <div class="egcollege-result-main">
+        <span class="egcollege-result-pct" id="egcollege-current-pct">–</span>
+        <span class="egcollege-badge" id="egcollege-current-letter">–</span>
+        <span class="egcollege-result-points" id="egcollege-current-points"></span>
+      </div>
+      <p class="egcollege-result-sentence" id="egcollege-result-sentence"></p>
+      <div class="egcollege-progress" id="egcollege-progress">
+        <div class="egcollege-progress-track" role="img" aria-label="Graded and remaining course progress" id="egcollege-progress-track">
+          <div class="egcollege-progress-fill" id="egcollege-progress-fill"></div>
+        </div>
+        <div class="egcollege-progress-labels">
+          <span id="egcollege-progress-graded"></span>
+          <span id="egcollege-progress-remaining"></span>
+        </div>
+      </div>
+      <div class="egcollege-result-grid">
+        <div class="egcollege-stat"><span class="egcollege-stat-label" id="egcollege-stat-banked-label">Banked</span><span class="egcollege-stat-value" id="egcollege-stat-banked">–</span></div>
+        <div class="egcollege-stat"><span class="egcollege-stat-label" id="egcollege-stat-graded-label">Graded</span><span class="egcollege-stat-value" id="egcollege-stat-graded">–</span></div>
+        <div class="egcollege-stat"><span class="egcollege-stat-label" id="egcollege-stat-remaining-label">Remaining</span><span class="egcollege-stat-value" id="egcollege-stat-remaining">–</span></div>
+        <div class="egcollege-stat"><span class="egcollege-stat-label">Best possible</span><span class="egcollege-stat-value" id="egcollege-stat-best">–</span></div>
+        <div class="egcollege-stat"><span class="egcollege-stat-label">Worst possible</span><span class="egcollege-stat-value" id="egcollege-stat-worst">–</span></div>
+      </div>
+      <p class="egcollege-projected egcollege-hidden" id="egcollege-projected"></p>
+    </div>
+
+    <div class="egcollege-target">
+      <div class="egcollege-target-row">
+        <label for="egcollege-target">Target</label>
+        <input id="egcollege-target" inputmode="decimal" value="90" aria-label="Target grade in percent">
+        <span>%</span>
+        <div class="egcollege-quick">
+          <button type="button" data-egcollege-quick="90">90</button>
+          <button type="button" data-egcollege-quick="80">80</button>
+          <button type="button" data-egcollege-quick="70">70</button>
+        </div>
+      </div>
+      <p class="egcollege-target-out" id="egcollege-target-out" aria-live="polite"></p>
+    </div>
+
+    <div class="egcollege-copyrow">
+      <button type="button" class="egcollege-btn egcollege-btn-copy" id="egcollege-copy">Copy result</button>
+      <textarea class="egcollege-copyfb egcollege-hidden" id="egcollege-copy-fallback" readonly aria-label="Result summary for manual copying"></textarea>
+    </div>
+
+    <details class="egcollege-more" id="egcollege-more">
+      <summary>More options</summary>
+      <div class="egcollege-more-body">
+        <h2>Needed for every letter grade</h2>
+        <div class="egcollege-tablewrap">
+          <table class="egcollege-table">
+            <thead><tr><th>Letter</th><th>Minimum overall grade</th><th>Needed on remaining</th><th>Status</th></tr></thead>
+            <tbody id="egcollege-letters-body"></tbody>
+          </table>
+        </div>
+
+        <h2>Calculation breakdown</h2>
+        <div class="egcollege-tablewrap" id="egcollege-contribution"></div>
+
+        <h2>Credit hours and quality points</h2>
+        <div class="egcollege-field">
+          <label for="egcollege-credits">Credit hours for this course</label>
+          <input id="egcollege-credits" inputmode="decimal" value="3">
+        </div>
+        <p id="egcollege-credits-out" aria-live="polite"></p>
+        <p class="egcollege-note">Estimate from your current letter grade. This is not a semester GPA.</p>
+
+        <h2>Grade scale and rounding</h2>
+        <div class="egcollege-field">
+          <label for="egcollege-scale">Grading scale</label>
+          <select id="egcollege-scale">
+            <option value="plusminus" selected>US Plus/Minus</option>
+            <option value="whole">Whole Letters</option>
+            <option value="custom">Custom cutoffs</option>
+          </select>
+        </div>
+        <div class="egcollege-customgrid egcollege-hidden" id="egcollege-custom">
+          <div class="egcollege-field"><label for="egcollege-cut-a">A minimum (%)</label><input id="egcollege-cut-a" inputmode="decimal" value="90"></div>
+          <div class="egcollege-field"><label for="egcollege-cut-b">B minimum (%)</label><input id="egcollege-cut-b" inputmode="decimal" value="80"></div>
+          <div class="egcollege-field"><label for="egcollege-cut-c">C minimum (%)</label><input id="egcollege-cut-c" inputmode="decimal" value="70"></div>
+          <div class="egcollege-field"><label for="egcollege-cut-d">D minimum (%)</label><input id="egcollege-cut-d" inputmode="decimal" value="60"></div>
+        </div>
+        <p class="egcollege-note egcollege-hidden" id="egcollege-custom-msg"></p>
+        <div class="egcollege-field" style="margin-top:10px">
+          <label for="egcollege-rounding">Rounding for letter grade</label>
+          <select id="egcollege-rounding">
+            <option value="none" selected>No rounding</option>
+            <option value="whole">Round to whole percent</option>
+            <option value="tenth">Round to one decimal</option>
+          </select>
+        </div>
+        <p class="egcollege-note">Grading policies vary by college and instructor. Your syllabus cutoffs and rounding policy win if they differ.</p>
+      </div>
+    </details>
+  </section>
+    </section>
+
+    <article class="article">
+<p>Keeping track of your college grades can be confusing, especially when your professor uses weighted assignments, quizzes, exams, projects, and other course components. Your learning management system may show individual scores without clearly explaining your overall course grade.</p>
+<p>Whether your course uses weighted categories or a total points grading system, you can enter your scores, review your calculations, and make a more informed study plan.</p>
+<p>Use this calculator to understand your academic progress, explore possible final grades, and plan your remaining coursework with greater confidence.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol class="toc-list">
+<li><a href="#what-is-a-college-grade-calculator">What Is a College Grade Calculator?</a></li>
+<li><a href="#how-to-use-the-college-grade-calculator">How to Use the College Grade Calculator</a></li>
+<li><a href="#weighted-categories-vs-total-points">Weighted Categories vs. Total Points</a></li>
+<li><a href="#how-to-calculate-your-current-college-grade">How to Calculate Your Current College Grade</a></li>
+<li><a href="#how-to-calculate-a-weighted-college-grade">How to Calculate a Weighted College Grade</a></li>
+<li><a href="#how-to-calculate-your-grade-using-total-points">How to Calculate Your Grade Using Total Points</a></li>
+<li><a href="#how-to-calculate-the-grade-you-need-on-your-final-exam">How to Calculate the Grade You Need on Your Final Exam</a></li>
+<li><a href="#best-and-worst-possible-final-grades">Best and Worst Possible Final Grades</a></li>
+<li><a href="#college-percentage-grades-and-letter-grades">College Percentage Grades and Letter Grades</a></li>
+<li><a href="#common-mistakes-when-calculating-college-grades">Common Mistakes When Calculating College Grades</a></li>
+<li><a href="#tips-for-improving-your-college-course-grade">Tips for Improving Your College Course Grade</a></li>
+<li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ol>
+
+<h2 id="what-is-a-college-grade-calculator">What Is a College Grade Calculator?</h2>
+<p>A college grade calculator is an online tool that helps students determine their current grade and estimate their final course grade based on assignment scores, exam results, category weights, and total points.</p>
+<p>Many college courses use different grading components, including:</p>
+<ul>
+<li>Homework and assignments</li>
+<li>Quizzes and class tests</li>
+<li>Midterm exams</li>
+<li>Final exams</li>
+<li>Projects and presentations</li>
+<li>Participation and attendance</li>
+</ul>
+<p>Each component may contribute a different percentage toward your overall course grade.</p>
+<p>For example, your professor might assign 20% of your final grade to homework, 20% to quizzes, 25% to a midterm exam, and 35% to a final exam.</p>
+<p>A college course grade calculator makes these calculations easier by organizing your scores and applying the grading rules you enter.</p>
+<p>It can also help answer an important question: What average do I need on my remaining coursework to achieve my desired grade?</p>
+
+<h2 id="how-to-use-the-college-grade-calculator">How to Use the College Grade Calculator</h2>
+<p>The EasyGraderr College Grade Calculator provides two calculation modes: Simple Mode and Advanced Mode.</p>
+<h3>1. Select Your Grading Method</h3>
+<p>Choose between Weighted Categories and Total Points using the toggle at the top of the calculator.</p>
+<p>Weighted Categories: Use this when your syllabus assigns percentages to categories such as exams, quizzes, and homework.<br>
+Total Points: Use this when your overall grade depends on the total points earned divided by the total points possible.</p>
+<p>Your choice should match the grading method described in your course syllabus.</p>
+<h3>2. Choose Simple Mode or Advanced Mode</h3>
+<p>Simple Mode is the default view. It is useful when your professor or gradebook already provides an <a href="/average-grade-calculator/">average for each grading category</a>.</p>
+<p>For example, you might know:</p>
+<ul>
+<li>Homework average: 90%</li>
+<li>Quiz average: 80%</li>
+<li>Midterm average: 75%</li>
+<li>Final exam: Not graded yet</li>
+</ul>
+<p>Enter each category's name, course weight, and current average. If only part of a category has been graded, use the "Partly graded?" link on that row to enter the portion of that category that has been graded.</p>
+<p>This mode is helpful when you know your category averages but do not want to enter every individual assignment.</p>
+<p>Advanced Mode is designed for students who want to calculate their grades using individual assignments. Select the "Enter individual assignments instead (Advanced)" link below the rows to switch.</p>
+<p>Depending on the selected grading method, you can enter information such as:</p>
+<ul>
+<li>Assignment or exam name</li>
+<li>Points earned</li>
+<li>Total possible points</li>
+<li>Graded or ungraded status</li>
+<li>The category to which an assignment belongs when using weighted categories</li>
+</ul>
+<p>This approach gives you more control over the information included in your calculation.</p>
+<p>For accurate projections in weighted mode, include all known assignments and future work that belongs to each category. If some future assignments or their possible points are unknown, your projection may be incomplete.</p>
+<h3>3. Enter Your Grades</h3>
+<p>Add the information requested by the calculator. Check that your scores, possible points, category weights, and grading statuses match your course syllabus or gradebook.</p>
+<p>Remember that an ungraded assignment is not automatically the same as an assignment with a score of zero.</p>
+<h3>4. Review Your Results</h3>
+<p>Your results update live as you type, so there is no Calculate button to press. Review the calculated results, including:</p>
+<ul>
+<li>Current course grade</li>
+<li>Banked course points</li>
+<li>Graded and remaining course weight</li>
+<li>Best and worst possible final grades</li>
+<li>Average required to reach your target grade</li>
+<li>Letter grade based on your selected grading scale</li>
+</ul>
+<p>These results can help you understand your current academic standing and what you may need to achieve on your remaining coursework.</p>
+
+<h2 id="weighted-categories-vs-total-points">Weighted Categories vs. Total Points</h2>
+<p>Before calculating your college grade, it is important to understand how your professor calculates the overall result.</p>
+<p>Two common approaches are weighted categories and total points.</p>
+<h3>What Is a Weighted Grading System?</h3>
+<p>In a weighted grading system, each category contributes a specific percentage toward your final course grade.</p>
+<p>For example:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Course Weight</th></tr></thead>
+<tbody>
+<tr><td>Homework</td><td>15%</td></tr>
+<tr><td>Quizzes</td><td>15%</td></tr>
+<tr><td>Midterm Exam</td><td>25%</td></tr>
+<tr><td>Final Exam</td><td>30%</td></tr>
+<tr><td>Projects</td><td>15%</td></tr>
+<tr><td>Total</td><td>100%</td></tr>
+</tbody></table></div>
+<p>In this example, the final exam contributes 30% of the overall course grade, while homework contributes 15%.</p>
+<p>A score of 90% in homework does not necessarily have the same impact as a score of 90% on the final exam because the two categories have different weights.</p>
+<p>Use Weighted Categories when your syllabus specifies category percentages.</p>
+<h3>What Is a Total Points Grading System?</h3>
+<p>In a total points system, your course grade is calculated by dividing the points you have earned by the total possible points included in the calculation.</p>
+<p>For example:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Assignment</th><th>Points Earned</th><th>Possible Points</th></tr></thead>
+<tbody>
+<tr><td>Homework 1</td><td>18</td><td>20</td></tr>
+<tr><td>Homework 2</td><td>45</td><td>50</td></tr>
+<tr><td>Quiz 1</td><td>16</td><td>20</td></tr>
+<tr><td>Midterm</td><td>80</td><td>100</td></tr>
+<tr><td>Total</td><td>159</td><td>190</td></tr>
+</tbody></table></div>
+<p>Your grade is:</p>
+<p class="example-line">159 ÷ 190 × 100 = 83.68%</p>
+<p>Use Total Points when your professor calculates your course grade from accumulated earned and possible points rather than category weights.</p>
+<h3>Which Grading Method Should You Choose?</h3>
+<p>Check your course syllabus first.</p>
+<p>If your professor assigns percentages to homework, quizzes, exams, and projects, choose Weighted Categories.</p>
+<p>If your professor adds all earned points and divides them by all possible points, choose Total Points.</p>
+<p>Do not assume that every course uses the same grading method. Choosing the wrong method can produce a different result from your professor's gradebook.</p>
+
+<h2 id="how-to-calculate-your-current-college-grade">How to Calculate Your Current College Grade</h2>
+<p>Your current college grade represents your performance on the coursework included in the calculation so far.</p>
+<p>It is not necessarily your final course grade because some assignments, exams, or projects may still be ungraded.</p>
+<p>The calculation depends on your course's grading method.</p>
+<p>For a basic total-points calculation:</p>
+<p class="example-line">Current Grade = (Points Earned ÷ Graded Points Possible) × 100</p>
+<p>For example, suppose you have earned 225 points out of 270 possible points on graded work.</p>
+<p class="example-line">Current Grade = (225 ÷ 270) × 100</p>
+<p class="example-line">Current Grade = 83.33%</p>
+<p>This means your current percentage on the graded work is 83.33%.</p>
+<p>However, if your course uses weighted categories, you must also account for each category's contribution and the portion of that category that has been graded.</p>
+
+<h2 id="how-to-calculate-a-weighted-college-grade">How to Calculate a Weighted College Grade</h2>
+<p>A weighted college grade is calculated by multiplying each category's average by its course weight and combining the category contributions.</p>
+<p>When only part of a category has been graded, its completed portion must also be considered when calculating the current course grade.</p>
+<h3>Weighted Grade Formula</h3>
+<p>For a course with partially completed categories:</p>
+<p class="example-line">Banked Course Points = Sum of (Category Weight × Category Average × Graded Portion)</p>
+<p>Use decimal values in the calculation. For example, 20% becomes 0.20 and 80% becomes 0.80.</p>
+<p>Then calculate:</p>
+<p class="example-line">Graded Course Weight = Sum of (Category Weight × Graded Portion)</p>
+<p>Finally:</p>
+<p class="example-line">Current Grade = (Banked Course Points ÷ Graded Course Weight) × 100</p>
+<h3>Weighted Grade Calculation Example</h3>
+<p>Suppose your course uses the following grading structure:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Weight</th><th>Current Average</th><th>Graded Portion</th></tr></thead>
+<tbody>
+<tr><td>Assignments</td><td>20%</td><td>90%</td><td>100%</td></tr>
+<tr><td>Quizzes</td><td>20%</td><td>80%</td><td>50%</td></tr>
+<tr><td>Midterm</td><td>25%</td><td>75%</td><td>100%</td></tr>
+<tr><td>Final Exam</td><td>35%</td><td>Not graded</td><td>0%</td></tr>
+</tbody></table></div>
+<p>Let's calculate your current grade step by step.</p>
+<p>Step 1: Calculate banked course points.</p>
+<ul class="example-points">
+<li>Assignments: 20 × 0.90 × 1.00 = 18</li>
+<li>Quizzes: 20 × 0.80 × 0.50 = 8</li>
+<li>Midterm: 25 × 0.75 × 1.00 = 18.75</li>
+<li>Final Exam: 35 × 0 = 0</li>
+</ul>
+<p>Total banked course points:</p>
+<p class="example-line">18 + 8 + 18.75 = 44.75</p>
+<p>Step 2: Calculate graded course weight.</p>
+<ul class="example-points">
+<li>Assignments: 20 × 1.00 = 20</li>
+<li>Quizzes: 20 × 0.50 = 10</li>
+<li>Midterm: 25 × 1.00 = 25</li>
+<li>Final Exam: 35 × 0 = 0</li>
+</ul>
+<p>Total graded course weight:</p>
+<p class="example-line">20 + 10 + 25 = 55%</p>
+<p>Step 3: Calculate your current grade.</p>
+<p class="example-line">44.75 ÷ 55 × 100 = 81.36%</p>
+<p>Your current weighted course grade is 81.36%.</p>
+<p>You have completed 55% of the course weight, and 45% remains.</p>
+<p>This example shows why a current grade and a final course grade are not always the same.</p>
+<h3>Example of College Grade Calculator Results</h3>
+<p>For the example above, the calculator results can be presented as follows:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Result</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Current Course Grade</td><td>81.36%</td></tr>
+<tr><td>Banked Course Points</td><td>44.75</td></tr>
+<tr><td>Graded Course Weight</td><td>55%</td></tr>
+<tr><td>Remaining Course Weight</td><td>45%</td></tr>
+<tr><td>Best Possible Final Grade</td><td>89.75%</td></tr>
+<tr><td>Worst Possible Final Grade</td><td>44.75%</td></tr>
+<tr><td>Average Needed for a 90% Target</td><td>100.56%</td></tr>
+</tbody></table></div>
+<p>The required average is higher than 100%, so reaching a 90% final course grade is mathematically impossible through the remaining work alone under these assumptions.</p>
+<figure class="example-card" aria-label="Example calculator results">
+<div class="example-card-head"><span>Current Course Grade</span><span class="example-card-big">81.36%</span></div>
+<div class="example-card-grid">
+<div><span>Banked Course Points</span><strong>44.75</strong></div>
+<div><span>Graded Course Weight</span><strong>55%</strong></div>
+<div><span>Remaining Course Weight</span><strong>45%</strong></div>
+<div><span>Best Possible Final Grade</span><strong>89.75%</strong></div>
+<div><span>Worst Possible Final Grade</span><strong>44.75%</strong></div>
+<div><span>Average Needed for a 90% Target</span><strong>100.56%</strong></div>
+</div>
+<figcaption>Example results from the calculator using the numbers above.</figcaption>
+</figure>
+
+<h2 id="how-to-calculate-your-grade-using-total-points">How to Calculate Your Grade Using Total Points</h2>
+<p>If your professor uses a total points grading system, you can calculate your grade by dividing earned points by possible points.</p>
+<h3>Total Points Formula</h3>
+<p class="example-line">Current Grade = (Total Earned Points ÷ Total Possible Graded Points) × 100</p>
+<p>For example, assume your graded coursework looks like this:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Assignment</th><th>Earned Points</th><th>Possible Points</th></tr></thead>
+<tbody>
+<tr><td>Homework</td><td>45</td><td>50</td></tr>
+<tr><td>Quiz</td><td>18</td><td>20</td></tr>
+<tr><td>Midterm Exam</td><td>82</td><td>100</td></tr>
+<tr><td>Project</td><td>90</td><td>100</td></tr>
+<tr><td>Total</td><td>235</td><td>270</td></tr>
+</tbody></table></div>
+<p>Now calculate:</p>
+<p class="example-line">235 ÷ 270 × 100 = 87.04%</p>
+<p>Your current grade is 87.04%.</p>
+<h3>What About Ungraded Assignments?</h3>
+<p>An assignment that has not been graded should not automatically be counted as zero when calculating your current grade.</p>
+<p>For example, if you have earned 235 points out of 270 graded possible points and still have a 100-point final exam remaining, your current grade is:</p>
+<p class="example-line">235 ÷ 270 × 100 = 87.04%</p>
+<p>It is not:</p>
+<p class="example-line">235 ÷ 370 × 100 = 63.51%</p>
+<p>The second calculation treats the ungraded final exam as zero. That may be appropriate only if your course policy or gradebook actually counts the missing work as zero.</p>
+<p>If an assignment has been graded and you received zero points, enter it as a graded zero. A real zero and an ungraded assignment are different.</p>
+
+<h2 id="how-to-calculate-the-grade-you-need-on-your-final-exam">How to Calculate the Grade You Need on Your Final Exam</h2>
+<p>One of the most common questions college students ask is: What <a href="/final-grade-calculator/">grade do I need on my final exam</a> to pass or reach my target course grade?</p>
+<p>The answer depends on your current performance, the weight of the final exam, and your desired overall grade.</p>
+<h3>Final Exam Grade Formula</h3>
+<p>When the final exam is the only remaining graded component:</p>
+<p class="example-line">Required Final Exam Score = (Target Course Grade − Current Banked Course Points) ÷ Final Exam Weight × 100</p>
+<p>Use the same percentage-point units for the target, banked points, and exam weight.</p>
+<h3>Example: What Do You Need on a Final Exam to Get 90%?</h3>
+<p>Suppose:</p>
+<ul>
+<li>Current banked course points: 44.75</li>
+<li>Remaining coursework weight: 45%</li>
+<li>Target course grade: 90%</li>
+</ul>
+<p>Calculation:</p>
+<p class="example-line">(90 − 44.75) ÷ 45 × 100</p>
+<p class="example-line">= 45.25 ÷ 45 × 100</p>
+<p class="example-line">= 100.56%</p>
+<p>You would need an average of 100.56% on the remaining coursework to finish with 90%.</p>
+<p>If your course does not offer extra credit or another grading adjustment, this target is not achievable through the remaining work alone.</p>
+<h3>What If You Have Multiple Assignments Remaining?</h3>
+<p>If your course has several ungraded assignments, the same calculation gives you the average you need across all remaining course weight.</p>
+<p>It does not necessarily tell you the exact score needed on one specific exam unless that exam is the only remaining component.</p>
+<p>For example, if you have a final exam, a project, and two quizzes remaining, the required average applies to those remaining components collectively.</p>
+
+<h2 id="best-and-worst-possible-final-grades">Best and Worst Possible Final Grades</h2>
+<p>A grade projection can help you understand the range of possible outcomes based on your remaining coursework.</p>
+<p>Two useful estimates are your best possible final grade and your worst possible final grade.</p>
+<h3>Best Possible Final Grade</h3>
+<p>Your best possible final grade assumes you earn 100% on all remaining coursework.</p>
+<p>For a weighted course:</p>
+<p class="example-line">Best Possible Final Grade = Banked Course Points + Remaining Course Weight</p>
+<p>Using the earlier example:</p>
+<ul>
+<li>Banked course points: 44.75</li>
+<li>Remaining course weight: 45%</li>
+</ul>
+<p>Best Possible Final Grade:</p>
+<p class="example-line">44.75 + 45 = 89.75%</p>
+<p>If you earn 100% on all remaining work, your final course grade would be 89.75%.</p>
+<h3>Worst Possible Final Grade</h3>
+<p>Your worst possible final grade assumes you earn 0% on all remaining coursework.</p>
+<p>For the same example:</p>
+<p class="example-line">Worst Possible Final Grade = Banked Course Points</p>
+<p>Worst Possible Final Grade:</p>
+<p class="example-line">44.75%</p>
+<p>This is the lowest possible final percentage if all remaining work contributes zero and no other course policies change the calculation.</p>
+<h3>Why Are These Estimates Useful?</h3>
+<p>These projections help you understand what is mathematically possible.</p>
+<p>If your target is below your worst possible final grade, you have already secured that target under the assumptions used.<br>
+If your target falls between the worst and best possible grades, you may still be able to achieve it.<br>
+If your target is higher than your best possible grade, it cannot be reached through the remaining coursework alone.</p>
+<p>Remember that projections are only as accurate as the information entered. Unknown assignments, dropped grades, extra credit, curves, and other syllabus rules can change the actual outcome.</p>
+
+<h2 id="college-percentage-grades-and-letter-grades">College Percentage Grades and Letter Grades</h2>
+<p>Many colleges use percentage grades and convert them into letter grades.</p>
+<p>A grading scale may include A, B, C, D, and F, with some institutions also using plus and minus grades.</p>
+<p>Here is an illustrative grading scale:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Percentage</th><th>Letter Grade</th></tr></thead>
+<tbody>
+<tr><td>90–100%</td><td>A</td></tr>
+<tr><td>80–89.99%</td><td>B</td></tr>
+<tr><td>70–79.99%</td><td>C</td></tr>
+<tr><td>60–69.99%</td><td>D</td></tr>
+<tr><td>Below 60%</td><td>F</td></tr>
+</tbody></table></div>
+<p>This is only an example. Your college or professor may use different grade cutoffs.</p>
+<p>Some institutions use a plus/minus system, such as A-, B+, B-, and C+. Others use different minimum percentages for passing grades.</p>
+<p>Always check your course syllabus or official grading policy before interpreting your percentage as a final letter grade.</p>
+
+<h2 id="common-mistakes-when-calculating-college-grades">Common Mistakes When Calculating College Grades</h2>
+<p>Even a small mistake in your inputs can change your calculated course grade. Watch out for these common problems.</p>
+<h3>1. Using the Wrong Grading Method</h3>
+<p>A weighted course and a total points course do not use the same calculation.</p>
+<p>Check your syllabus before choosing a method.</p>
+<h3>2. Treating Every Ungraded Assignment as Zero</h3>
+<p>An assignment that has not been graded is not necessarily worth zero.</p>
+<p>If an assignment is ungraded and is not being counted as zero, exclude it from your current-grade calculation. If it has actually been graded and received zero points, include the zero.</p>
+<h3>3. Forgetting Category Weights</h3>
+<p>In a weighted grading system, each category has a specific contribution to your final course grade.</p>
+<p>Do not simply average your homework, quiz, and exam percentages unless your course treats them equally.</p>
+<h3>4. Entering Incorrect Possible Points</h3>
+<p>In a total points system, possible points matter as much as earned points.</p>
+<p>For example, earning 18 out of 20 is not the same as earning 18 out of 50.</p>
+<p>Always check the maximum points for each assignment.</p>
+<h3>5. Ignoring Future Assignments</h3>
+<p>Your grade projection may be incomplete if you leave out known future exams, projects, quizzes, or other coursework.</p>
+<p>For a more useful estimate, include all known remaining work.</p>
+<h3>6. Forgetting Course Policies</h3>
+<p>Some professors drop the lowest quiz, allow extra credit, curve exam scores, or apply special grading rules.</p>
+<p>A basic grade calculation may not automatically account for these policies.</p>
+<p>Read your syllabus and check how each policy affects your final grade.</p>
+
+<h2 id="tips-for-improving-your-college-course-grade">Tips for Improving Your College Course Grade</h2>
+<p>Calculating your current grade is useful, but the next step is deciding how to improve it.</p>
+<p>Here are practical ways to manage your coursework.</p>
+<h3>1. Check Your Course Syllabus</h3>
+<p>Review your syllabus to understand category weights, assignment deadlines, exam percentages, and grade cutoffs.</p>
+<p>It is the best starting point for accurate grade calculations.</p>
+<h3>2. Identify High-Weight Categories</h3>
+<p>An exam worth 30% of your final grade usually has a larger impact than a quiz worth 2%.</p>
+<p>Prioritize preparation based on the weight and remaining opportunities in each category.</p>
+<h3>3. Track Your Scores Regularly</h3>
+<p>Do not wait until the end of the semester to calculate your course grade.</p>
+<p>Update your scores after assignments, quizzes, and exams are graded.</p>
+<h3>4. Plan Around Your Target Grade</h3>
+<p>Calculate the average you need on remaining work to reach your desired result.</p>
+<p>A clear target can help you decide how to organize your study time.</p>
+<h3>5. Ask Your Professor About Unclear Policies</h3>
+<p>If you are unsure whether missing assignments count as zero, whether the lowest quiz is dropped, or how extra credit is applied, ask your instructor.</p>
+<p>Do not rely on assumptions when calculating your final grade.</p>
+<h3>6. Focus on Consistent Progress</h3>
+<p>Create a realistic study schedule, review difficult topics regularly, and start preparing for major exams early.</p>
+<p>Small improvements across multiple assignments can make a meaningful difference to your overall course performance.</p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3>1. How do I calculate my overall college grade if my professor does not show it?</h3>
+<p>First, check your course syllabus to identify the grading method and category weights. If your course uses weighted categories, multiply each category's average by its weight and account for the portion that has been graded. If your course uses total points, divide your earned points by your graded possible points and multiply by 100.</p>
+<p>A college grade calculator can make either calculation easier.</p>
+<h3>2. Why is my grade different in Canvas, Blackboard, or another gradebook?</h3>
+<p>Your learning management system may use settings or grading rules that affect the displayed grade. For example, it may exclude ungraded assignments, include missing work as zero, use weighted categories, or apply special assignment-group rules.</p>
+<p>Check the gradebook settings and course syllabus before comparing its result with a manual calculation.</p>
+<h3>3. Should I include missing assignments when calculating my current grade?</h3>
+<p>It depends on how your professor treats missing work.</p>
+<p>If an assignment is still ungraded and is not being counted as zero, exclude it from your current-grade calculation. If the assignment is officially marked as missing and your professor counts it as zero, include the zero as a graded result.</p>
+<p>The distinction between ungraded work and an actual zero is important.</p>
+<h3>4. Why does a weighted grade calculator show a different result from a simple average?</h3>
+<p>A simple average gives equal importance to each score. A weighted average accounts for the percentage each category contributes to your final course grade.</p>
+<p>For example, a final exam worth 40% of your course grade has a greater impact than a quiz worth 5%, even if both scores are the same percentage.</p>
+<h3>5. How do I calculate my college grade if assignments have different point values?</h3>
+<p>Add the points earned across graded assignments, then divide by the total possible points for those assignments.</p>
+<p>For example, if you earn 45 points out of 50 on one assignment and 18 out of 20 on another, your total is 63 out of 70.</p>
+<p class="example-line">63 ÷ 70 × 100 = 90%.</p>
+<p>This method works when your course uses a total points grading system.</p>
+<h3>6. What if my professor drops the lowest quiz or assignment?</h3>
+<p>Some courses automatically remove the lowest score from a category or assignment group.</p>
+<p>Check your syllabus to understand which scores are eligible to be dropped and when the rule applies. Do not remove a score from your calculation unless the course policy allows it.</p>
+<p>If your calculator does not have a dedicated dropped-score feature, account for the policy carefully when entering your eligible scores.</p>
+<h3>7. Can extra credit change my final college grade?</h3>
+<p>Yes. Extra credit may increase your overall grade, but the effect depends on how your professor applies it.</p>
+<p>It might add points to an assignment, increase a category score, or contribute directly to the course total.</p>
+<p>Check your instructor's rules before including extra credit in a grade projection.</p>
+<h3>8. Why does my current grade look higher than my overall course grade?</h3>
+<p>Your current grade may be based only on completed and graded work, while your overall course grade may include missing assignments, ungraded work counted as zero, or other gradebook rules.</p>
+<p>For example, a student may have an 85% average on completed assignments but a lower projected result when a large remaining exam is included.</p>
+<p>Always check what your gradebook includes in its calculation.</p>
+<h3>9. Can I use my current grade to predict my final college grade?</h3>
+<p>Your current grade shows your performance so far. It does not guarantee your final grade.</p>
+<p>To estimate your final result, you also need to consider the weight and possible scores of your remaining coursework.</p>
+<p>A grade projection can show your best possible result, worst possible result, and the average needed to reach a target.</p>
+<h3>10. What should I do if my manual grade calculation does not match my professor's result?</h3>
+<p>Review your syllabus and gradebook carefully. Check whether your professor uses weighted categories, total points, dropped scores, extra credit, curves, rounding, or other grading rules.</p>
+<p>Also confirm that you have entered all earned points, possible points, and assignment statuses correctly.</p>
+<p>If the difference remains unclear, ask your professor to explain the course-grade calculation.</p>
+<h3>11. What is a good college grade percentage?</h3>
+<p>A good percentage depends on your institution's grading scale, course requirements, and academic goals.</p>
+<p>For example, some grading scales consider 90% or higher an A, while others use different cutoffs.</p>
+<p>Check your syllabus or college grading policy to understand what each percentage means in your course.</p>
+<h3>12. How do I know what score I need to pass a college class?</h3>
+<p>Find the minimum percentage required to pass, calculate your current banked course points, and identify the weight of your remaining coursework.</p>
+<p>Then calculate the average you need across the remaining work to reach the passing percentage.</p>
+<p>If the required average is greater than 100%, the target cannot be reached through the remaining work alone under the assumptions used.</p>
+<h3>13. Is my college course grade the same as my GPA?</h3>
+<p>No. A course grade is the percentage or letter grade you earn in an individual class.</p>
+<p>Your GPA, or Grade Point Average, is calculated using grades and credit hours across multiple courses according to your institution's grading system.</p>
+<p>A college grade calculator helps calculate an individual course grade; it does not automatically determine your cumulative GPA.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Understanding your college grade is an important part of staying on top of your academic progress. Whether your course uses weighted categories or a total points grading system, knowing how your scores contribute to your overall result can help you make better decisions throughout the semester.</p>
+<p>By tracking your assignments, quizzes, exams, and remaining coursework, you can see where you currently stand and what you need to achieve your target grade. Just remember to follow your course syllabus, account for ungraded assignments correctly, and use the grading rules set by your professor.</p>
+<p>A reliable grade calculation is not just about knowing your current percentage. It is also about understanding your remaining opportunities and planning your next steps.</p>
+
+    </article>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/" aria-current="page">College Grade Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<button type="button" class="egcollege-sticky egcollege-sticky-hidden" id="egcollege-sticky" aria-label="See your full result"></button>
+<script>
+"use strict";
+/* College Grade Calculator: pure calculation logic first, UI after.
+   The pure part has no DOM access so it can be unit tested in Node. */
+var EGCollege = (function () {
+
+  function parseNum(value) {
+    if (value === null || value === undefined) return null;
+    var s = String(value).trim();
+    if (s === "") return null;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function isBad(n) { return n === null || (typeof n === "number" && isNaN(n)); }
+  function fmt2(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "–";
+    return (Math.round(n * 100) / 100).toFixed(2);
+  }
+  function fmtTrim(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "–";
+    var r = Math.round(n * 100) / 100;
+    return String(r);
+  }
+  /* Needed scores are never rounded down. The tiny epsilon stops a value
+     like 97.2500000001 (floating point noise) becoming 97.26. */
+  function ceil2(n) { return Math.ceil(n * 100 - 1e-9) / 100; }
+  function fmtNeeded(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "–";
+    if (n <= 0) return "0.00";
+    return ceil2(n).toFixed(2);
+  }
+  function nameOr(value, fallback) {
+    var s = String(value == null ? "" : value).trim().slice(0, 40);
+    return s === "" ? fallback : s;
+  }
+
+  var PLUS_MINUS = [
+    { letter: "A+", min: 97, points: 4.0 }, { letter: "A", min: 93, points: 4.0 },
+    { letter: "A-", min: 90, points: 3.7 }, { letter: "B+", min: 87, points: 3.3 },
+    { letter: "B", min: 83, points: 3.0 }, { letter: "B-", min: 80, points: 2.7 },
+    { letter: "C+", min: 77, points: 2.3 }, { letter: "C", min: 73, points: 2.0 },
+    { letter: "C-", min: 70, points: 1.7 }, { letter: "D+", min: 67, points: 1.3 },
+    { letter: "D", min: 63, points: 1.0 }, { letter: "D-", min: 60, points: 0.7 },
+    { letter: "F", min: -Infinity, points: 0.0 }
+  ];
+  function wholeScale(cut) {
+    return [
+      { letter: "A", min: cut.A, points: 4.0 }, { letter: "B", min: cut.B, points: 3.0 },
+      { letter: "C", min: cut.C, points: 2.0 }, { letter: "D", min: cut.D, points: 1.0 },
+      { letter: "F", min: -Infinity, points: 0.0 }
+    ];
+  }
+  function validCustom(cut) {
+    if (!cut) return false;
+    var vals = [cut.A, cut.B, cut.C, cut.D];
+    for (var i = 0; i < vals.length; i++) {
+      if (typeof vals[i] !== "number" || !isFinite(vals[i]) || vals[i] < 0 || vals[i] > 100) return false;
+    }
+    return cut.A > cut.B && cut.B > cut.C && cut.C > cut.D;
+  }
+  function getScale(type, custom, lastValidCustom) {
+    if (type === "whole") return wholeScale({ A: 90, B: 80, C: 70, D: 60 });
+    if (type === "custom") {
+      if (validCustom(custom)) return wholeScale(custom);
+      if (validCustom(lastValidCustom)) return wholeScale(lastValidCustom);
+      return wholeScale({ A: 90, B: 80, C: 70, D: 60 });
+    }
+    return PLUS_MINUS;
+  }
+  function applyRounding(pct, rounding) {
+    if (rounding === "whole") return Math.round(pct);
+    if (rounding === "tenth") return Math.round(pct * 10) / 10;
+    return pct;
+  }
+  function letterFor(pct, scale, rounding) {
+    if (pct === null || pct === undefined || !isFinite(pct)) return null;
+    var p = applyRounding(pct, rounding);
+    for (var i = 0; i < scale.length; i++) {
+      if (p >= scale[i].min) return scale[i];
+    }
+    return scale[scale.length - 1];
+  }
+
+  /* ---------- defaults ---------- */
+  function defaults() {
+    return {
+      sw: [
+        { name: "Assignments", score: "90", weight: "20", graded: "100" },
+        { name: "Quizzes", score: "80", weight: "20", graded: "50" },
+        { name: "Midterm", score: "75", weight: "25", graded: "100" },
+        { name: "Final", score: "", weight: "35", graded: "0" }
+      ],
+      aw: [
+        { name: "Assignments", weight: "20", assignments: [{ name: "Assignments", earned: "90", possible: "100", graded: true }] },
+        { name: "Quizzes", weight: "20", assignments: [
+          { name: "Quizzes so far", earned: "80", possible: "100", graded: true },
+          { name: "Quizzes remaining", earned: "", possible: "100", graded: false }
+        ] },
+        { name: "Midterm", weight: "25", assignments: [{ name: "Midterm", earned: "75", possible: "100", graded: true }] },
+        { name: "Final", weight: "35", assignments: [{ name: "Final exam", earned: "", possible: "100", graded: false }] }
+      ],
+      st: { earned: "235", gradedPossible: "270", remainingPossible: "100", expected: "" },
+      at: [
+        { name: "Homework", earned: "45", possible: "50", graded: true },
+        { name: "Quiz", earned: "18", possible: "20", graded: true },
+        { name: "Midterm", earned: "82", possible: "100", graded: true },
+        { name: "Project", earned: "90", possible: "100", graded: true },
+        { name: "Final exam", earned: "", possible: "100", graded: false }
+      ]
+    };
+  }
+
+  /* ---------- assignment validation ----------
+     Returns {ok, reason} where reason is "possible", "earned" or null. */
+  function checkAssignment(a) {
+    var possible = parseNum(a.possible);
+    if (isBad(possible) || possible <= 0) return { ok: false, reason: "possible" };
+    if (a.graded) {
+      var earned = parseNum(a.earned);
+      if (isBad(earned) || earned < 0) return { ok: false, reason: "earned" };
+      if (earned / possible > 1.10 + 1e-12) return { ok: false, reason: "earned" };
+    }
+    return { ok: true, reason: null };
+  }
+
+  /* Reduce one Advanced weighted category to {average, gradedPortion, ...}. */
+  function reduceCategory(cat, index, warnings) {
+    var weight = parseNum(cat.weight);
+    var detail = {
+      name: nameOr(cat.name, "Category " + (index + 1)),
+      weight: isBad(weight) ? null : weight,
+      score: null, gradedPct: 0, points: null, upTo: null,
+      assignments: [], valid: false, pending: true
+    };
+    if (isBad(weight) || weight <= 0 || weight > 100) {
+      warnings.invalid += 1;
+      return detail;
+    }
+    detail.valid = true;
+    detail.upTo = weight;
+    var gradedEarned = 0, gradedPossible = 0, knownPossible = 0;
+    (cat.assignments || []).forEach(function (a, ai) {
+      var chk = checkAssignment(a);
+      var ad = {
+        name: nameOr(a.name, "Assignment " + (ai + 1)),
+        earned: a.graded ? parseNum(a.earned) : null,
+        possible: parseNum(a.possible),
+        graded: !!a.graded, valid: chk.ok
+      };
+      detail.assignments.push(ad);
+      if (!chk.ok) {
+        if (chk.reason === "possible") warnings.possible += 1; else warnings.invalid += 1;
+        return;
+      }
+      knownPossible += ad.possible;
+      if (ad.graded) { gradedEarned += ad.earned; gradedPossible += ad.possible; }
+    });
+    if (gradedPossible > 0) {
+      detail.score = gradedEarned / gradedPossible * 100;
+      detail.pending = false;
+    }
+    detail.gradedPct = knownPossible > 0 ? gradedPossible / knownPossible * 100 : 0;
+    detail.points = detail.pending ? null : weight * (detail.gradedPct / 100) * detail.score / 100;
+    return detail;
+  }
+
+  function finishWeighted(categories, warnings) {
+    var entered = 0, gradedWeight = 0, banked = 0, anyValid = false;
+    categories.forEach(function (c) {
+      if (!c.valid) return;
+      anyValid = true;
+      entered += c.weight;
+      gradedWeight += c.weight * c.gradedPct / 100;
+      if (c.points !== null) banked += c.points;
+    });
+    var denominator = Math.max(100, entered);
+    var remaining = denominator - gradedWeight;
+    var result = {
+      method: "weighted", validAny: anyValid,
+      entered: entered, gradedAmt: gradedWeight, remainingAmt: remaining,
+      denominator: denominator, unentered: Math.max(0, 100 - entered),
+      banked: banked,
+      current: gradedWeight > 0 ? banked / gradedWeight * 100 : null,
+      best: anyValid ? (banked + remaining) / denominator * 100 : null,
+      worst: anyValid ? banked / denominator * 100 : null,
+      projected: null, detail: categories, warnings: warnings
+    };
+    if (entered > 0 && entered < 100) {
+      warnings.messages.push("Weights entered: " + fmtTrim(entered) + "%. The other " +
+        fmtTrim(100 - entered) + "% is treated as remaining work.");
+    } else if (entered > 100) {
+      warnings.messages.push("Weights entered: " + fmtTrim(entered) +
+        "%. Check your syllabus. Results use " + fmtTrim(entered) + "% as the full course total.");
+    }
+    return result;
+  }
+
+  function newWarnings() { return { invalid: 0, possible: 0, messages: [] }; }
+  function warningMessages(w, rowWord) {
+    var msgs = w.messages.slice();
+    if (w.invalid > 0) {
+      msgs.push(w.invalid + " " + rowWord + (w.invalid === 1 ? " is" : "s are") +
+        " not counted. Check the values entered.");
+    }
+    if (w.possible > 0) {
+      msgs.push(w.possible + " assignment" + (w.possible === 1 ? " is" : "s are") +
+        " not counted. Add the possible points so the remaining amount is exact.");
+    }
+    return msgs;
+  }
+
+  function computeSimpleWeighted(rows) {
+    var warnings = newWarnings();
+    var categories = (rows || []).map(function (row, i) {
+      var weight = parseNum(row.weight);
+      var score = parseNum(row.score);
+      var graded = parseNum(row.graded);
+      var detail = {
+        name: nameOr(row.name, "Category " + (i + 1)),
+        weight: isBad(weight) ? null : weight,
+        score: null, gradedPct: 0, points: null, upTo: null,
+        assignments: [], valid: false, pending: true
+      };
+      if (isBad(weight) || weight <= 0 || weight > 100) { warnings.invalid += 1; return detail; }
+      if (score !== null && (isNaN(score) || score < 0 || score > 110)) { warnings.invalid += 1; return detail; }
+      if (graded !== null && (isNaN(graded) || graded < 0 || graded > 100)) { warnings.invalid += 1; return detail; }
+      detail.valid = true;
+      detail.upTo = weight;
+      if (score === null) {
+        if (graded !== null && graded > 0) {
+          warnings.messages.push(detail.name + " has a graded portion but no score. " +
+            "Its weight counts as remaining work. Add the score to count its points.");
+        }
+        return detail;
+      }
+      detail.score = score;
+      detail.pending = false;
+      detail.gradedPct = graded === null ? 100 : graded;
+      detail.points = weight * (detail.gradedPct / 100) * score / 100;
+      return detail;
+    });
+    var result = finishWeighted(categories, warnings);
+    result.warnings = warningMessages(warnings, "row");
+    return result;
+  }
+
+  function computeAdvancedWeighted(cats) {
+    var warnings = newWarnings();
+    var categories = (cats || []).map(function (cat, i) { return reduceCategory(cat, i, warnings); });
+    var result = finishWeighted(categories, warnings);
+    result.warnings = warningMessages(warnings, "row");
+    return result;
+  }
+
+  function finishTotalPoints(earned, gradedPossible, remainingPossible, expected, detail, warnings, validAny) {
+    var totalPossible = gradedPossible + remainingPossible;
+    var projected = null;
+    if (expected !== null && totalPossible > 0) {
+      projected = (earned + expected) / totalPossible * 100;
+    }
+    return {
+      method: "total", validAny: validAny,
+      entered: totalPossible, gradedAmt: gradedPossible, remainingAmt: remainingPossible,
+      denominator: totalPossible, unentered: 0,
+      banked: earned,
+      current: gradedPossible > 0 ? earned / gradedPossible * 100 : null,
+      best: validAny && totalPossible > 0 ? (earned + remainingPossible) / totalPossible * 100 : null,
+      worst: validAny && totalPossible > 0 ? earned / totalPossible * 100 : null,
+      projected: projected, detail: detail, warnings: warnings
+    };
+  }
+
+  function computeSimpleTotal(st) {
+    var warnings = newWarnings();
+    var earned = parseNum(st.earned);
+    var gradedPossible = parseNum(st.gradedPossible);
+    var remainingPossible = parseNum(st.remainingPossible);
+    var expected = parseNum(st.expected);
+    var valid = true;
+    if (gradedPossible === null) gradedPossible = 0;
+    if (remainingPossible === null) remainingPossible = 0;
+    if (isNaN(gradedPossible) || gradedPossible < 0) { valid = false; warnings.invalid += 1; }
+    if (isNaN(remainingPossible) || remainingPossible < 0) { valid = false; warnings.invalid += 1; }
+    if (earned === null) earned = 0;
+    if (isNaN(earned) || earned < 0) { valid = false; warnings.invalid += 1; }
+    if (valid && gradedPossible > 0 && earned / gradedPossible > 1.10 + 1e-12) {
+      valid = false;
+      warnings.messages.push("Points earned are more than 110% of the possible points on graded work. Check the points entered.");
+    }
+    if (valid && gradedPossible === 0 && earned > 0) {
+      valid = false;
+      warnings.messages.push("Points earned need possible points on graded work. Check the points entered.");
+    }
+    var expectedVal = null;
+    if (expected !== null) {
+      if (isNaN(expected) || expected < 0 ||
+          (remainingPossible > 0 && expected / remainingPossible > 1.10 + 1e-12)) {
+        warnings.messages.push("Expected earned points on remaining work are not counted. Check that value.");
+      } else {
+        expectedVal = expected;
+      }
+    }
+    var detail = [
+      { name: "Graded work", earned: valid ? earned : null, possible: gradedPossible, graded: true, valid: valid },
+      { name: "Remaining work", earned: expectedVal, possible: remainingPossible, graded: false, valid: true }
+    ];
+    var result = finishTotalPoints(
+      valid ? earned : 0, valid ? gradedPossible : 0, valid ? remainingPossible : 0,
+      valid ? expectedVal : null, detail, [], valid);
+    if (!valid) { result.current = null; result.best = null; result.worst = null; result.projected = null; }
+    result.warnings = warningMessages(warnings, "value");
+    return result;
+  }
+
+  function computeAdvancedTotal(rows) {
+    var warnings = newWarnings();
+    var earned = 0, gradedPossible = 0, remainingPossible = 0, anyValid = false;
+    var detail = (rows || []).map(function (a, i) {
+      var chk = checkAssignment(a);
+      var d = {
+        name: nameOr(a.name, "Assignment " + (i + 1)),
+        earned: a.graded ? parseNum(a.earned) : null,
+        possible: parseNum(a.possible),
+        graded: !!a.graded, valid: chk.ok
+      };
+      if (!chk.ok) {
+        if (chk.reason === "possible") warnings.possible += 1; else warnings.invalid += 1;
+        return d;
+      }
+      anyValid = true;
+      if (d.graded) { earned += d.earned; gradedPossible += d.possible; }
+      else { remainingPossible += d.possible; }
+      return d;
+    });
+    var result = finishTotalPoints(earned, gradedPossible, remainingPossible, null, detail, [], anyValid);
+    result.warnings = warningMessages(warnings, "assignment");
+    return result;
+  }
+
+  function compute(combo, data) {
+    if (combo === "sw") return computeSimpleWeighted(data.sw);
+    if (combo === "aw") return computeAdvancedWeighted(data.aw);
+    if (combo === "st") return computeSimpleTotal(data.st);
+    return computeAdvancedTotal(data.at);
+  }
+
+  /* Needed average on the remaining amount. One formula covers both
+     methods: banked is banked course points or earned points, and the
+     denominator is the course weight total or total possible points. */
+  function neededFor(result, target) {
+    if (!result || result.remainingAmt <= 0 || result.denominator <= 0) return null;
+    if (target === null || target === undefined || isNaN(target)) return null;
+    return (target * result.denominator / 100 - result.banked) * 100 / result.remainingAmt;
+  }
+  function statusFor(needed) {
+    if (needed === null || needed === undefined || !isFinite(needed)) return null;
+    if (needed <= 0) return "Already secured";
+    if (needed <= 100) return "Possible";
+    if (needed <= 110) return "Possible only with extra credit";
+    return "Out of reach";
+  }
+
+  /* ---------- conversions, first switch to an unedited combination ---------- */
+  function simpleWeightedToAdvanced(rows) {
+    return (rows || []).map(function (row) {
+      var score = parseNum(row.score);
+      var graded = parseNum(row.graded);
+      var assignments = [];
+      if (score === null || isNaN(score)) {
+        assignments.push({ name: nameOr(row.name, "Category"), earned: "", possible: "100", graded: false });
+      } else {
+        var g = graded === null || isNaN(graded) ? 100 : graded;
+        assignments.push({ name: nameOr(row.name, "Category"), earned: String(score), possible: "100", graded: true });
+        if (g > 0 && g < 100) {
+          assignments.push({
+            name: nameOr(row.name, "Category") + " remaining", earned: "",
+            possible: String(Math.round(100 * (100 - g) / g * 100) / 100), graded: false
+          });
+        } else if (g === 0) {
+          assignments = [{ name: nameOr(row.name, "Category"), earned: "", possible: "100", graded: false }];
+        }
+      }
+      return { name: row.name || "", weight: row.weight || "", assignments: assignments };
+    });
+  }
+  function advancedWeightedToSimple(cats) {
+    var warnings = newWarnings();
+    return (cats || []).map(function (cat, i) {
+      var d = reduceCategory(cat, i, warnings);
+      return {
+        name: cat.name || "",
+        score: d.score === null ? "" : String(Math.round(d.score * 100) / 100),
+        weight: cat.weight || "",
+        graded: String(Math.round(d.gradedPct * 100) / 100)
+      };
+    });
+  }
+  function simpleTotalToAdvanced(st) {
+    var rows = [{
+      name: "Graded work", earned: st.earned || "", possible: st.gradedPossible || "", graded: true
+    }];
+    var remaining = parseNum(st.remainingPossible);
+    if (remaining !== null && !isNaN(remaining) && remaining > 0) {
+      rows.push({ name: "Remaining work", earned: "", possible: st.remainingPossible, graded: false });
+    }
+    return rows;
+  }
+  function advancedTotalToSimple(rows) {
+    var r = computeAdvancedTotal(rows);
+    return {
+      earned: String(Math.round(r.banked * 100) / 100),
+      gradedPossible: String(Math.round(r.gradedAmt * 100) / 100),
+      remainingPossible: String(Math.round(r.remainingAmt * 100) / 100),
+      expected: ""
+    };
+  }
+
+  return {
+    parseNum: parseNum, fmt2: fmt2, fmtTrim: fmtTrim, ceil2: ceil2, fmtNeeded: fmtNeeded,
+    defaults: defaults, compute: compute,
+    computeSimpleWeighted: computeSimpleWeighted,
+    computeAdvancedWeighted: computeAdvancedWeighted,
+    computeSimpleTotal: computeSimpleTotal,
+    computeAdvancedTotal: computeAdvancedTotal,
+    neededFor: neededFor, statusFor: statusFor,
+    getScale: getScale, validCustom: validCustom, letterFor: letterFor,
+    simpleWeightedToAdvanced: simpleWeightedToAdvanced,
+    advancedWeightedToSimple: advancedWeightedToSimple,
+    simpleTotalToAdvanced: simpleTotalToAdvanced,
+    advancedTotalToSimple: advancedTotalToSimple
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = EGCollege;
+}
+</script>
+<script>
+"use strict";
+(function () {
+  if (typeof document === "undefined") return;
+  var C = EGCollege;
+
+  var INSTRUCTIONS = {
+    sw: "Leave Grade blank if not graded yet. Blank is pending, not zero.",
+    aw: "Ungraded assignments are not counted as zero.",
+    st: "Points earned so far, plus points still remaining.",
+    at: "Ungraded assignments are not counted as zero."
+  };
+
+  var state;
+  function freshState() {
+    return {
+      mode: "simple", method: "weighted",
+      data: C.defaults(),
+      edited: { sw: false, aw: false, st: false, at: false },
+      target: "90", credits: "3",
+      scaleType: "plusminus", rounding: "none",
+      custom: { A: "90", B: "80", C: "70", D: "60" },
+      lastValidCustom: { A: 90, B: 80, C: 70, D: 60 }
+    };
+  }
+  state = freshState();
+
+  function combo() {
+    return (state.mode === "simple" ? "s" : "a") + (state.method === "weighted" ? "w" : "t");
+  }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function field(labelText, value, attrs) {
+    var wrap = el("div", "egcollege-field" + (attrs && attrs.wide ? " egcollege-field-wide" : ""));
+    var id = "egcollege-f-" + Math.random().toString(36).slice(2, 9);
+    var label = el("label", null, labelText);
+    label.htmlFor = id;
+    var input = el("input");
+    input.id = id;
+    input.value = value == null ? "" : value;
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k !== "wide" && k !== "helper") input.setAttribute(k, attrs[k]);
+      });
+    }
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    return { wrap: wrap, input: input };
+  }
+  function removeBtn(action, label) {
+    var b = el("button", "egcollege-remove", "×");
+    b.type = "button";
+    b.setAttribute("data-action", action);
+    b.setAttribute("aria-label", label || "Remove this row");
+    return b;
+  }
+  function toggle(graded) {
+    var wrap = el("div", "egcollege-field");
+    wrap.appendChild(el("label", null, "Status"));
+    var t = el("div", "egcollege-toggle");
+    ["Graded", "Ungraded"].forEach(function (label) {
+      var b = el("button", null, label);
+      b.type = "button";
+      b.setAttribute("data-action", "toggle");
+      b.setAttribute("data-value", label.toLowerCase());
+      var active = (label === "Graded") === !!graded;
+      if (active) b.className = "egcollege-active";
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      t.appendChild(b);
+    });
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  /* ---------- input rendering ---------- */
+  function renderInputs() {
+    var box = $("egcollege-inputs");
+    box.textContent = "";
+    var cb = combo();
+    if (cb === "sw") renderSimpleWeighted(box);
+    else if (cb === "aw") renderAdvancedWeighted(box);
+    else if (cb === "st") renderSimpleTotal(box);
+    else renderAdvancedTotal(box);
+    $("egcollege-instruction").textContent = INSTRUCTIONS[cb];
+  }
+
+  function renderSimpleWeighted(box) {
+    state.data.sw.forEach(function (row, i) {
+      var card = el("div", "egcollege-row");
+      card.setAttribute("data-index", i);
+      var fields = el("div", "egcollege-fields egcollege-fields-simple");
+      var f;
+      f = field("Category", row.name, { wide: true, maxlength: "40", "data-field": "name",
+        helper: "For example Homework, Quizzes or Final exam" });
+      fields.appendChild(f.wrap);
+      f = field("Grade (%)", row.score, { inputmode: "decimal", "data-field": "score",
+        helper: "Your average in this category so far. Leave blank if not graded yet" });
+      fields.appendChild(f.wrap);
+      f = field("Weight (%)", row.weight, { inputmode: "decimal", "data-field": "weight",
+        helper: "From your syllabus" });
+      fields.appendChild(f.wrap);
+      var gradedNum = C.parseNum(row.graded);
+      var partly = gradedNum !== null && !isNaN(gradedNum) && gradedNum > 0 && gradedNum < 100;
+      var partlyOpen = row._partlyOpen !== undefined ? row._partlyOpen : partly;
+      var partlyWrap = el("div", "egcollege-partly");
+      var partlyBtn = el("button", "egcollege-partly-btn",
+        (partlyOpen ? "▾ " : "▸ ") + "Partly graded?" +
+        (partly && !partlyOpen ? "  (" + C.fmtTrim(gradedNum) + "% graded)" : ""));
+      partlyBtn.type = "button";
+      partlyBtn.setAttribute("data-action", "partly-toggle");
+      partlyBtn.setAttribute("aria-expanded", partlyOpen ? "true" : "false");
+      partlyWrap.appendChild(partlyBtn);
+      if (partlyOpen) {
+        var partlyBody = el("div", "egcollege-partly-body");
+        f = field("Graded so far (%)", row.graded, { inputmode: "decimal", "data-field": "graded",
+          helper: "How much of this category is already graded? 100 means finished, 0 means not started" });
+        partlyBody.appendChild(f.wrap);
+        partlyWrap.appendChild(partlyBody);
+      }
+      fields.appendChild(partlyWrap);
+      var rm = removeBtn("remove-row", "Remove category");
+      rm.disabled = state.data.sw.length <= 1;
+      fields.appendChild(rm);
+      card.appendChild(fields);
+      box.appendChild(card);
+    });
+    var add = el("button", "egcollege-btn egcollege-btn-add", "+ Add category");
+    add.type = "button";
+    add.setAttribute("data-action", "add-row");
+    add.disabled = state.data.sw.length >= 30;
+    box.appendChild(add);
+  }
+
+  function assignmentRow(a, catIndex, assignIndex, removable) {
+    var wrap = el("div", "egcollege-assign");
+    if (catIndex !== null) wrap.setAttribute("data-cat", catIndex);
+    wrap.setAttribute("data-assign", assignIndex);
+    var fields = el("div", "egcollege-fields egcollege-fields-assign");
+    var f;
+    f = field("Assignment", a.name, { wide: true, maxlength: "40", "data-field": "name",
+      helper: "For example Homework 1 or Midterm" });
+    fields.appendChild(f.wrap);
+    f = field("Earned", a.earned, { inputmode: "decimal", "data-field": "earned",
+      helper: "Leave blank until it is graded" });
+    fields.appendChild(f.wrap);
+    f = field("Possible", a.possible, { inputmode: "decimal", "data-field": "possible",
+      helper: "The total points this was out of" });
+    fields.appendChild(f.wrap);
+    fields.appendChild(toggle(a.graded));
+    var rm = removeBtn("remove-assignment", "Remove assignment");
+    rm.disabled = !removable;
+    fields.appendChild(rm);
+    wrap.appendChild(fields);
+    return wrap;
+  }
+
+  function renderAdvancedWeighted(box) {
+    state.data.aw.forEach(function (cat, ci) {
+      var card = el("div", "egcollege-catcard");
+      card.setAttribute("data-cat", ci);
+      var head = el("div", "egcollege-cathead");
+      var f;
+      f = field("Category", cat.name, { wide: true, maxlength: "40", "data-field": "cat-name",
+        helper: "For example Homework, Quizzes or Final exam" });
+      head.appendChild(f.wrap);
+      f = field("Weight (%)", cat.weight, { inputmode: "decimal", "data-field": "cat-weight",
+        helper: "From your syllabus" });
+      head.appendChild(f.wrap);
+      var rm = removeBtn("remove-category", "Remove category");
+      rm.disabled = state.data.aw.length <= 1;
+      head.appendChild(rm);
+      card.appendChild(head);
+      var summary = el("p", "egcollege-catsummary");
+      summary.setAttribute("data-catsummary", ci);
+      card.appendChild(summary);
+      cat.assignments.forEach(function (a, ai) {
+        card.appendChild(assignmentRow(a, ci, ai, cat.assignments.length > 1));
+      });
+      var add = el("button", "egcollege-btn egcollege-btn-add", "+ Add assignment");
+      add.type = "button";
+      add.setAttribute("data-action", "add-assignment");
+      add.setAttribute("data-cat", ci);
+      add.disabled = cat.assignments.length >= 50;
+      card.appendChild(add);
+      box.appendChild(card);
+    });
+    var addCat = el("button", "egcollege-btn egcollege-btn-add", "+ Add category");
+    addCat.type = "button";
+    addCat.setAttribute("data-action", "add-category");
+    addCat.disabled = state.data.aw.length >= 20;
+    box.appendChild(addCat);
+  }
+
+  function renderSimpleTotal(box) {
+    var card = el("div", "egcollege-row");
+    var fields = el("div", "egcollege-fields egcollege-fields-total");
+    var st = state.data.st;
+    [
+      ["Earned points", "earned", st.earned, "Add up the points you scored on graded work"],
+      ["Graded possible", "gradedPossible", st.gradedPossible, "Add up what that graded work was out of"],
+      ["Remaining possible", "remainingPossible", st.remainingPossible, "Points still to come, like the final exam"],
+      ["Expected earned (optional)", "expected", st.expected, "Your guess. Fill this in to see a projected final grade"]
+    ].forEach(function (item) {
+      var f = field(item[0], item[2], { inputmode: "decimal", "data-field": item[1], helper: item[3] });
+      fields.appendChild(f.wrap);
+    });
+    card.appendChild(fields);
+    box.appendChild(card);
+  }
+
+  function renderAdvancedTotal(box) {
+    var card = el("div", "egcollege-row");
+    state.data.at.forEach(function (a, ai) {
+      card.appendChild(assignmentRow(a, null, ai, state.data.at.length > 1));
+    });
+    box.appendChild(card);
+    var add = el("button", "egcollege-btn egcollege-btn-add", "+ Add assignment");
+    add.type = "button";
+    add.setAttribute("data-action", "add-assignment");
+    add.disabled = state.data.at.length >= 50;
+    box.appendChild(add);
+  }
+
+  /* ---------- result rendering ---------- */
+  function currentScale() {
+    var custom = {
+      A: C.parseNum(state.custom.A), B: C.parseNum(state.custom.B),
+      C: C.parseNum(state.custom.C), D: C.parseNum(state.custom.D)
+    };
+    if (state.scaleType === "custom" && C.validCustom(custom)) {
+      state.lastValidCustom = custom;
+    }
+    return C.getScale(state.scaleType, custom, state.lastValidCustom);
+  }
+  function letterText(pct, scale) {
+    var entry = C.letterFor(pct, scale, state.rounding);
+    return entry ? entry.letter : "–";
+  }
+  function pctText(pct, scale) {
+    if (pct === null || pct === undefined || !isFinite(pct)) return "–";
+    return C.fmt2(pct) + "% " + letterText(pct, scale);
+  }
+
+  function renderResults() {
+    var cb = combo();
+    var result = C.compute(cb, state.data);
+    var scale = currentScale();
+    var weighted = result.method === "weighted";
+
+    /* warnings */
+    var warnBox = $("egcollege-warnings");
+    warnBox.textContent = "";
+    result.warnings.forEach(function (msg) {
+      warnBox.appendChild(el("p", "egcollege-warning", msg));
+    });
+
+    /* main result */
+    var entry = C.letterFor(result.current, scale, state.rounding);
+    $("egcollege-current-pct").textContent =
+      result.current === null ? "–" : C.fmt2(result.current) + "%";
+    $("egcollege-current-letter").textContent = entry ? entry.letter : "–";
+    $("egcollege-current-points").textContent = entry
+      ? "Grade points " + entry.points.toFixed(1) + " on a 4.0 scale"
+      : "";
+    $("egcollege-stat-banked-label").textContent = weighted ? "Banked" : "Earned";
+    $("egcollege-stat-banked").textContent = result.validAny ? C.fmt2(result.banked) : "–";
+    $("egcollege-stat-graded-label").textContent = weighted ? "Graded" : "Graded possible";
+    $("egcollege-stat-graded").textContent = result.validAny
+      ? (weighted ? C.fmtTrim(result.gradedAmt) + "%" : C.fmtTrim(result.gradedAmt)) : "–";
+    $("egcollege-stat-remaining-label").textContent = weighted ? "Remaining" : "Remaining possible";
+    $("egcollege-stat-remaining").textContent = result.validAny
+      ? (weighted ? C.fmtTrim(result.remainingAmt) + "%" : C.fmtTrim(result.remainingAmt)) : "–";
+    $("egcollege-stat-best").textContent = pctText(result.best, scale);
+    $("egcollege-stat-worst").textContent = pctText(result.worst, scale);
+
+
+    var projected = $("egcollege-projected");
+    if (result.projected !== null && result.projected !== undefined) {
+      projected.textContent = "Projected final grade with your expected points: " +
+        pctText(result.projected, scale) + ".";
+      projected.classList.remove("egcollege-hidden");
+    } else {
+      projected.textContent = "";
+      projected.classList.add("egcollege-hidden");
+    }
+
+    /* category summaries in Advanced Weighted */
+    if (cb === "aw") {
+      result.detail.forEach(function (d, i) {
+        var node = document.querySelector('[data-catsummary="' + i + '"]');
+        if (!node) return;
+        node.textContent = d.pending
+          ? "No graded work yet in this category."
+          : "Average " + C.fmt2(d.score) + "% · " + C.fmtTrim(Math.round(d.gradedPct * 100) / 100) +
+            "% of this category graded";
+      });
+    }
+
+    /* plain sentence, progress bar, range visual, sticky bar */
+    var sentence = $("egcollege-result-sentence");
+    var progress = $("egcollege-progress");
+    var sticky = $("egcollege-sticky");
+    var gradedShare = result.denominator > 0 ? result.gradedAmt / result.denominator * 100 : 0;
+    var remainingShare = Math.max(0, 100 - gradedShare);
+    if (!result.validAny) {
+      sentence.textContent = "Enter one category above and your grade will appear here.";
+      $("egcollege-current-pct").textContent = "Your grade";
+      $("egcollege-current-letter").classList.add("egcollege-hidden");
+      progress.classList.add("egcollege-hidden");
+      sticky.textContent = "Enter your grades to see your result";
+    } else if (result.current === null) {
+      sentence.textContent = "No graded work yet. Add a score for work that is already graded and your current grade will appear here.";
+      $("egcollege-current-pct").textContent = "Not yet";
+      $("egcollege-current-letter").classList.add("egcollege-hidden");
+      progress.classList.remove("egcollege-hidden");
+      sticky.textContent = "No graded work yet · " + C.fmtTrim(Math.round(remainingShare * 100) / 100) + "% remaining";
+    } else {
+      $("egcollege-current-letter").classList.remove("egcollege-hidden");
+      progress.classList.remove("egcollege-hidden");
+      if (result.remainingAmt <= 0) {
+        sentence.textContent = "Your course is finished. Your final grade is " +
+          C.fmt2(result.current) + "%" + (entry ? " (" + entry.letter + ")" : "") + ".";
+      } else if (weighted) {
+        sentence.textContent = "You have " + C.fmt2(result.current) + "% on the " +
+          C.fmtTrim(Math.round(result.gradedAmt * 100) / 100) +
+          "% of the course graded so far. " +
+          C.fmtTrim(Math.round(result.remainingAmt * 100) / 100) + "% is still remaining.";
+      } else {
+        sentence.textContent = "You have " + C.fmt2(result.current) + "% on the graded work so far (" +
+          C.fmtTrim(result.banked) + " of " + C.fmtTrim(result.gradedAmt) + " points). " +
+          C.fmtTrim(result.remainingAmt) + " possible points are still remaining.";
+      }
+      sticky.textContent = C.fmt2(result.current) + "%" + (entry ? " " + entry.letter : "") +
+        " · " + C.fmtTrim(Math.round(remainingShare * 100) / 100) + "% remaining · See result";
+    }
+    $("egcollege-progress-fill").style.width = Math.min(100, Math.max(0, Math.round(gradedShare * 100) / 100)) + "%";
+    $("egcollege-progress-track").setAttribute("aria-label",
+      C.fmtTrim(Math.round(gradedShare * 100) / 100) + "% graded, " +
+      C.fmtTrim(Math.round(remainingShare * 100) / 100) + "% remaining");
+    $("egcollege-progress-graded").textContent =
+      "Graded " + C.fmtTrim(Math.round(gradedShare * 100) / 100) + "%";
+    $("egcollege-progress-remaining").textContent =
+      "Remaining " + C.fmtTrim(Math.round(remainingShare * 100) / 100) + "%";
+
+    renderTarget(result);
+    renderLetters(result, scale);
+    renderContribution(result, cb);
+    renderCredits(entry);
+    return result;
+  }
+
+  function targetMessage(result, target) {
+    if (target === null || isNaN(target) || target < 0 || target > 110) {
+      return { text: "Enter a target grade from 0 to 110 to see the average you need.", status: null, needed: null };
+    }
+    if (!result.validAny || result.denominator <= 0) {
+      return { text: "Add valid entries first, then the target planner can calculate what you need.", status: null, needed: null };
+    }
+    if (result.remainingAmt <= 0) {
+      var finalPct = result.current;
+      var reached = finalPct !== null && finalPct >= target;
+      return {
+        text: "Your course grade is final at " + C.fmt2(finalPct) + "%. Target " +
+          C.fmtTrim(target) + "% was " + (reached ? "reached." : "not reached."),
+        status: reached ? "Already secured" : "Out of reach", needed: null
+      };
+    }
+    var needed = C.neededFor(result, target);
+    var status = C.statusFor(needed);
+    var unit = result.method === "weighted" ? "on the remaining weight" : "on the remaining points";
+    var text;
+    if (status === "Already secured") {
+      text = "Already secured. You reach " + C.fmtTrim(target) +
+        "% even with 0 " + unit + ".";
+    } else if (status === "Possible") {
+      text = "Possible. You need an average of " + C.fmtNeeded(needed) + "% " + unit +
+        " to finish with " + C.fmtTrim(target) + "%.";
+    } else if (status === "Possible only with extra credit") {
+      text = "Possible only with extra credit. You need an average of " + C.fmtNeeded(needed) +
+        "% " + unit + " to finish with " + C.fmtTrim(target) + "%.";
+    } else {
+      text = "Out of reach. You would need an average of " + C.fmtNeeded(needed) + "% " + unit +
+        ". Your best possible final grade is " + C.fmt2(result.best) + "%.";
+    }
+    return { text: text, status: status, needed: needed };
+  }
+
+  function renderTarget(result) {
+    var target = C.parseNum(state.target);
+    var msg = targetMessage(result, target);
+    var out = $("egcollege-target-out");
+    out.textContent = "";
+    if (msg.status) {
+      var s = el("span", "egcollege-status" + (msg.status === "Out of reach" ? " egcollege-status-bad" : ""),
+        msg.status + ". ");
+      out.appendChild(s);
+      out.appendChild(document.createTextNode(msg.text.replace(msg.status + ". ", "")));
+    } else {
+      out.textContent = msg.text;
+    }
+  }
+
+  function renderLetters(result, scale) {
+    var body = $("egcollege-letters-body");
+    body.textContent = "";
+    scale.forEach(function (entry) {
+      if (entry.letter === "F") return;
+      var tr = el("tr");
+      tr.appendChild(el("td", null, entry.letter));
+      tr.appendChild(el("td", null, C.fmtTrim(entry.min) + "%"));
+      var neededCell, statusCell;
+      if (!result.validAny || result.denominator <= 0) {
+        neededCell = "–"; statusCell = "–";
+      } else if (result.remainingAmt <= 0) {
+        var reached = result.current !== null && result.current >= entry.min;
+        neededCell = "–";
+        statusCell = reached ? "Reached" : "Not reached";
+      } else {
+        var needed = C.neededFor(result, entry.min);
+        neededCell = C.fmtNeeded(needed) + "%";
+        statusCell = C.statusFor(needed);
+      }
+      tr.appendChild(el("td", null, neededCell));
+      tr.appendChild(el("td", null, statusCell));
+      body.appendChild(tr);
+    });
+  }
+
+  function makeTable(headers) {
+    var table = el("table", "egcollege-table");
+    var thead = el("thead");
+    var tr = el("tr");
+    headers.forEach(function (h) { tr.appendChild(el("th", null, h)); });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+    var tbody = el("tbody");
+    table.appendChild(tbody);
+    return { table: table, tbody: tbody };
+  }
+  function addRow(tbody, cells, cls) {
+    var tr = el("tr", cls || null);
+    cells.forEach(function (c) { tr.appendChild(el("td", null, c)); });
+    tbody.appendChild(tr);
+    return tr;
+  }
+
+  function renderContribution(result, cb) {
+    var box = $("egcollege-contribution");
+    box.textContent = "";
+    var t;
+    if (result.method === "weighted") {
+      t = makeTable(["Category", "Score", "Weight", "Graded", "Points"]);
+      result.detail.forEach(function (d) {
+        addRow(t.tbody, [
+          d.name + (d.valid ? "" : " (not counted)"),
+          d.pending ? "Pending" : C.fmt2(d.score) + "%",
+          d.weight === null ? "–" : C.fmtTrim(d.weight) + "%",
+          C.fmtTrim(Math.round(d.gradedPct * 100) / 100) + "%",
+          !d.valid ? "–" : (d.pending ? "Up to " + C.fmtTrim(d.upTo) + " pts" : C.fmt2(d.points))
+        ]);
+        if (cb === "aw") {
+          d.assignments.forEach(function (a) {
+            addRow(t.tbody, [
+              a.name + (a.valid ? "" : " (not counted)"),
+              a.graded ? (a.earned === null || isNaN(a.earned) ? "–" : C.fmtTrim(a.earned)) : "Ungraded",
+              a.possible === null || isNaN(a.possible) ? "–" : "of " + C.fmtTrim(a.possible),
+              a.graded ? "Graded" : "Ungraded",
+              a.graded && a.valid && a.possible > 0 ? C.fmt2(a.earned / a.possible * 100) + "%" : "–"
+            ], "egcollege-sub");
+          });
+        }
+      });
+      addRow(t.tbody, [
+        "Total", result.current === null ? "–" : C.fmt2(result.current) + "%",
+        C.fmtTrim(result.entered) + "% entered",
+        C.fmtTrim(Math.round(result.gradedAmt * 100) / 100) + "% graded",
+        C.fmt2(result.banked) + " banked"
+      ], "egcollege-total");
+    } else {
+      t = makeTable(["Assignment", "Earned", "Possible", "Status", "Score"]);
+      result.detail.forEach(function (d) {
+        addRow(t.tbody, [
+          d.name + (d.valid ? "" : " (not counted)"),
+          d.earned === null || d.earned === undefined || isNaN(d.earned) ? "–" : C.fmtTrim(d.earned),
+          d.possible === null || d.possible === undefined || isNaN(d.possible) ? "–" : C.fmtTrim(d.possible),
+          d.graded ? "Graded" : "Ungraded",
+          d.graded && d.valid && d.possible > 0 && d.earned !== null
+            ? C.fmt2(d.earned / d.possible * 100) + "%" : "–"
+        ]);
+      });
+      addRow(t.tbody, [
+        "Total", C.fmtTrim(result.banked) + " earned",
+        C.fmtTrim(result.entered) + " possible",
+        C.fmtTrim(result.remainingAmt) + " remaining",
+        result.current === null ? "–" : C.fmt2(result.current) + "%"
+      ], "egcollege-total");
+    }
+    box.appendChild(t.table);
+  }
+
+  function renderCredits(entry) {
+    var out = $("egcollege-credits-out");
+    var credits = C.parseNum(state.credits);
+    if (!entry) {
+      out.textContent = "Enter a graded score first. Quality points will appear here.";
+      return;
+    }
+    if (credits === null || isNaN(credits) || credits <= 0 || credits > 30) {
+      out.textContent = "Enter credit hours above 0 and up to 30.";
+      return;
+    }
+    out.textContent = "Quality points: " + C.fmt2(entry.points * credits) +
+      " (" + entry.points.toFixed(1) + " grade points × " + C.fmtTrim(credits) + " credit hours).";
+  }
+
+  /* ---------- copy ---------- */
+  function copyText(result) {
+    var scale = currentScale();
+    var lines = [];
+    lines.push("College Grade Calculator result");
+    lines.push("Mode: " + (state.mode === "simple" ? "Simple" : "Advanced") +
+      ", Method: " + (state.method === "weighted" ? "Weighted Categories" : "Total Points"));
+    if (result.method === "weighted") {
+      result.detail.forEach(function (d) {
+        lines.push(d.name + ": " + (d.pending ? "Pending" : C.fmt2(d.score) + "%") +
+          ", weight " + (d.weight === null ? "–" : C.fmtTrim(d.weight) + "%") +
+          ", graded " + C.fmtTrim(Math.round(d.gradedPct * 100) / 100) + "%" +
+          ", points " + (d.pending ? "up to " + C.fmtTrim(d.upTo) : C.fmt2(d.points)));
+        d.assignments.forEach(function (a) {
+          lines.push("  " + a.name + ": " + (a.graded
+            ? C.fmtTrim(a.earned) + " of " + C.fmtTrim(a.possible)
+            : "Ungraded, " + C.fmtTrim(a.possible) + " possible"));
+        });
+      });
+      lines.push("Weights entered: " + C.fmtTrim(result.entered) + "%");
+      lines.push("Graded weight: " + C.fmtTrim(Math.round(result.gradedAmt * 100) / 100) + "%");
+      lines.push("Remaining weight: " + C.fmtTrim(Math.round(result.remainingAmt * 100) / 100) + "%");
+      lines.push("Banked course points: " + C.fmt2(result.banked));
+    } else {
+      result.detail.forEach(function (d) {
+        lines.push(d.name + ": " + (d.graded
+          ? C.fmtTrim(d.earned) + " of " + C.fmtTrim(d.possible)
+          : "Ungraded, " + C.fmtTrim(d.possible) + " possible"));
+      });
+      lines.push("Points earned: " + C.fmtTrim(result.banked));
+      lines.push("Graded possible points: " + C.fmtTrim(result.gradedAmt));
+      lines.push("Remaining possible points: " + C.fmtTrim(result.remainingAmt));
+    }
+    var entry = C.letterFor(result.current, scale, state.rounding);
+    lines.push("Current grade: " + (result.current === null ? "not available yet"
+      : C.fmt2(result.current) + "% " + (entry ? entry.letter + ", " + entry.points.toFixed(1) + " grade points" : "")));
+    lines.push("Best possible final grade: " + pctText(result.best, scale));
+    lines.push("Worst possible final grade: " + pctText(result.worst, scale));
+    if (result.projected !== null && result.projected !== undefined) {
+      lines.push("Projected final grade: " + pctText(result.projected, scale));
+    }
+    var msg = targetMessage(result, C.parseNum(state.target));
+    lines.push("Target planner: " + msg.text);
+    return lines.join("\n");
+  }
+
+  /* ---------- events ---------- */
+  function markEdited() { state.edited[combo()] = true; }
+
+  $("egcollege-inputs").addEventListener("input", function (event) {
+    var input = event.target;
+    var fieldName = input.getAttribute("data-field");
+    if (!fieldName) return;
+    markEdited();
+    var cb = combo();
+    var rowEl = input.closest("[data-index]");
+    var catEl = input.closest("[data-cat]");
+    var assignEl = input.closest("[data-assign]");
+    if (cb === "sw" && rowEl) {
+      state.data.sw[Number(rowEl.getAttribute("data-index"))][fieldName] = input.value;
+    } else if (cb === "st") {
+      state.data.st[fieldName] = input.value;
+    } else if (cb === "aw") {
+      var ci = Number(catEl.getAttribute("data-cat"));
+      if (fieldName === "cat-name") state.data.aw[ci].name = input.value;
+      else if (fieldName === "cat-weight") state.data.aw[ci].weight = input.value;
+      else {
+        var a = state.data.aw[ci].assignments[Number(assignEl.getAttribute("data-assign"))];
+        a[fieldName] = input.value;
+        if (fieldName === "earned" && input.value.trim() !== "" && !a.graded) {
+          a.graded = true;
+          syncToggle(assignEl, true);
+        }
+      }
+    } else if (cb === "at") {
+      var row = state.data.at[Number(assignEl.getAttribute("data-assign"))];
+      row[fieldName] = input.value;
+      if (fieldName === "earned" && input.value.trim() !== "" && !row.graded) {
+        row.graded = true;
+        syncToggle(assignEl, true);
+      }
+    }
+    renderResults();
+  });
+
+  function syncToggle(assignEl, graded) {
+    if (!assignEl) return;
+    assignEl.querySelectorAll('[data-action="toggle"]').forEach(function (b) {
+      var active = (b.getAttribute("data-value") === "graded") === graded;
+      b.classList.toggle("egcollege-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  $("egcollege-inputs").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-action]");
+    if (!btn || btn.disabled) return;
+    var action = btn.getAttribute("data-action");
+    var cb = combo();
+    var rowEl = btn.closest("[data-index]");
+    var catEl = btn.closest("[data-cat]");
+    var assignEl = btn.closest("[data-assign]");
+    if (action === "partly-toggle") {
+      var prow = state.data.sw[Number(rowEl.getAttribute("data-index"))];
+      var pgraded = C.parseNum(prow.graded);
+      var ppartly = pgraded !== null && !isNaN(pgraded) && pgraded > 0 && pgraded < 100;
+      var popen = prow._partlyOpen !== undefined ? prow._partlyOpen : ppartly;
+      prow._partlyOpen = !popen;
+      renderInputs();
+      return;
+    }
+    markEdited();
+    if (action === "add-row") {
+      state.data.sw.push({ name: "", score: "", weight: "", graded: "" });
+    } else if (action === "remove-row") {
+      state.data.sw.splice(Number(rowEl.getAttribute("data-index")), 1);
+    } else if (action === "add-category") {
+      state.data.aw.push({ name: "", weight: "", assignments: [{ name: "", earned: "", possible: "", graded: false }] });
+    } else if (action === "remove-category") {
+      state.data.aw.splice(Number(catEl.getAttribute("data-cat")), 1);
+    } else if (action === "add-assignment") {
+      if (cb === "aw") {
+        state.data.aw[Number(btn.getAttribute("data-cat"))].assignments
+          .push({ name: "", earned: "", possible: "", graded: false });
+      } else {
+        state.data.at.push({ name: "", earned: "", possible: "", graded: false });
+      }
+    } else if (action === "remove-assignment") {
+      if (cb === "aw") {
+        state.data.aw[Number(catEl.getAttribute("data-cat"))].assignments
+          .splice(Number(assignEl.getAttribute("data-assign")), 1);
+      } else {
+        state.data.at.splice(Number(assignEl.getAttribute("data-assign")), 1);
+      }
+    } else if (action === "toggle") {
+      var graded = btn.getAttribute("data-value") === "graded";
+      var target;
+      if (cb === "aw") {
+        target = state.data.aw[Number(catEl.getAttribute("data-cat"))]
+          .assignments[Number(assignEl.getAttribute("data-assign"))];
+      } else {
+        target = state.data.at[Number(assignEl.getAttribute("data-assign"))];
+      }
+      target.graded = graded;
+      if (!graded) target.earned = "";
+      renderInputs();
+      renderResults();
+      return;
+    } else {
+      return;
+    }
+    renderInputs();
+    renderResults();
+  });
+
+  function maybeConvert(from, to) {
+    if (from === to || state.edited[to]) return;
+    if (!state.edited[from]) return; /* keep the target combination defaults */
+    if (from === "sw" && to === "aw") state.data.aw = C.simpleWeightedToAdvanced(state.data.sw);
+    else if (from === "aw" && to === "sw") state.data.sw = C.advancedWeightedToSimple(state.data.aw);
+    else if (from === "st" && to === "at") state.data.at = C.simpleTotalToAdvanced(state.data.st);
+    else if (from === "at" && to === "st") state.data.st = C.advancedTotalToSimple(state.data.at);
+    /* weighted <-> total points: keep that combination's own entries */
+  }
+  function syncSegButtons() {
+    [["egcollege-method-weighted", state.method === "weighted"],
+     ["egcollege-method-total", state.method === "total"]].forEach(function (pair) {
+      var b = $(pair[0]);
+      b.classList.toggle("egcollege-active", pair[1]);
+      b.setAttribute("aria-pressed", pair[1] ? "true" : "false");
+    });
+    $("egcollege-mode-link").textContent = state.mode === "simple"
+      ? "Enter individual assignments instead (Advanced)"
+      : "Use category averages instead (Simple)";
+  }
+  function switchTo(mode, method) {
+    var from = combo();
+    state.mode = mode;
+    state.method = method;
+    maybeConvert(from, combo());
+    syncSegButtons();
+    renderInputs();
+    renderResults();
+  }
+  $("egcollege-mode-link").addEventListener("click", function () {
+    switchTo(state.mode === "simple" ? "advanced" : "simple", state.method);
+  });
+  $("egcollege-method-weighted").addEventListener("click", function () { switchTo(state.mode, "weighted"); });
+  $("egcollege-method-total").addEventListener("click", function () { switchTo(state.mode, "total"); });
+
+  $("egcollege-example").addEventListener("click", function () {
+    var cb = combo();
+    state.data[cb] = C.defaults()[cb];
+    state.edited[cb] = false;
+    renderInputs();
+    renderResults();
+  });
+  $("egcollege-clear").addEventListener("click", function () {
+    var cb = combo();
+    if (cb === "sw") state.data.sw = [{ name: "", score: "", weight: "", graded: "" }];
+    else if (cb === "aw") state.data.aw = [{ name: "", weight: "", assignments: [{ name: "", earned: "", possible: "", graded: false }] }];
+    else if (cb === "st") state.data.st = { earned: "", gradedPossible: "", remainingPossible: "", expected: "" };
+    else state.data.at = [{ name: "", earned: "", possible: "", graded: false }];
+    state.edited[cb] = true;
+    renderInputs();
+    renderResults();
+  });
+
+  $("egcollege-reset").addEventListener("click", function () {
+    state = freshState();
+    $("egcollege-target").value = state.target;
+    $("egcollege-credits").value = state.credits;
+    $("egcollege-scale").value = state.scaleType;
+    $("egcollege-rounding").value = state.rounding;
+    $("egcollege-cut-a").value = state.custom.A;
+    $("egcollege-cut-b").value = state.custom.B;
+    $("egcollege-cut-c").value = state.custom.C;
+    $("egcollege-cut-d").value = state.custom.D;
+    $("egcollege-custom").classList.add("egcollege-hidden");
+    $("egcollege-custom-msg").classList.add("egcollege-hidden");
+    $("egcollege-copy-fallback").classList.add("egcollege-hidden");
+    $("egcollege-copy").textContent = "Copy result";
+    syncSegButtons();
+    renderInputs();
+    renderResults();
+  });
+
+  $("egcollege-target").addEventListener("input", function (e) {
+    state.target = e.target.value;
+    renderResults();
+  });
+  document.querySelectorAll("[data-egcollege-quick]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.target = b.getAttribute("data-egcollege-quick");
+      $("egcollege-target").value = state.target;
+      renderResults();
+    });
+  });
+  $("egcollege-credits").addEventListener("input", function (e) {
+    state.credits = e.target.value;
+    renderResults();
+  });
+  $("egcollege-scale").addEventListener("change", function (e) {
+    state.scaleType = e.target.value;
+    $("egcollege-custom").classList.toggle("egcollege-hidden", state.scaleType !== "custom");
+    updateCustomMsg();
+    renderResults();
+  });
+  ["a", "b", "c", "d"].forEach(function (k) {
+    $("egcollege-cut-" + k).addEventListener("input", function (e) {
+      state.custom[k.toUpperCase()] = e.target.value;
+      updateCustomMsg();
+      renderResults();
+    });
+  });
+  function updateCustomMsg() {
+    var msg = $("egcollege-custom-msg");
+    if (state.scaleType !== "custom") { msg.classList.add("egcollege-hidden"); return; }
+    var custom = {
+      A: C.parseNum(state.custom.A), B: C.parseNum(state.custom.B),
+      C: C.parseNum(state.custom.C), D: C.parseNum(state.custom.D)
+    };
+    if (C.validCustom(custom)) {
+      msg.classList.add("egcollege-hidden");
+    } else {
+      msg.textContent = "Custom cutoffs must go down in order, A above B above C above D, each from 0 to 100. The last valid scale is still being used.";
+      msg.classList.remove("egcollege-hidden");
+    }
+  }
+  $("egcollege-rounding").addEventListener("change", function (e) {
+    state.rounding = e.target.value;
+    renderResults();
+  });
+
+  $("egcollege-copy").addEventListener("click", function () {
+    var result = C.compute(combo(), state.data);
+    var text = copyText(result);
+    var btn = $("egcollege-copy");
+    var fallback = $("egcollege-copy-fallback");
+    function showFallback() {
+      fallback.value = text;
+      fallback.classList.remove("egcollege-hidden");
+      fallback.focus();
+      fallback.select();
+      btn.textContent = "Copy the text below";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied";
+        fallback.classList.add("egcollege-hidden");
+        setTimeout(function () { btn.textContent = "Copy result"; }, 2000);
+      }, showFallback);
+    } else {
+      showFallback();
+    }
+  });
+
+  $("egcollege-sticky").addEventListener("click", function () {
+    var target = $("egcollege-result");
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (typeof IntersectionObserver !== "undefined") {
+    var stickyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        $("egcollege-sticky").classList.toggle("egcollege-sticky-hidden", entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+    stickyObserver.observe($("egcollege-result"));
+  } else {
+    $("egcollege-sticky").classList.remove("egcollege-sticky-hidden");
+  }
+
+  syncSegButtons();
+  renderInputs();
+  renderResults();
+})();
+</script>
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
