@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <script>(function(){var m={"/about-us":"/about-us/","/contact-us":"/contact-us/","/privacy-policy":"/privacy-policy/","/terms-and-conditions":"/terms-and-conditions/"};var h=window.location.hash||"";if(h.indexOf("#/")!==0)return;var route=h.slice(1).replace(/\/$/,"");var target=m[route]||"/";if(window.location.pathname!==target){window.location.replace(target);}else{history.replaceState(null,"",window.location.pathname+window.location.search);}})();</script><meta name="description" content="Learn about EasyGraderr, the free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easygraderr.com/about-us/">
@@ -34,13 +34,7 @@
   --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
   --bottom-padding:0px;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d1512; --surface:#16211d; --surface-2:#1d2b26; --ink:#e8f0ec; --muted:#9db3aa;
-    --line:#2c3d36; --teal:#2fbf9f; --teal-dark:#7fe3c8; --teal-soft:#173b31;
-    --amber:#f2a93b; --amber-soft:#3a2c12; --red:#ff8a7a; --red-soft:#3d1f1b; --green-soft:#173325;
-  }
-}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
 body{overflow-anchor:none}
@@ -63,7 +57,7 @@ section{scroll-margin-top:16px;padding:34px 0 6px}
 .hero{padding:18px 0 4px}
 .hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
 .logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
-@media (prefers-color-scheme: dark){.logo-mark{color:#06231c}}
+
 .hero h1{margin-top:16px}
 .hero h1 .hl{color:var(--teal)}
 .hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
@@ -94,7 +88,7 @@ textarea{resize:vertical;min-height:96px}
 
 /* Result */
 .result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
-@media (prefers-color-scheme: dark){.result{background:#0f2c24;color:#e8f0ec}}
+
 .result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
 .result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
@@ -110,7 +104,7 @@ textarea{resize:vertical;min-height:96px}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
 .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-@media (prefers-color-scheme: dark){.btn.primary{color:#06231c}}
+
 .btn:active{transform:translateY(1px)}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
@@ -125,7 +119,7 @@ td.num,th.num{font-family:"IBM Plex Mono",monospace}
 tr.current td{background:var(--amber-soft);font-weight:600}
 tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
 .pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
-@media (prefers-color-scheme: dark){.pill{color:var(--teal)}}
+
 .chart-scroll{max-height:520px;overflow-y:auto}
 .chart-scroll thead th{position:sticky;top:0;z-index:1}
 
@@ -148,7 +142,7 @@ details .body{padding:0 16px 16px;color:var(--muted)}
 .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
 .checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
-@media (prefers-color-scheme: dark){.checklist li::before{color:var(--teal)}}
+
 .checklist li strong{display:block}
 
 /* Article */
@@ -173,7 +167,7 @@ details .body{padding:0 16px 16px;color:var(--muted)}
 /* No heavy bold in content: emphasis comes from a font change instead */
 strong,b{font-weight:500}
 .article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
-@media (prefers-color-scheme: dark){.article strong,.prose strong,.callout strong,.miss-box strong{color:var(--teal)}}
+
 .badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
 /* Pin points: serif font, teal markers, no bold */
 .article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
@@ -194,7 +188,7 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
 .site-nav a:hover{background:var(--surface-2);color:var(--ink)}
 .site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
-@media (prefers-color-scheme: dark){.site-nav a.active{color:var(--teal)}}
+
 .page{padding:30px 0 14px}
 .breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
 .breadcrumb a{color:var(--teal);text-decoration:none}
@@ -239,7 +233,7 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 .calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
 @media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
 .calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
-@media (prefers-color-scheme: dark){.calc-out{background:#0f2c24;color:#e8f0ec}}
+
 .calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
 .calc-out .out-detail{margin-top:10px;font-size:.97rem}
 .calc-out .out-detail .pill{background:var(--amber);color:#231600}
@@ -368,7 +362,7 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 .tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
 .tools-button:hover{background:var(--surface-2);color:var(--ink)}
 .tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
-@media (prefers-color-scheme: dark){.tools-button.active{color:var(--teal)}}
+
 .tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
 .tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
@@ -388,7 +382,7 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 <style id="easygraderr-redesign-direction-a">
 /* Direction A: Calm Classroom. Presentation-only override; content and tool logic unchanged. */
 :root{color-scheme:light;--bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F3EFE5;--ink:#172033;--muted:#5B6472;--line:#E3DDCF;--teal:#0F766E;--teal-dark:#0B4F4A;--teal-soft:#E6F4F1;--amber:#D97706;--amber-soft:#FEF3C7;--red:#B42318;--red-soft:#FEF3F2;--green-soft:#E6F4F1;--radius:18px;--nav-h:68px}
-@media(prefers-color-scheme:dark){:root{--bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F3EFE5;--ink:#172033;--muted:#5B6472;--line:#E3DDCF;--teal:#0F766E;--teal-dark:#0B4F4A;--teal-soft:#E6F4F1;--amber:#D97706;--amber-soft:#FEF3C7;--red:#B42318;--red-soft:#FEF3F2;--green-soft:#E6F4F1}}
+
 html{background:#FAF7F0}body{background:#FAF7F0!important;color:#172033;font-family:"Libre Franklin",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;padding-bottom:0}
 .wrap,.inner{max-width:1120px}.wrap{padding-left:20px;padding-right:20px}
 h1,h2{font-family:Lora,Georgia,"Times New Roman",serif;color:#172033;letter-spacing:-.018em}h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;font-weight:600}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.22;font-weight:600}h3{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:#172033;font-weight:650}
@@ -432,6 +426,7 @@ footer{background:#172033!important;color:#E8EAF0;margin-top:64px}footer h2{font
             <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
             <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
             <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
           </div>
         </div>
         <a href="/contact-us/">Contact Us</a>
@@ -523,6 +518,7 @@ footer{background:#172033!important;color:#E8EAF0;margin-top:64px}footer h2{font
           <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
           <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
           <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

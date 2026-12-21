@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Calculate your weighted grade by category, see how much of your course is graded, and find the score you need on remaining work. Free and easy to use.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easygraderr.com/weighted-grade-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta property="og:title" content="Weighted Grade Calculator: Find Your Current Grade">
+<meta property="og:description" content="Calculate your weighted grade by category, see how much of your course is graded, and find the score you need on remaining work. Free and easy to use.">
+<meta property="og:url" content="https://easygraderr.com/weighted-grade-calculator/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weighted Grade Calculator: Find Your Current Grade">
+<meta name="twitter:description" content="Calculate your weighted grade by category, see how much of your course is graded, and find the score you need on remaining work. Free and easy to use.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Weighted Grade Calculator: Find Your Current Grade</title>
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+.weighted-tool *{box-sizing:border-box}.weighted-tool body{margin:0;background:#FAF7F0;color:#172033;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}.weighted-tool .page{max-width:760px;margin:auto;padding:16px 12px 44px}.weighted-tool h1{font-family:Georgia,serif;font-size:30px;line-height:1.15;color:#0B4F4A;margin:4px 0 6px}.weighted-tool .intro{color:#5B6472;margin:0 0 14px}.weighted-tool{background:#fff;border:1px solid #E3DDCF;border-radius:18px;padding:14px 12px 16px}.weighted-tool .hint{color:#5B6472;font-size:14px;margin:0 0 10px}.weighted-tool .head,.weighted-tool .row{display:grid;grid-template-columns:1.7fr .9fr .85fr 44px;gap:7px;align-items:end}.weighted-tool .head{font-size:12px;font-weight:600;color:#5B6472;padding:0 2px 5px}.weighted-tool .row{border:1px solid #E3DDCF;border-radius:12px;padding:9px;margin-bottom:8px;background:#FDFBF6}.weighted-tool label{font-size:12px;font-weight:600;color:#5B6472;display:block;margin-bottom:3px}.weighted-tool input,.weighted-tool select,.weighted-tool textarea{width:100%;min-height:44px;font:inherit;font-size:16px;color:#172033;background:#fff;border:1px solid #D8D0BE;border-radius:9px;padding:7px 9px}.weighted-tool textarea{min-height:74px;resize:vertical}.weighted-tool input:focus,.weighted-tool select:focus,.weighted-tool textarea:focus,.weighted-tool button:focus-visible,.weighted-tool summary:focus-visible{outline:2px solid #0F766E;outline-offset:2px}.weighted-tool .remove{min-height:44px;border:1px solid #E3DDCF;background:#FEF3F2;color:#B42318;border-radius:9px;font-size:18px;cursor:pointer}.weighted-tool .note{grid-column:1/-1;font-size:13px;color:#5B6472}.weighted-tool .error{grid-column:1/-1;font-size:13px;color:#B42318;font-weight:600}.weighted-tool .btn{min-height:44px;border-radius:10px;font:inherit;font-weight:650;cursor:pointer;padding:8px 14px}.weighted-tool .add{width:100%;background:#E6F4F1;color:#0B4F4A;border:1px dashed #0F766E}.weighted-tool .link{background:none;border:0;color:#5B6472;text-decoration:underline;padding:6px 4px}.weighted-tool .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.weighted-tool .warn{background:#FEF3C7;border:1px solid #D97706;border-radius:10px;padding:9px 11px;margin-top:10px;font-size:14px}.weighted-tool .status{color:#D7EEE9;font-size:14px;margin-top:4px}.weighted-tool .result{margin-top:12px;background:#0B4F4A;color:#fff;border-radius:16px;padding:15px}.weighted-tool .result small{color:#D7EEE9}.weighted-tool .main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.weighted-tool .pct{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.weighted-tool .badge{background:#D97706;border-radius:999px;padding:5px 14px;font-size:18px;font-weight:700}.weighted-tool .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.weighted-tool .stat{background:#F3EFE5;border-radius:10px;padding:8px}.weighted-tool .stat span{display:block;font-size:12px;color:#5B6472}.weighted-tool .stat b{font-size:16px;color:#172033}.weighted-tool .target{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.weighted-tool .target label{margin:0;font-size:14px;color:#172033}.weighted-tool .target input{width:76px}.weighted-tool .target select{width:118px}.weighted-tool .target p{margin:0;font-size:15px}.weighted-tool .contrib{margin-top:14px}.weighted-tool .contrib h2,.weighted-tool .more h2{font-family:Georgia,serif;color:#0B4F4A;font-size:19px;margin:0 0 8px}.weighted-tool .bar-row{display:grid;grid-template-columns:105px 1fr 58px;gap:8px;align-items:center;font-size:13px;margin:7px 0}.weighted-tool .track{height:9px;background:#EDE7D8;border-radius:99px;overflow:hidden}.weighted-tool .fill{height:100%;background:#0F766E;border-radius:99px}.weighted-tool .compare{color:#5B6472;font-size:14px}.weighted-tool .more{margin-top:14px;border:1px solid #E3DDCF;border-radius:14px;overflow:hidden}.weighted-tool .more summary{min-height:48px;display:flex;align-items:center;padding:10px 14px;font-weight:700;color:#0B4F4A;cursor:pointer;list-style:none}.weighted-tool .more summary:after{content:"+";margin-left:auto;font-size:22px;color:#0F766E}.weighted-tool .more[open] summary:after{content:"−"}.weighted-tool .morebody{padding:2px 14px 16px}.weighted-tool .more h2{margin-top:18px}.weighted-tool .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.weighted-tool .check{display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px;color:#172033}.weighted-tool .check input{width:22px;min-height:22px}.weighted-tool .small{font-size:13px;color:#5B6472}.weighted-tool .tablewrap{overflow-x:auto}.weighted-tool table{width:100%;border-collapse:collapse;font-size:14px;min-width:390px}.weighted-tool th,.weighted-tool td{text-align:left;padding:7px;border-bottom:1px solid #E3DDCF}.weighted-tool th{background:#F3EFE5;color:#5B6472}.weighted-tool .copy{background:#fff;color:#0B4F4A;border:1px solid #0F766E}.weighted-tool .feedback{font-size:14px;color:#0B4F4A;font-weight:650}
+@media(max-width:560px){.head{display:none}.weighted-tool .row{grid-template-columns:1fr 1fr 44px}.weighted-tool .row .cat{grid-column:1/-1}.weighted-tool .grid{grid-template-columns:repeat(2,1fr)}.weighted-tool .bar-row{grid-template-columns:86px 1fr 52px}.weighted-tool .two{grid-template-columns:1fr}.weighted-tool .pct{font-size:36px}}
+@media print{body{background:#fff}.weighted-tool .actions,.weighted-tool .more,.weighted-tool .add,.weighted-tool .remove{display:none!important}.weighted-tool{border:0}.weighted-tool .result{break-inside:avoid}}
+
+
+.weighted-tool{max-width:760px;margin:18px auto;background:#fff;border:1px solid #E3DDCF;border-radius:18px;padding:14px 12px 16px;color:#172033}
+.weighted-tool .tool-subhead{font-family:Georgia,serif;font-size:20px;color:#0B4F4A;margin:20px 0 8px;font-weight:700}
+.article .table-scroll{overflow-x:auto;margin:16px 0}.article table{width:100%;border-collapse:collapse;background:#fff}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left}.article th{background:var(--teal-soft)}
+@media(max-width:560px){.weighted-tool .head,.weighted-tool .row{grid-template-columns:1.35fr .8fr .75fr 40px;gap:5px}.weighted-tool{padding:12px 8px}.weighted-tool .pct{font-size:34px}}
+</style>
+</head>
+<body data-page="weighted-grade" class="redesign-page">
+<div class="wrap"><header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+          <a href="/weighted-grade-calculator/" role="menuitem" class="active" aria-current="page">Weighted Grade Calculator</a>
+          </div>
+        </div>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header></div>
+<main class="wrap page-view" id="page-weighted-grade">
+<div class="page">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Weighted Grade Calculator</span></nav>
+<div class="page-head"><h1>Understand Your Weighted Grade and See What You Need Next</h1><div class="article"><p>Not every assignment, quiz, or exam affects your course grade equally. In a weighted grading system, each category contributes a specific percentage toward your final grade. For example, homework might count for 20%, quizzes for 15%, tests for 40%, and your final exam for 25%.</p></div></div>
+<section class="weighted-tool" aria-label="Weighted Grade Calculator tool">
+<div class="head" aria-hidden="true"><span>Category</span><span>Score %</span><span>Weight %</span><span></span></div>
+<div id="rows"></div>
+<button class="btn add" id="add" type="button">+ Add category</button>
+<div class="actions"><button class="btn link" id="example" type="button">Use example</button><button class="btn link" id="clear" type="button">Clear all</button><button class="btn link" id="reset" type="button">Reset</button></div>
+<div id="warning"></div>
+
+<div class="result" aria-live="polite">
+<small>Current weighted grade</small>
+<div class="main"><span class="pct" id="pct">–</span><span class="badge" id="letter">–</span></div>
+<div class="status" id="sentence"></div>
+</div>
+
+<div class="target">
+<label for="target">Target</label><input id="target" inputmode="decimal" value="90" aria-label="Target grade percent"><span aria-hidden="true">%</span>
+<select id="target-letter" aria-label="Target letter grade"><option value="">Letter</option></select>
+<p id="target-out" aria-live="polite"></p>
+</div>
+
+<details class="more" id="more"><summary>More options</summary><div class="morebody">
+<p class="tool-subhead">Grade details</p>
+<div class="grid">
+<div class="stat"><span>Banked points</span><b id="banked">–</b></div>
+<div class="stat"><span>Graded weight</span><b id="graded">–</b></div>
+<div class="stat"><span>Pending weight</span><b id="pending">–</b></div>
+<div class="stat"><span>Best possible</span><b id="best">–</b></div>
+<div class="stat"><span>Worst possible</span><b id="worst">–</b></div>
+<div class="stat"><span>Total weight</span><b id="total">–</b></div>
+</div>
+<div class="contrib"><p class="tool-subhead">What each category adds</p><div id="bars"></div><p class="compare" id="compare"></p></div>
+<div class="actions"><button class="btn copy" id="copy" type="button">Copy result</button><span class="feedback" id="feedback" aria-live="polite"></span></div>
+<textarea id="copy-fallback" hidden readonly aria-label="Result summary for manual copying"></textarea>
+<p class="tool-subhead">Assignments in a category</p>
+<p class="small">Choose a category, then paste scores like <b>80, 62, 95, 88</b> or <b>42/50, B+, 90</b>. This average replaces that category score.</p>
+<div class="two"><div><label for="assign-cat">Category</label><select id="assign-cat"></select></div>
+<div><label for="drop">Drop lowest</label><input id="drop" type="number" min="0" step="1" value="0"></div></div>
+<label for="assign-scores" style="margin-top:9px">Assignment scores</label><textarea id="assign-scores" placeholder="80, 62, 95, 88"></textarea>
+<p id="assign-out" aria-live="polite"></p>
+
+<p class="tool-subhead">Score formats</p>
+<p class="small">In any Score box you can enter a percentage (<b>92</b>), a letter (<b>B+</b> = 88% assumed), or points (<b>42/50</b> = 84%). The conversion is shown under the row.</p>
+
+<p class="tool-subhead">Extra credit</p>
+<div class="two"><div><label for="extra">Extra course points</label><input id="extra" inputmode="decimal" value="0"></div>
+<label class="check"><input id="cap" type="checkbox"> Cap displayed grade at 100%</label></div>
+<p class="small">Scores above 100% are also allowed for extra credit.</p>
+
+<p class="tool-subhead">What if pending work scores…</p>
+<div class="two"><div><label for="whatif">Pending score %</label><input id="whatif" inputmode="decimal" placeholder="90"></div><p id="whatif-out" aria-live="polite"></p></div>
+
+<p class="tool-subhead">Needed for every letter</p>
+<div class="tablewrap"><table><thead><tr><th>Letter</th><th>Overall</th><th>Needed on remaining</th><th>Status</th></tr></thead><tbody id="letters"></tbody></table></div>
+
+<p class="tool-subhead">Grade scale and rounding</p>
+<div class="two"><div><label for="scale">Scale</label><select id="scale"><option value="plusminus">US Plus/Minus</option><option value="whole">Whole Letters</option><option value="custom">Custom cutoffs</option></select></div>
+<div><label for="rounding">Rounding for letter</label><select id="rounding"><option value="none">No rounding</option><option value="tenth">Nearest 0.1%</option><option value="whole">Nearest whole %</option></select></div></div>
+<div class="two" id="custom" hidden>
+<div><label for="cut-a">A starts at</label><input id="cut-a" value="90"></div><div><label for="cut-b">B starts at</label><input id="cut-b" value="80"></div>
+<div><label for="cut-c">C starts at</label><input id="cut-c" value="70"></div><div><label for="cut-d">D starts at</label><input id="cut-d" value="60"></div></div>
+
+<p class="tool-subhead">Save, share and print</p>
+<div class="actions"><button class="btn copy" id="save" type="button">Save on this device</button><button class="btn copy" id="load" type="button">Load saved</button><button class="btn copy" id="share" type="button">Copy share link</button><button class="btn copy" id="print" type="button">Print</button></div>
+<p class="small">Saved data stays in this browser. A share link contains the numbers you entered.</p>
+</div></details>
+</section>
+<div class="article"><p>Our free Weighted Grade Calculator helps you see your current grade, understand how much of your course has been graded, and find out what score you need on the remaining work to reach your target. You can also explore category contributions, enter individual assignment scores, and try different grade scenarios.</p>
+<h2>What Is a Weighted Grade?</h2>
+<p>A weighted grade is a grade calculated by giving different assignments or course categories different levels of importance.</p>
+<p>In a weighted grading system, each category has a weight that represents how much it contributes to your overall course grade. A category worth 40% has more influence on your final result than one worth 10%.</p>
+<p>For example, imagine your course uses these weights:</p>
+<div class="table-scroll"><table><thead><tr><th>Category</th><th>Weight</th></tr></thead><tbody><tr><td>Homework</td><td>20%</td></tr><tr><td>Quizzes</td><td>15%</td></tr><tr><td>Tests</td><td>40%</td></tr><tr><td>Final Exam</td><td>25%</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>Your homework contributes 20% of your overall course grade, while your tests contribute 40%. This means your test performance has twice as much influence as your homework performance.</p>
+<p>A weighted grading system is different from a simple average because it considers the importance of each category instead of treating every score equally.</p>
+<h2>How to Use the Weighted Grade Calculator</h2>
+<p>You can calculate your weighted grade by entering your course categories, scores, and their weights. The calculator updates your results automatically as you type, so you do not need to press a Calculate button.</p>
+<p>Follow these steps:</p>
+<h3>1. Enter Your Category Names</h3>
+<p>Start by entering the categories used in your course. Common examples include:</p>
+<ul><li>Homework</li><li>Quizzes</li><li>Tests</li><li>Midterm Exam</li><li>Final Exam</li><li>Projects</li><li>Class Participation</li></ul>
+<p>Use the same categories and weights listed in your course syllabus.</p>
+<h3>2. Enter Your Score %</h3>
+<p>In the <strong>Score %</strong> column, enter the percentage you have earned in each category.</p>
+<p>For example:</p>
+<ul><li>Homework: 92%</li><li>Quizzes: 85%</li><li>Tests: 88%</li></ul>
+<p>If you have not received a grade for a category yet, leave its score blank. The calculator will treat it as pending work rather than assuming you received zero.</p>
+<h3>3. Enter Your Weight %</h3>
+<p>In the <strong>Weight %</strong> column, enter how much each category contributes to your overall course grade.</p>
+<p>For example, if homework is worth 20% of your course grade, enter 20.</p>
+<p>Make sure your weights match your syllabus. If the total is above or below 100%, the calculator will show a warning instead of silently assuming that your entries are correct.</p>
+<h3>4. Add More Categories If Needed</h3>
+<p>If your course includes additional categories, select <strong>+ Add category</strong> to create another row.</p>
+<p>You can also use the small actions below the category rows:</p>
+<ul><li><strong>Use example:</strong> Load sample grades so you can see how the calculator works.</li><li><strong>Clear all:</strong> Remove the entered category information.</li><li><strong>Reset:</strong> Restore the calculator&#x27;s default example.</li></ul>
+<h3>5. Check Your Current Weighted Grade</h3>
+<p>As soon as you enter your scores and weights, the result panel updates automatically.</p>
+<p>It displays:</p>
+<ul><li>Your current weighted grade as a percentage and letter grade.</li><li>How much of your course has been graded.</li><li>How much course weight is still pending.</li></ul>
+<p>You can also enter a target percentage or select a letter grade to see what score you need on your remaining work.</p>
+<h2>How Is a Weighted Grade Calculated?</h2>
+<p>A weighted grade is calculated by multiplying each category score by its weight and adding the resulting contributions.</p>
+<p>The basic formula is:</p>
+<p><strong>Category Contribution = (Category Score × Category Weight) ÷ 100</strong></p>
+<p>Your current weighted grade is then calculated using the contributions from categories that already have grades.</p>
+<p><strong>Current Weighted Grade = (Total Banked Points ÷ Graded Weight) × 100</strong></p>
+<p>The important detail is that your current grade is divided by the graded weight, not automatically by 100. This prevents ungraded work from being treated as a zero.</p>
+<h3>Weighted Grade Calculation Example</h3>
+<p>Suppose your course has the following categories:</p>
+<div class="table-scroll"><table><thead><tr><th>Category</th><th>Score</th><th>Weight</th></tr></thead><tbody><tr><td>Homework</td><td>92%</td><td>20%</td></tr><tr><td>Quizzes</td><td>85%</td><td>15%</td></tr><tr><td>Tests</td><td>88%</td><td>40%</td></tr><tr><td>Final Exam</td><td>Not graded</td><td>25%</td></tr></tbody></table></div>
+<p>First, calculate the contribution of each graded category.</p>
+<p><strong>Homework:</strong></p>
+<p>92 × 20 ÷ 100 = 18.40 points</p>
+<p><strong>Quizzes:</strong></p>
+<p>85 × 15 ÷ 100 = 12.75 points</p>
+<p><strong>Tests:</strong></p>
+<p>88 × 40 ÷ 100 = 35.20 points</p>
+<p>Now add the contributions:</p>
+<p>18.40 + 12.75 + 35.20 = <strong>66.35 banked points</strong></p>
+<p>The graded categories have a combined weight of:</p>
+<p>20 + 15 + 40 = <strong>75%</strong></p>
+<p>The final exam is still pending, so the remaining weight is 25%.</p>
+<p>Now calculate your current weighted grade:</p>
+<p>66.35 ÷ 75 × 100 = <strong>88.47%</strong></p>
+<p>Using the calculator&#x27;s default US Plus/Minus grading scale, this is a <strong>B+</strong>.</p>
+<p>Your current result is therefore 88.47% B+, with 75% of the course graded and 25% still pending.</p>
+<h2>What Do Current Weighted Grade and Pending Weight Mean?</h2>
+<p>Your current weighted grade and pending weight help you understand where you stand before every assignment or exam has been completed.</p>
+<h3>Current Weighted Grade</h3>
+<p>Your current weighted grade represents your performance across the categories that already have scores.</p>
+<p>It does not automatically count blank categories as zero.</p>
+<p>For example, if you have completed homework, quizzes, and tests but have not taken the final exam, your current grade is based on the completed 75% of your course.</p>
+<p>This is why your current weighted grade can be higher or lower than your eventual final course grade.</p>
+<h3>Graded Weight</h3>
+<p>Graded weight is the combined weight of all categories that already have a score.</p>
+<p>In our example:</p>
+<p>20% + 15% + 40% = <strong>75% graded</strong></p>
+<h3>Pending Weight</h3>
+<p>Pending weight is the combined weight of categories that do not have scores yet.</p>
+<p>In our example, the final exam is worth 25%, so:</p>
+<p><strong>Pending Weight = 25%</strong></p>
+<h3>Why Does Blank Not Mean Zero?</h3>
+<p>There is an important difference between a blank score and a score of zero.</p>
+<ul><li><strong>Blank score:</strong> The category has not been graded yet. It counts as pending work.</li><li><strong>Zero score:</strong> The category has been graded, and you earned zero. It counts toward your current grade and lowers your result.</li></ul>
+<p>For example, leaving your final exam score blank means the exam is still pending. Entering 0% means you have received a zero on that exam.</p>
+<p>Use a blank score when you are waiting for a grade. Enter zero only when zero is your actual result.</p>
+<h2>What Does Each Category Add to Your Weighted Grade?</h2>
+<p>Each category contributes a specific number of points toward your overall course grade.</p>
+<p>The contribution depends on two things:</p>
+<ol><li>Your score in that category.</li><li>The percentage of your course assigned to that category.</li></ol>
+<p>For example, a 92% homework score with a 20% weight contributes 18.40 points to your course grade.</p>
+<p>Here is how the default example breaks down:</p>
+<div class="table-scroll"><table><thead><tr><th>Category</th><th>Score</th><th>Weight</th><th>Contribution</th></tr></thead><tbody><tr><td>Homework</td><td>92%</td><td>20%</td><td>18.40</td></tr><tr><td>Quizzes</td><td>85%</td><td>15%</td><td>12.75</td></tr><tr><td>Tests</td><td>88%</td><td>40%</td><td>35.20</td></tr><tr><td>Final Exam</td><td>Pending</td><td>25%</td><td>Not counted yet</td></tr></tbody></table></div>
+<p>Your total banked points are 66.35.</p>
+<p>Open <strong>More options</strong> and look under <strong>What each category adds</strong> to see the contribution points and bars for your categories.</p>
+<p>The calculator also compares your weighted average with your simple average.</p>
+<p>A simple average treats all category scores equally. In this example, the simple average of 92%, 85%, and 88% is 88.33%.</p>
+<p>Your current weighted grade is 88.47% because the categories have different weights.</p>
+<p>The weighted grade is the relevant result when your course uses category weights. The simple average is included only as a comparison.</p>
+<h2>How Do You Calculate the Score Needed on Remaining Work?</h2>
+<p>Knowing your current grade is useful, but you may also want to know what score you need on upcoming assignments or exams to reach a particular target.</p>
+<p>The calculator can estimate the average score required across your remaining course weight.</p>
+<p>The formula is:</p>
+<p><strong>Needed Score = (Target Points − Banked Points) ÷ Pending Weight × 100</strong></p>
+<p>Target points are calculated using your target percentage and the total course weight.</p>
+<h3>Example: What Do You Need to Reach 90%?</h3>
+<p>Let&#x27;s use the same example:</p>
+<ul><li>Banked points: 66.35</li><li>Graded weight: 75%</li><li>Pending weight: 25%</li><li>Target grade: 90%</li></ul>
+<p>First, calculate the target points:</p>
+<p>90 × 100 ÷ 100 = 90 points</p>
+<p>Next, subtract your banked points:</p>
+<p>90 − 66.35 = 23.65 points</p>
+<p>Now divide by the remaining weight:</p>
+<p>23.65 ÷ 25 × 100 = <strong>94.60%</strong></p>
+<p>You need an average of <strong>94.60% on your remaining 25% of coursework</strong> to finish with a 90% overall grade.</p>
+<p>This does not mean you must earn exactly 94.60% on every remaining assignment. It means your weighted average across the remaining work needs to be approximately that score.</p>
+<h3>What If You Have Already Secured Your Target?</h3>
+<p>Sometimes your completed work is already enough to reach your target, even if you receive zero on the remaining work.</p>
+<p>In that situation, the calculator shows that the required score is 0% or below. This means your target is already secured under the entered weights and scores.</p>
+<h3>What If Your Target Is No Longer Possible?</h3>
+<p>If the required score is above 100%, reaching your target through the remaining work alone is not possible under the entered course setup.</p>
+<p>Check the <strong>Best possible</strong> result to see the highest grade you could achieve if you earned 100% on all pending work.</p>
+<p>If extra credit is allowed by your instructor, it may change what is possible. You can explore the extra credit options in the calculator.</p>
+<h2>Can You Enter Percentages, Letter Grades, and Points?</h2>
+<p>Yes. The calculator supports different score formats so you can enter grades in the format you already have.</p>
+<h3>Percentage Scores</h3>
+<p>You can enter a percentage directly.</p>
+<p>For example:</p>
+<ul><li>92 means 92%.</li><li>85 means 85%.</li><li>76 means 76%.</li></ul>
+<h3>Letter Grades</h3>
+<p>You can also enter a letter grade such as B+, A-, or C.</p>
+<p>The calculator converts the letter grade into an assumed percentage using the default grading scale.</p>
+<p>For example, <strong>B+ is counted as 88% assumed</strong>.</p>
+<p>The converted percentage is displayed beneath the row so you can see how the letter grade is being interpreted.</p>
+<p>Keep in mind that letter-grade conversions can differ between schools and instructors. If your syllabus provides a specific percentage, use that percentage when available.</p>
+<h3>Points-Based Scores</h3>
+<p>If your instructor gives you earned points and possible points, enter them in a format such as:</p>
+<p><strong>42/50</strong></p>
+<p>The calculator converts this into a percentage:</p>
+<p>42 ÷ 50 × 100 = <strong>84%</strong></p>
+<p>The converted score is displayed beneath the row.</p>
+<h2>What Can You Do in More Options?</h2>
+<p>The main calculator keeps the first screen simple. If you need more detailed calculations, open <strong>More options</strong>.</p>
+<p>Here is what each section helps you do.</p>
+<h3>1. Grade Details</h3>
+<p>See additional information about your course performance:</p>
+<ul><li><strong>Banked points:</strong> Points already earned from graded categories.</li><li><strong>Graded weight:</strong> Total weight of categories with scores.</li><li><strong>Pending weight:</strong> Total weight of categories without scores.</li><li><strong>Best possible:</strong> Your highest possible result if all pending work receives 100%.</li><li><strong>Worst possible:</strong> Your lowest result if all pending work receives 0%.</li><li><strong>Total weight:</strong> Combined weight of all entered categories.</li></ul>
+<p>For the default example, your banked points are 66.35, graded weight is 75%, and pending weight is 25%.</p>
+<p>Your best possible result is 91.35%, while your worst possible result is 66.35%.</p>
+<h3>2. What Each Category Adds</h3>
+<p>See how much each graded category contributes to your course grade.</p>
+<p>This section displays contribution points and visual bars, making it easier to identify which categories have the greatest influence on your result.</p>
+<p>It also compares your weighted average with your simple average.</p>
+<h3>3. Copy Result</h3>
+<p>Use <strong>Copy result</strong> to copy your calculated grade information so you can save it or share it elsewhere.</p>
+<h3>4. Assignments in a Category</h3>
+<p>Sometimes you know your individual assignment scores but not the average for the entire category.</p>
+<p>You can select a category and paste its assignment scores into the calculator.</p>
+<p>For example:</p>
+<p>80, 62, 95, 88</p>
+<p>If you select <strong>Drop lowest</strong> and enter 1, the lowest score, 62, is excluded.</p>
+<p>Your new category average becomes:</p>
+<p>(80 + 95 + 88\) ÷ 3 = <strong>87.67%</strong></p>
+<p>The calculator uses this average as the category score.</p>
+<h3>5. Score Formats</h3>
+<p>You can enter percentages, letter grades, or points-based scores in the Score boxes.</p>
+<p>Examples include:</p>
+<ul><li>92</li><li>B+</li><li>42/50</li></ul>
+<p>The calculator converts the entry into a percentage and displays the assumed value beneath the row.</p>
+<h3>6. Extra Credit</h3>
+<p>If your instructor allows extra credit, you can use the <strong>Extra course points</strong> field to include additional points.</p>
+<p>You can also turn on <strong>Cap displayed grade at 100%</strong> if you want the displayed result limited to 100%.</p>
+<p>The calculator allows scores above 100% for extra credit when appropriate.</p>
+<p>Always check your instructor&#x27;s extra credit policy before using these values for a real course estimate.</p>
+<h3>7. What If Pending Work Scores…</h3>
+<p>This option helps you test a possible score on your remaining work.</p>
+<p>Enter a score in the <strong>Pending score %</strong> field to see what your final grade would be if you earned that percentage on the pending work.</p>
+<p>For example, you can try 80%, 90%, or 95% to compare possible outcomes.</p>
+<p>This is useful when you want to understand how different exam or assignment scores could affect your overall result.</p>
+<h3>8. Needed for Every Letter</h3>
+<p>Instead of checking only one target, you can see the score required to reach different letter grades.</p>
+<p>The table includes:</p>
+<ul><li>Letter</li><li>Overall</li><li>Needed on remaining</li><li>Status</li></ul>
+<p>This makes it easier to compare the requirements for several possible final grades.</p>
+<h3>9. Grade Scale and Rounding</h3>
+<p>Not every school uses the same grading scale.</p>
+<p>The calculator provides these scale choices:</p>
+<ul><li><strong>US Plus/Minus:</strong> Uses letter grades such as A, A-, B+, and B.</li><li><strong>Whole Letters:</strong> Uses whole-letter grade categories.</li><li><strong>Custom cutoffs:</strong> Allows you to enter your own A, B, C, and D starting percentages.</li></ul>
+<p>You can also choose how letter grades are rounded:</p>
+<ul><li>No rounding</li><li>Nearest 0.1%</li><li>Nearest whole %</li></ul>
+<p>By default, the calculator uses no rounding for letter-grade decisions.</p>
+<p>This matters because an instructor may treat 89.5% differently depending on the course policy. Some may round it to 90%, while others may not.</p>
+<p>For accurate results, use the grading scale and rounding rules provided by your school or instructor.</p>
+<h3>10. Save, Share and Print</h3>
+<p>The calculator also includes options to manage your results:</p>
+<ul><li><strong>Save on this device:</strong> Save your calculation locally.</li><li><strong>Load saved:</strong> Open a previously saved calculation.</li><li><strong>Copy share link:</strong> Copy a link to share your calculation.</li><li><strong>Print:</strong> Print your grade information.</li></ul>
+<p>These options can help you keep track of different grade scenarios.</p>
+<h2>What If Your Category Weights Do Not Add Up to 100%?</h2>
+<p>Your category weights should normally match the grading structure provided in your course syllabus.</p>
+<p>However, sometimes the entered weights may add up to more or less than 100%.</p>
+<h3>If Your Total Weight Is More Than 100%</h3>
+<p>A total above 100% may mean that a category was entered incorrectly or that your course uses a different weighting arrangement.</p>
+<p>The calculator displays an amber warning and explains that the result is normalized.</p>
+<p>Do not ignore this warning. Check your syllabus to confirm whether the weights are correct.</p>
+<h3>If Your Total Weight Is Less Than 100%</h3>
+<p>A total below 100% means that some course weight may be missing.</p>
+<p>For example, you might have entered homework, quizzes, and tests but forgotten a project or final exam category.</p>
+<p>Check your syllabus and add any missing categories before relying on the result.</p>
+<p>The calculator does not guess missing course weights because doing so could give you a misleading grade.</p>
+<h2>How Does the Letter Grade Scale and Rounding Work?</h2>
+<p>A percentage does not always translate into the same letter grade at every school.</p>
+<p>The calculator uses a default US Plus/Minus scale:</p>
+<div class="table-scroll"><table><thead><tr><th>Letter Grade</th><th>Percentage Range</th></tr></thead><tbody><tr><td>A+</td><td>97–100%</td></tr><tr><td>A</td><td>93–96.99%</td></tr><tr><td>A-</td><td>90–92.99%</td></tr><tr><td>B+</td><td>87–89.99%</td></tr><tr><td>B</td><td>83–86.99%</td></tr><tr><td>B-</td><td>80–82.99%</td></tr><tr><td>C+</td><td>77–79.99%</td></tr><tr><td>C</td><td>73–76.99%</td></tr><tr><td>C-</td><td>70–72.99%</td></tr><tr><td>D+</td><td>67–69.99%</td></tr><tr><td>D</td><td>63–66.99%</td></tr><tr><td>D-</td><td>60–62.99%</td></tr><tr><td>F</td><td>Below 60%</td></tr></tbody></table></div>
+<p>For example, a weighted grade of 88.47% falls within the B+ range under this scale.</p>
+<p>If your school uses different cutoffs, choose another available scale or enter custom cutoffs in <strong>More options</strong>.</p>
+<h3>Why Does Rounding Matter?</h3>
+<p>Imagine your final percentage is 89.5%.</p>
+<p>Depending on your instructor&#x27;s policy, this may or may not become 90% and an A-.</p>
+<p>That is why the calculator lets you choose a rounding method rather than assuming every school follows the same rule.</p>
+<p>Always use your course&#x27;s official grading policy when determining your final letter grade.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>1. Does a blank score count as zero in a weighted grade calculator?</h3>
+<p>No. A blank score represents work that has not been graded yet. Its weight is counted as pending and is excluded from your current weighted grade.</p>
+<p>A score of 0% is different. It represents a graded category where you earned zero, so it counts toward your current result.</p>
+<h3>2. What should I do if my category weights do not add up to 100%?</h3>
+<p>Check your course syllabus to make sure every category and weight has been entered correctly.</p>
+<p>If the total is above 100%, the calculator displays a normalization warning. If it is below 100%, it warns that some course weight may be missing.</p>
+<p>Do not assume the missing weight is distributed automatically. Confirm the correct grading structure first.</p>
+<h3>3. How do I know if I have already secured my target grade?</h3>
+<p>Compare your target with your worst possible result.</p>
+<p>If your worst possible result is still at or above your target, you have already secured it under the entered course weights and scores.</p>
+<p>The calculator also shows when the required score on remaining work is 0% or below.</p>
+<h3>4. What if I need more than 100% on my remaining work?</h3>
+<p>If the required score is above 100%, your target cannot be reached through the remaining work alone under the current calculation.</p>
+<p>Check your best possible result. If your instructor offers extra credit, you can explore whether it changes your result.</p>
+<h3>5. Can I drop my lowest assignment score?</h3>
+<p>Yes. Open <strong>More options</strong>, select <strong>Assignments in a category</strong>, choose the relevant category, and enter your assignment scores.</p>
+<p>Then enter the number of lowest scores to drop. The calculator excludes those scores when calculating the category average.</p>
+<p>For example, dropping the lowest score from 80, 62, 95, and 88 leaves an average of 87.67%.</p>
+<p>Only use this option if your instructor&#x27;s grading policy allows dropped assignments.</p>
+<h3>6. Can I enter letter grades or scores such as 42/50?</h3>
+<p>Yes. The calculator supports percentage scores, letter grades, and points-based scores.</p>
+<p>For example, B+ is treated as 88% assumed under the default scale, while 42/50 is converted to 84%.</p>
+<p>The assumed percentage is displayed so you can check the conversion.</p>
+<h3>7. Does the calculator round my final grade?</h3>
+<p>The default setting is no rounding for letter-grade decisions.</p>
+<p>You can choose nearest 0.1% or nearest whole percentage in <strong>More options</strong>. However, your instructor&#x27;s official rounding policy should always take priority.</p>
+<h3>8. Is a weighted grade the same as a simple average?</h3>
+<p>No. A simple average treats all entered scores equally, while a weighted grade considers how much each category contributes to the course.</p>
+<p>For example, a test worth 40% has more influence on your overall grade than homework worth 20%.</p>
+<p>Use a weighted grade calculation when your syllabus assigns different weights to course categories.</p>
+<h3>9. Can I use this calculator to calculate my GPA?</h3>
+<p>No. This calculator is designed for course grades based on weighted categories, not GPA or weighted GPA.</p>
+<p>If you want to estimate your grade-point average, use our GPA Calculator.</p>
+<h3>10. Is a weighted grade calculator the same as a final grade calculator?</h3>
+<p>Not exactly. A weighted grade calculator considers multiple course categories and their contributions to your overall grade.</p>
+<p>If you only want to find the score needed on a final exam to reach a target grade, use our <a href="https://easygraderr.com/final-grade-calculator/">Final Grade Calculator</a>.</p>
+<h3>11. Can I calculate my college grade using total points instead of category weights?</h3>
+<p>This calculator focuses on weighted categories. If your instructor calculates grades using total earned points divided by total possible points, use our <a href="https://easygraderr.com/college-grade-calculator/">College Grade Calculator</a> instead.</p>
+<h2>Conclusion</h2>
+<p>Understanding your weighted grade helps you see how each part of your course affects your overall performance. Instead of guessing where you stand, you can calculate your current grade, check how much work is still pending, and find the score needed to reach your target.</p>
+<p>Use the Weighted Grade Calculator with the category weights from your syllabus, keep your scores updated, and explore different scenarios when planning for upcoming assignments or exams. For the most accurate estimate, always follow your instructor&#x27;s grading scale, extra credit rules, and rounding policy.</p></div>
+</div>
+</main>
+<div class="wrap"><footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/" aria-current="page">Weighted Grade Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer></div>
+<script>
+"use strict";
+const LETTER_MID={"A+":98.5,A:94.5,"A-":91,"B+":88,B:84.5,"B-":81,"C+":78,C:74.5,"C-":71,"D+":68,D:64.5,"D-":61,F:30};
+const PLUS=[["A+",97],["A",93],["A-",90],["B+",87],["B",83],["B-",80],["C+",77],["C",73],["C-",70],["D+",67],["D",63],["D-",60],["F",0]];
+const WHOLE=[["A",90],["B",80],["C",70],["D",60],["F",0]];
+const DEFAULTS=[{name:"Homework",score:"92",weight:"20"},{name:"Quizzes",score:"85",weight:"15"},{name:"Tests",score:"88",weight:"40"},{name:"Final",score:"",weight:"25"}];
+let nextId=1;
+function parseScore(raw){
+ const s=String(raw??"").trim(); if(!s)return{pending:true};
+ const up=s.toUpperCase(); if(LETTER_MID[up]!==undefined)return{value:LETTER_MID[up],note:up+" counted as "+LETTER_MID[up]+"%"};
+ const frac=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+ if(frac){const e=+frac[1],p=+frac[2]; if(p<=0)return{error:"Possible points must be above 0."}; if(e<0)return{error:"Score cannot be negative."}; const v=e/p*100; if(v>200)return{error:"Score looks too high. Check the points."}; return{value:v,note:e+"/"+p+" = "+fmt(v)+"%"}}
+ const n=Number(s.replace(/%$/,"")); if(!Number.isFinite(n))return{error:"Enter a percentage, letter like B+, or points like 42/50."};
+ if(n<0)return{error:"Score cannot be negative."}; if(n>200)return{error:"Score looks too high. Maximum is 200%."}; return{value:n};
+}
+function categoryAverage(text,drop){
+ const tokens=String(text||"").split(/[\s,;]+/).filter(Boolean); if(!tokens.length)return null;
+ const vals=[]; for(const t of tokens){const p=parseScore(t); if(p.error||p.pending)return{error:"Check assignment score: "+t}; vals.push(p.value)}
+ const d=Math.max(0,Math.floor(Number(drop)||0)); if(d>=vals.length)return{error:"Drop lowest must leave at least one score."};
+ const sorted=[...vals].sort((a,b)=>a-b), kept=sorted.slice(d);
+ return{value:kept.reduce((a,b)=>a+b,0)/kept.length,kept,dropped:sorted.slice(0,d),count:vals.length};
+}
+function scaleList(settings={}){
+ if(settings.scale==="whole")return WHOLE;
+ if(settings.scale==="custom"){const c=settings.custom||{};return[["A",+c.a||90],["B",+c.b||80],["C",+c.c||70],["D",+c.d||60],["F",0]]}
+ return PLUS;
+}
+function letterFor(pct,settings={}){
+ if(!Number.isFinite(pct))return"–"; let v=pct;
+ if(settings.rounding==="whole")v=Math.round(v); if(settings.rounding==="tenth")v=Math.round(v*10)/10;
+ for(const [l,cut] of scaleList(settings))if(v>=cut)return l; return"F";
+}
+function calculate(rows,settings={}){
+ const out={rows:[],errors:[],banked:0,gradedWeight:0,pendingWeight:0,totalWeight:0,simple:null,current:null,best:null,worst:null,remaining:0,denominator:100};
+ const gradedScores=[];
+ rows.forEach((r,i)=>{
+  const name=String(r.name||"Category "+(i+1)).trim()||"Category "+(i+1), weight=Number(r.weight);
+  let parsed=parseScore(r.score), note=parsed.note||"", error=parsed.error||"";
+  if(r.assignments){const avg=categoryAverage(r.assignments,r.drop); if(avg&&avg.error)error=avg.error; else if(avg){parsed={value:avg.value};note="Average of "+avg.kept.length+" kept score"+(avg.kept.length===1?"":"s")+(avg.dropped.length?"; dropped "+avg.dropped.join(", "):"")+" = "+fmt(avg.value)+"%"}}
+  if(!Number.isFinite(weight)||weight<=0)error=error||"Weight must be above 0.";
+  if(weight>200)error=error||"Weight looks too high.";
+  const valid=!error, pending=valid&&!!parsed.pending, score=valid&&!pending?parsed.value:null;
+  const adds=score===null?null:score*weight/100;
+  if(valid){out.totalWeight+=weight; if(pending)out.pendingWeight+=weight; else{out.gradedWeight+=weight;out.banked+=adds;gradedScores.push(score)}}
+  else out.errors.push(name+": "+error);
+  out.rows.push({name,weight,score,pending,adds,note,error,valid});
+ });
+ const extra=Math.max(0,Number(settings.extra)||0); out.extra=extra; out.bankedWithExtra=out.banked+extra;
+ out.denominator=Math.max(100,out.totalWeight);
+ out.remaining=out.pendingWeight+Math.max(0,100-out.totalWeight);
+ if(out.gradedWeight>0)out.current=out.bankedWithExtra/out.gradedWeight*100;
+ if(gradedScores.length)out.simple=gradedScores.reduce((a,b)=>a+b,0)/gradedScores.length;
+ if(out.totalWeight>0){out.best=(out.bankedWithExtra+out.remaining)/out.denominator*100;out.worst=out.bankedWithExtra/out.denominator*100}
+ out.displayCurrent=out.current===null?null:(settings.cap?Math.min(100,out.current):out.current);
+ return out;
+}
+function targetNeeded(calc,target){
+ const t=Number(target); if(!Number.isFinite(t))return{status:"invalid"};
+ if(calc.remaining<=0){const final=calc.bankedWithExtra/calc.denominator*100;return{status:final>=t?"secured":"out",needed:null,final}}
+ const needed=(t*calc.denominator/100-calc.bankedWithExtra)/(calc.remaining/100);
+ return{needed,status:needed<=0?"secured":needed>100?"out":"possible"};
+}
+function fmt(n,d=2){return Number.isFinite(n)?n.toFixed(d):"–"}
+function ceil2(n){return Math.ceil(n*100)/100}
+
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+let rows=[];
+function fresh(data){return data.map(r=>({id:nextId++,name:r.name,score:r.score,weight:r.weight,assignments:r.assignments||"",drop:r.drop||0}))}
+function settings(){return{extra:$("extra").value,cap:$("cap").checked,scale:$("scale").value,rounding:$("rounding").value,custom:{a:$("cut-a").value,b:$("cut-b").value,c:$("cut-c").value,d:$("cut-d").value}}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderRows(calc){
+ $("rows").innerHTML=rows.map((r,i)=>{const c=calc.rows[i];return `<div class="row">
+ <div class="cat"><label for="name-${r.id}">Category</label><input id="name-${r.id}" data-i="${i}" data-k="name" value="${esc(r.name)}"></div>
+ <div><label for="score-${r.id}">Score %</label><input id="score-${r.id}" data-i="${i}" data-k="score" inputmode="decimal" placeholder="Blank = pending" value="${esc(r.assignments?fmt(c.score):r.score)}" ${r.assignments?"disabled":""}></div>
+ <div><label for="weight-${r.id}">Weight %</label><input id="weight-${r.id}" data-i="${i}" data-k="weight" inputmode="decimal" value="${esc(r.weight)}"></div>
+ <button class="remove" type="button" data-remove="${i}" aria-label="Remove ${esc(r.name)}" ${rows.length===1?"disabled":""}>×</button>
+ ${c.note?`<div class="note">${esc(c.note)}</div>`:""}${c.error?`<div class="error">${esc(c.error)}</div>`:""}</div>`}).join("");
+ document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",e=>{rows[+e.target.dataset.i][e.target.dataset.k]=e.target.value;update(false)}));
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.remove,1);update(true)});
+ const sel=$("assign-cat"),old=sel.value;
+ sel.innerHTML=rows.map((r,i)=>`<option value="${i}">${esc(r.name||"Category "+(i+1))}</option>`).join("");
+ if(old&&+old<rows.length)sel.value=old;
+ syncAssign();
+}
+function syncAssign(){const r=rows[+$("assign-cat").value||0];if(!r)return;$("assign-scores").value=r.assignments||"";$("drop").value=r.drop||0}
+function summary(calc){
+ const s=settings(),t=targetNeeded(calc,$("target").value);
+ return `Weighted grade: ${fmt(calc.displayCurrent)}% (${letterFor(calc.displayCurrent,s)})\nBanked points: ${fmt(calc.bankedWithExtra)}\nGraded weight: ${fmt(calc.gradedWeight,0)}% · Pending: ${fmt(calc.pendingWeight,0)}% · Total: ${fmt(calc.totalWeight,0)}%\nSimple average: ${fmt(calc.simple)}%\nTarget ${$("target").value}%: ${t.status==="possible"?"need "+fmt(ceil2(t.needed))+"% on remaining work":t.status}`;
+}
+function update(rerender=true){
+ const s=settings(),calc=calculate(rows,s);
+ if(rerender)renderRows(calc); else {
+   // keep focus in the field being typed in; notes refresh on structural changes
+   const sel=$("assign-cat"); [...sel.options].forEach((o,i)=>o.textContent=rows[i].name||"Category "+(i+1));
+ }
+ $("pct").textContent=calc.displayCurrent===null?"–":fmt(calc.displayCurrent)+"%";
+ $("letter").textContent=letterFor(calc.displayCurrent,s);
+ $("sentence").textContent=calc.current===null?"Add a graded score to see your grade.":`${fmt(calc.gradedWeight,0)}% graded · ${fmt(calc.pendingWeight,0)}% pending${s.cap&&calc.current>100?" · uncapped "+fmt(calc.current)+"%":""}`;
+ $("banked").textContent=fmt(calc.bankedWithExtra);$("graded").textContent=fmt(calc.gradedWeight,0)+"%";$("pending").textContent=fmt(calc.pendingWeight,0)+"%";
+ $("best").textContent=fmt(calc.best)+"%";$("worst").textContent=fmt(calc.worst)+"%";$("total").textContent=fmt(calc.totalWeight,0)+"%";
+ $("warning").innerHTML=calc.totalWeight>100?`<div class="warn"><b>Weights total ${fmt(calc.totalWeight,0)}%.</b> This can happen with relative weights or extra credit. The current grade is normalized using graded weight, not treated as 100%.</div>`:(calc.totalWeight<100&&calc.pendingWeight===0&&calc.totalWeight>0?`<div class="warn">Only ${fmt(calc.totalWeight,0)}% of the course is entered. The target calculation treats the other ${fmt(100-calc.totalWeight,0)}% as remaining work.</div>`:"");
+ const t=targetNeeded(calc,$("target").value);
+ $("target-out").innerHTML=t.status==="possible"?`Need <b>${fmt(ceil2(t.needed))}%</b> on the remaining ${fmt(calc.remaining,0)}%.`:t.status==="secured"?`<b>Target already secured.</b> Even with 0 on remaining work, your grade would be ${fmt(calc.worst)}%.`:t.status==="out"?`<b>Target is out of reach.</b> You would need ${t.needed===null?"more than 100":fmt(ceil2(t.needed))+"%"} on remaining work. Best possible is ${fmt(calc.best)}%.`:"Enter a target grade.";
+ const max=Math.max(1,...calc.rows.map(r=>r.adds||0));
+ $("bars").innerHTML=calc.rows.filter(r=>r.valid).map(r=>`<div class="bar-row"><span>${esc(r.name)}</span><div class="track"><div class="fill" style="width:${r.adds?Math.max(2,r.adds/max*100):0}%"></div></div><b>${r.pending?"pending":fmt(r.adds)}</b></div>`).join("")||"<p class='small'>No valid categories yet.</p>";
+ $("compare").textContent=calc.simple===null?"":`Weighted grade ${fmt(calc.current)}% vs simple average ${fmt(calc.simple)}%. Weighting ${calc.current>=calc.simple?"helps":"lowers"} your grade by ${fmt(Math.abs(calc.current-calc.simple))} points.`;
+ $("letters").innerHTML=scaleList(s).map(([l,cut])=>{const n=targetNeeded(calc,cut);return`<tr><td>${l}</td><td>${cut}%</td><td>${n.needed===null?"–":fmt(ceil2(n.needed))+"%"}</td><td>${n.status==="secured"?"Secured":n.status==="out"?"Out of reach":"Possible"}</td></tr>`}).join("");
+ const wi=Number($("whatif").value);
+ $("whatif-out").textContent=$("whatif").value===""||!Number.isFinite(wi)?"":`If pending work averages ${fmt(wi)}%, your final grade would be ${fmt((calc.bankedWithExtra+calc.remaining*wi/100)/calc.denominator*100)}%.`;
+ const ai=+$("assign-cat").value||0,ar=rows[ai];
+ if(ar&&ar.assignments){const avg=categoryAverage(ar.assignments,ar.drop);$("assign-out").textContent=avg.error||`${ar.name} average: ${fmt(avg.value)}% from ${avg.kept.length} kept scores${avg.dropped.length?"; dropped "+avg.dropped.join(", "):""}.`}else $("assign-out").textContent="";
+ window.__weightedCalc=calc;
+}
+function state(){return{rows:rows.map(({name,score,weight,assignments,drop})=>({name,score,weight,assignments,drop})),target:$("target").value,extra:$("extra").value,cap:$("cap").checked,scale:$("scale").value,rounding:$("rounding").value}}
+function applyState(st){rows=fresh(st.rows&&st.rows.length?st.rows:DEFAULTS);$("target").value=st.target??90;$("extra").value=st.extra??0;$("cap").checked=!!st.cap;$("scale").value=st.scale||"plusminus";$("rounding").value=st.rounding||"none";$("custom").hidden=$("scale").value!=="custom";update(true)}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);$("feedback").textContent=msg;$("copy-fallback").hidden=true}catch(e){const f=$("copy-fallback");f.hidden=false;f.value=text;f.select();$("feedback").textContent="Copy the text below."}}
+$("target-letter").innerHTML='<option value="">Letter</option>'+PLUS.map(([l,c])=>`<option value="${c}">${l} (${c}%)</option>`).join("");
+$("add").onclick=()=>{rows.push({id:nextId++,name:"Category "+(rows.length+1),score:"",weight:""});update(true)};
+$("example").onclick=()=>applyState({rows:DEFAULTS,target:90});
+$("reset").onclick=()=>applyState({rows:DEFAULTS,target:90});
+$("clear").onclick=()=>applyState({rows:[{name:"",score:"",weight:""}],target:90});
+$("target").addEventListener("input",()=>{$("target-letter").value="";update(false)});
+$("target-letter").addEventListener("change",e=>{if(e.target.value)$("target").value=e.target.value;update(false)});
+["extra","cap","whatif","rounding"].forEach(id=>$(id).addEventListener("input",()=>update(false)));
+$("scale").addEventListener("change",()=>{$("custom").hidden=$("scale").value!=="custom";update(false)});
+["cut-a","cut-b","cut-c","cut-d"].forEach(id=>$(id).addEventListener("input",()=>update(false)));
+$("assign-cat").addEventListener("change",syncAssign);
+$("assign-scores").addEventListener("input",e=>{rows[+$("assign-cat").value].assignments=e.target.value;update(true);$("assign-scores").focus()});
+$("drop").addEventListener("input",e=>{rows[+$("assign-cat").value].drop=e.target.value;update(true);$("drop").focus()});
+$("copy").onclick=()=>copyText(summary(window.__weightedCalc),"Result copied.");
+$("save").onclick=()=>{localStorage.setItem("easygraderr-weighted",JSON.stringify(state()));$("feedback").textContent="Saved on this device."};
+$("load").onclick=()=>{const s=localStorage.getItem("easygraderr-weighted");if(s){applyState(JSON.parse(s));$("feedback").textContent="Saved grades loaded."}else $("feedback").textContent="No saved grades found."};
+$("share").onclick=()=>{const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(state()))));const url=location.href.split("#")[0]+"#s="+encoded;history.replaceState(null,"",url);copyText(url,"Share link copied.")};
+$("print").onclick=()=>window.print();
+try{if(location.hash.startsWith("#s="))applyState(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3))))));else applyState({rows:DEFAULTS,target:90})}catch(e){applyState({rows:DEFAULTS,target:90})}
+}
+if(typeof module!=="undefined")module.exports={parseScore,categoryAverage,calculate,targetNeeded,letterFor,DEFAULTS};
+</script>
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
