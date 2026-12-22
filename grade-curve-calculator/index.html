@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://easygraderr.com/grade-curve-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta name="description" content="Use our free grade curve calculator to adjust test scores with flat points, highest-score scaling, square root, linear scaling, or bell curve methods. Compare results instantly.">
+<meta property="og:title" content="Grade Curve Calculator – Curve Test Scores &amp; Compare Methods">
+<meta property="og:description" content="Use our free grade curve calculator to adjust test scores with flat points, highest-score scaling, square root, linear scaling, or bell curve methods. Compare results instantly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grade Curve Calculator – Curve Test Scores &amp; Compare Methods">
+<meta name="twitter:description" content="Use our free grade curve calculator to adjust test scores with flat points, highest-score scaling, square root, linear scaling, or bell curve methods. Compare results instantly.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+
+<meta property="og:url" content="https://easygraderr.com/grade-curve-calculator/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Grade Curve Calculator – Curve Test Scores &amp; Compare Methods</title>
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+<style id="footer-consistency-fix">
+:root{color-scheme:light!important}
+footer{background:#F3F6F4!important;color:#475569!important;margin-top:64px!important;padding:36px 0 10px!important}
+footer .footer-grid{max-width:1120px!important;margin:0 auto!important;border-top:1px solid #D8E0DC!important;padding:28px 20px 0!important;display:grid!important;gap:24px!important;grid-template-columns:1fr!important;background:transparent!important}
+@media(min-width:760px){footer .footer-grid{grid-template-columns:1.3fr 1fr 1fr!important}}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr!important}}
+footer .footer-brand{color:#172033!important}
+footer p{color:#475569!important}
+footer .footer-grid h2{color:#172033!important;font-family:"Libre Franklin",Inter,system-ui,sans-serif!important;font-size:.95rem!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important}
+footer .footer-grid li a{color:#475569!important}
+footer .footer-grid li a:hover{color:#0F766E!important}
+footer a.email-link{color:#0F766E!important}
+footer .social-links{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+footer .social-links a{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #D8E0DC!important;border-radius:999px!important;background:#FFFFFF!important;color:#172033!important;text-decoration:none!important;font-weight:600!important}
+footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
+footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
+</style>
+<style id="gpa-article-headings-bold-v10">
+/* v10: bold article headings only; live College padding/layout unchanged */
+.article h2,.article h3,.article .toc h2{font-weight:750}
+</style>
+<style id="gc-article">
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px;scroll-margin-top:16px}
+.article h2,.article h3,.article .toc h2{font-weight:750}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{margin:0;padding-left:20px}
+.toc li{margin-bottom:4px}
+.article .table-scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem}
+.article th,.article td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--teal-soft)}
+@media(max-width:640px){.article{font-size:1rem;line-height:1.65}.article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}.article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}.toc{padding:14px 16px}.toc a{display:block;padding:7px 0;min-height:36px}}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
+            <a href="/gpa-calculator/" role="menuitem">GPA Calculator</a>
+            <a href="/grade-curve-calculator/" role="menuitem" class="active" aria-current="page">Grade Curve Calculator</a>
+          </div>
+        </div>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+
+<main class="wrap page-view"><div class="page"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Grade Curve Calculator</span></nav><div class="page-head"><h1>Grade Curve Calculator: Curve Test Scores Using Different Methods</h1><div class="article"><p>A difficult exam does not always reflect what students have learned. If a test is harder than expected, an instructor may adjust the scores using a grading curve. A grade curve changes how raw test scores are interpreted, either by adding points, scaling scores, or comparing student performance with the rest of the class.</p></div></div>
+<section aria-label="Grade Curve Calculator tool"><!-- EasyGraderr Grade Curve Calculator: paste into a Custom HTML block on /grade-curve-calculator/ -->
+<div id="eggcv">
+<style>
+#eggcv{--teal:#0F766E;--teal-dark:#0B4F4A;--ink:#172033;--muted:#475569;--line:#D8E0DC;--tint:#E6F4F1;max-width:760px;margin:0 auto;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+#eggcv *{box-sizing:border-box}
+#eggcv h1,#eggcv h2{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 8px}
+#eggcv h2{font-size:1.15rem;font-weight:750}
+#eggcv h3{font-weight:750}
+#eggcv p{margin:8px 0}
+#eggcv .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;margin-top:14px;box-shadow:0 8px 24px rgba(23,32,51,.06)}
+#eggcv [role=tablist]{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;background:#EEF3F1;padding:6px;border-radius:14px}
+#eggcv .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:start}
+#eggcv label{display:block;font-size:.92rem;font-weight:600;color:var(--ink)}
+#eggcv input:not([type=checkbox]),#eggcv select,#eggcv textarea{font:inherit;font-size:16px;width:100%;min-width:0;min-height:48px;padding:9px 10px;border:1px solid #B9C6C0;border-radius:10px;background:#fff;color:var(--ink);margin-top:5px}
+#eggcv input[type=checkbox]{accent-color:var(--teal)}
+#eggcv button{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+#eggcv button:hover{border-color:var(--teal);color:var(--teal-dark)}
+#eggcv button.p,#eggcv [aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#eggcv :focus-visible{outline:3px solid #D97706;outline-offset:2px}
+#eggcv [aria-invalid=true]{border-color:#B42318!important}
+#eggcv .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#eggcv .row{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:8px;margin-bottom:10px;align-items:end}
+#eggcv .e{color:#B42318;font-weight:600;display:block;margin-top:5px}
+#eggcv .res{background:var(--tint);border:1px solid #BFE0D8}
+#eggcv .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+#eggcv .stat{background:#fff;border:1px solid #BFE0D8;border-radius:12px;padding:10px 12px}
+#eggcv .stat b{display:block;font-size:1.4rem;color:var(--teal);line-height:1.15}
+#eggcv .x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#eggcv table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+#eggcv th,#eggcv td{border-bottom:1px solid var(--line);padding:7px;text-align:left;white-space:nowrap}
+#eggcv th{color:var(--teal-dark)}
+#eggcv [hidden]{display:none!important}
+@media(max-width:640px){#eggcv .card{padding:15px}#eggcv .row{grid-template-columns:1fr 1fr auto}#eggcv .row label:first-child{grid-column:1/-1}}
+@media print{.eggcv-print-hide{display:none!important}#eggcv>:not(#eggcv-res){display:none!important}#eggcv-res{position:static;width:100%}#eggcv-res .a{display:none}}
+</style>
+<p>See how a curve changes one test score, or curve a whole class at once.</p>
+<div class="a" role="tablist" aria-label="Calculator mode">
+<button type="button" role="tab" id="eggcv-t1" aria-controls="eggcv-form">Individual score</button>
+<button type="button" role="tab" id="eggcv-t2" aria-controls="eggcv-form">Class scores</button>
+</div>
+<div id="eggcv-form" role="tabpanel">
+<div class="card" id="eggcv-one">
+<h2>Your score</h2><div class="g">
+<label>Score obtained <input id="eggcv-score" inputmode="decimal" placeholder="e.g. 70"></label>
+<label>Maximum test score <input id="eggcv-max" inputmode="decimal" value="100"></label></div></div>
+<div class="card" id="eggcv-many" hidden>
+<h2>Class scores</h2><div id="eggcv-rows"></div>
+<button type="button" id="eggcv-add">Add student</button>
+<p><label>Or paste scores, one per line or comma separated (“85, 90” or “Name, 85” or “Name, 42, 50”) <textarea id="eggcv-paste" rows="4"></textarea></label></p>
+<div class="g"><label>Maximum for pasted scores <input id="eggcv-pmax" inputmode="decimal" value="100"></label></div>
+<div class="a"><button type="button" id="eggcv-import">Add pasted scores</button></div>
+</div>
+<div class="card">
+<h2>Curve method</h2>
+<label>Method <select id="eggcv-method"></select></label><p id="eggcv-help"></p>
+<div class="g">
+<label data-m="flat">Bonus points <input id="eggcv-bonus" inputmode="decimal" placeholder="e.g. 10"></label>
+<label data-m="flat"><input type="checkbox" id="eggcv-neg"> Allow negative bonus (deduction)</label>
+<label data-m="high" data-solo>Highest score earned in class (points, not the test maximum) <input id="eggcv-high" inputmode="decimal"></label>
+<label data-m="linear">Scaling factor <input id="eggcv-factor" inputmode="decimal" placeholder="e.g. 1.10"></label>
+<label data-m="bell" data-solo>Original class average (%) <input id="eggcv-mean" inputmode="decimal"></label>
+<label data-m="bell" data-solo>Original standard deviation (spread of scores) <input id="eggcv-sd" inputmode="decimal"></label>
+<label data-m="bell">Target class average (%) <input id="eggcv-tmean" inputmode="decimal" placeholder="e.g. 75"></label>
+<label data-m="bell">Target standard deviation (new spread) <input id="eggcv-tsd" inputmode="decimal" placeholder="e.g. 8"></label>
+</div>
+<p><label><input type="checkbox" id="eggcv-cap" checked> Cap adjusted results between 0% and 100%</label>
+Without the cap, some methods can go above 100% or below 0%.</p>
+<details><summary>Letter grade scale (example US scale, not a universal policy)</summary>
+<p>Enter the minimum percentage for each letter. Anything below D is F.</p>
+<div class="g"><label>A from <input id="eggcv-A" value="90"></label><label>B from <input id="eggcv-B" value="80"></label><label>C from <input id="eggcv-C" value="70"></label><label>D from <input id="eggcv-D" value="60"></label></div></details>
+<div class="a"><button type="button" class="p" id="eggcv-calc">Calculate curve</button><button type="button" id="eggcv-cmp">Compare all methods</button><button type="button" id="eggcv-reset">Reset</button></div>
+<p class="e" id="eggcv-err" role="alert"></p>
+</div></div>
+<div class="card" id="eggcv-empty">Enter your scores and press Calculate curve to see results.</div>
+<div class="card res" id="eggcv-res" aria-live="polite" hidden><div id="eggcv-out"></div>
+<div class="a"><button type="button" id="eggcv-copy">Copy results</button><button type="button" id="eggcv-csv">Download CSV</button><button type="button" id="eggcv-print">Print results</button></div></div>
+<script>
+(function(){
+var R=document.getElementById('eggcv'),$=function(i){return document.getElementById('eggcv-'+i)},solo=true,data=[];
+var M={flat:['Flat points','Adds the same points to every score.'],high:['Highest score to 100%','Divides by the best score in class, so the top student gets 100%.'],linear:['Linear scaling','Multiplies the percentage by your factor. Unlike highest-score, you choose the factor.'],sqrt:['Square root curve','10 × √percentage. Lower scores generally get a larger boost.'],bell:['Bell curve','Keeps each score’s position relative to the class and moves it to a new average and spread. It does not make scores normally distributed.']};
+function fail(id,msg){var e=new Error(msg);e.el=typeof id==='string'?$(id):id;throw e}
+function num(el,name,min,max){if(typeof el==='string')el=$(el);var v=el.value.trim();if(!/^-?(\d+(\.\d*)?|\.\d+)$/.test(v))fail(el,'Enter a number for '+name+'.');var n=+v;if(min!==null&&n<min)fail(el,name+' can’t be below '+min+'.');if(max!==undefined&&n>max+1e-9)fail(el,name+' can’t be above '+max+'.');return n}
+function pos(el,name,max){var n=num(el,name,0,max);if(!n)fail(typeof el==='string'?$(el):el,name+' must be more than 0.');return n}
+function f(n){var r=Math.round((n+(n<0?-1e-9:1e-9))*100)/100;return (r===0?0:r).toFixed(2)}
+function bounds(){var p=101;return ['A','B','C','D'].map(function(k){var n=num(k,k+' boundary',0,100);if(n>=p)fail(k,'Boundaries must go down from A to D.');p=n;return n})}
+function letter(p,b){for(var i=0;i<4;i++)if(p>=b[i]-1e-9)return 'ABCD'[i];return 'F'}
+function students(){
+  if(solo){var m=pos('max','maximum score'),s=num('score','score',0,m);return [{name:'Your score',s:s,m:m,p:s/m*100}]}
+  var out=[];[].forEach.call($('rows').children,function(r,i){var q=r.querySelectorAll('input'),n=q[0].value.trim();if(!n&&!q[1].value.trim())return;var m=pos(q[2],'maximum for row '+(i+1)),s=num(q[1],'score for row '+(i+1),0,m);out.push({name:n||'Student '+(i+1),s:s,m:m,p:s/m*100})});
+  if(!out.length)fail('rows','Add at least one student score.');return out;
+}
+function stats(a){var mean=a.reduce(function(x,y){return x+y},0)/a.length;return {mean:mean,sd:Math.sqrt(a.reduce(function(x,y){return x+(y-mean)*(y-mean)},0)/a.length),hi:Math.max.apply(null,a),lo:Math.min.apply(null,a)}}
+function curve(key,list){
+  var fn,note;
+  if(key==='flat'){var b=num('bonus','bonus points',$('neg').checked?null:0);fn=function(x){return [(x.s+b)/x.m*100,'('+f(x.s)+' + '+f(b)+') ÷ '+f(x.m)+' × 100']}}
+  else if(key==='high'){var h;if(solo){var m=list[0].m;h=pos('high','highest score',m)/m*100;if(list[0].p>h+1e-9)fail('high','Highest score can’t be lower than your score.')}else{h=stats(list.map(function(x){return x.p})).hi;if(!h)fail('rows','The highest score is 0, so this method can’t be used.')}fn=function(x){return [x.p/h*100,f(x.p)+' ÷ '+f(h)+' × 100']};note='Highest percentage used: '+f(h)+'%'}
+  else if(key==='linear'){var k=pos('factor','scaling factor');fn=function(x){return [x.p*k,f(x.p)+' × '+f(k)]}}
+  else if(key==='sqrt')fn=function(x){return [10*Math.sqrt(x.p),'10 × √'+f(x.p)]};
+  else{var mu,sd;if(solo){mu=num('mean','original average',0,100);sd=pos('sd','original standard deviation',100)}else{var st=stats(list.map(function(x){return x.p}));mu=st.mean;sd=st.sd;if(sd<1e-9)fail('rows','Standard deviation is 0 (all scores are equal or only one student), so a bell curve can’t be calculated.')}
+    var tm=num('tmean','target average',0,100),ts=pos('tsd','target standard deviation',100);
+    fn=function(x){var z=(x.p-mu)/sd;return [tm+z*ts,'z = ('+f(x.p)+' − '+f(mu)+') ÷ '+f(sd)+' = '+f(z)+'; '+f(tm)+' + z × '+f(ts)]};note='Class average '+f(mu)+'%, population standard deviation '+f(sd)}
+  var cap=$('cap').checked;
+  return {note:note,rows:list.map(function(x){var r=fn(x),raw=r[0];if(!isFinite(raw))fail('method','These numbers are too large.');var q=cap?Math.min(100,Math.max(0,raw)):raw;return {x:x,raw:raw,q:q,pts:q/100*x.m,why:r[1]+' = '+f(raw)+'%'+(cap?' → final '+f(q)+'%':'')}})};
+}
+function el(tag,text,parent,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;(parent||$('out')).appendChild(e);return e}
+function table(rows,parent){var t=el('table',undefined,el('div',undefined,parent,'x'));rows.forEach(function(r,i){var tr=t.insertRow();r.forEach(function(v){var c=el(i?'td':'th',v,tr);if(!i)c.setAttribute('scope','col')})})}
+function cards(list){var w=el('div',undefined,0,'stats');list.forEach(function(c){var d=el('div',c[0],w,'stat');el('b',c[1],d)})}
+function clear(){$('res').hidden=true;$('empty').hidden=false;$('err').textContent='';R.querySelectorAll('[aria-invalid]').forEach(function(e){e.removeAttribute('aria-invalid')});R.querySelectorAll('.e.near').forEach(function(e){e.remove()})}
+function guard(fn){clear();try{$('out').innerHTML='';fn();$('res').hidden=false;$('empty').hidden=true}catch(e){if(!e.el){$('err').textContent=e.message;return}var box=e.el.closest('details');if(box)box.open=true;e.el.setAttribute('aria-invalid','true');var s=document.createElement('span');s.className='e near';s.setAttribute('role','alert');s.textContent=e.message;e.el.after(s);if(e.el.focus)e.el.focus()}}
+function calc(){
+  var b=bounds(),list=students(),key=$('method').value,c=curve(key,list);
+  data=[['Student','Original score','Maximum','Original %','Adjusted score','Adjusted %','Change (points of %)','Original grade','Adjusted grade']].concat(c.rows.map(function(r){var x=r.x;return [x.name,f(x.s),f(x.m),f(x.p),f(r.pts),f(r.q),f(r.q-x.p),letter(x.p,b),letter(r.q,b)]}));
+  el('h2',M[key][0]+' results');if(c.note)el('p',c.note);
+  if(solo){var d=data[1];cards([['Adjusted score',d[4]+' / '+d[2]],['Adjusted percentage',d[5]+'%'],['Change',d[6]+' points'],['Letter grade',d[7]+' → '+d[8]]])}
+  else{var o=stats(list.map(function(x){return x.p})),n=stats(c.rows.map(function(r){return r.q})),up=0,down=0;c.rows.forEach(function(r){var diff=r.q-r.x.p;if(diff>1e-9)up++;else if(diff<-1e-9)down++});
+    cards([['Students',list.length],['Class average',f(o.mean)+'% → '+f(n.mean)+'%'],['Highest %',f(o.hi)+'% → '+f(n.hi)+'%'],['Lowest %',f(o.lo)+'% → '+f(n.lo)+'%'],['Increased',up],['Decreased',down],['Unchanged',list.length-up-down]]);
+    var names=list.map(function(x){return x.name.toLowerCase()});if(names.some(function(v,i){return names.indexOf(v)!==i}))el('p','Note: some student names are duplicated.')}
+  table(data);
+  var det=el('details');el('summary','Calculation breakdown',det);c.rows.forEach(function(r){el('p',r.x.name+': '+r.why,det)});
+}
+function compare(){
+  bounds();var list=students(),o=stats(list.map(function(x){return x.p})).mean;
+  data=[['Method',solo?'Adjusted score':'Adjusted class average %','Change from original','How it works']];
+  Object.keys(M).forEach(function(k){try{var c=curve(k,list),a=stats(c.rows.map(function(r){return r.q})).mean;data.push([M[k][0],solo?f(c.rows[0].pts)+' / '+f(list[0].m):f(a),solo?f(c.rows[0].pts-list[0].s)+' points':f(a-o)+' points of %',M[k][1]])}catch(e){data.push([M[k][0],'Not calculated','–',e.message])}});
+  el('h2','Compare curve methods');el('p','Fill in a method’s settings (choose it in the list) to include it.');table(data);
+}
+function addRow(n,s,m){var d=el('div',undefined,$('rows'),'row');[['Name or ID (optional)',n||''],['Score',s||''],['Maximum',m||'100']].forEach(function(a,i){var l=el('label',a[0],d),x=el('input',undefined,l);x.value=a[1];if(i)x.inputMode='decimal'});var b=el('button','✕',d);b.type='button';b.setAttribute('aria-label','Remove student');b.onclick=function(){d.remove();clear()}}
+function method(){var k=$('method').value;$('help').textContent=M[k][1];R.querySelectorAll('[data-m]').forEach(function(e){e.hidden=e.dataset.m!==k||(!solo&&e.hasAttribute('data-solo'))});clear()}
+function mode(one){solo=one;$('one').hidden=!one;$('many').hidden=one;[1,2].forEach(function(i){var on=(i===1)===one;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1});$('form').setAttribute('aria-labelledby','eggcv-t'+(one?1:2));method()}
+function reset(){R.querySelectorAll('input').forEach(function(x){if(x.type==='checkbox')x.checked=x.id==='eggcv-cap';else x.value=x.defaultValue});$('paste').value='';$('method').value='flat';$('rows').innerHTML='';addRow();addRow();addRow();$('out').innerHTML='';data=[];R.querySelector('details').open=false;mode(true)}
+Object.keys(M).forEach(function(k){var o=el('option',M[k][0],$('method'));o.value=k});
+[1,2].forEach(function(i){$('t'+i).onclick=function(){mode(i===1)};$('t'+i).onkeydown=function(e){var j={ArrowLeft:3-i,ArrowRight:3-i,Home:1,End:2}[e.key];if(j){e.preventDefault();$('t'+j).focus();mode(j===1)}}});
+$('method').onchange=method;$('form').addEventListener('input',clear);$('form').addEventListener('change',clear);
+$('add').onclick=function(){addRow();clear()};
+$('import').onclick=function(){clear();try{var lines=$('paste').value.split('\n').filter(function(l){return l.trim()});if(!lines.length)fail('paste','Paste at least one score.');var dm=$('pmax').value,add=[];lines.forEach(function(l){var p=l.split(/[,\t]/).map(function(v){return v.trim()}).filter(function(v){return v!==''});var numeric=function(v){return /^-?(\d+(\.\d*)?|\.\d+)$/.test(v)};if(p.length&&p.every(numeric)){p.forEach(function(v){add.push(['',v,dm])})}else if(p.length===2){add.push([p[0],p[1],dm])}else if(p.length===3){add.push([p[0],p[1],p[2]])}else fail('paste','Use “85, 90”, “Name, 85” or “Name, 42, 50” in: '+l)});
+  [].slice.call($('rows').children).forEach(function(r){var q=r.querySelectorAll('input');if(!q[0].value&&!q[1].value)r.remove()});add.forEach(function(a){addRow(a[0],a[1],a[2])});$('paste').value=''}catch(e){$('err').textContent=e.message}};
+$('calc').onclick=function(){guard(calc)};$('cmp').onclick=function(){guard(compare)};$('reset').onclick=reset;
+function csv(){return data.map(function(r){return r.map(function(v,i){v=String(v);if(i===0&&/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')}
+R.csv=csv;
+$('csv').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='grade-curve-results.csv';R.appendChild(a);a.click();a.remove()};
+$('copy').onclick=function(){var b=this;function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy results'},1500)}if(!navigator.clipboard)return done('Copy not supported');navigator.clipboard.writeText(data.map(function(r){return r.join('\t')}).join('\n')).then(function(){done('Copied')},function(){done('Copy failed')})};
+$('print').onclick=function(){var hide=[];[].forEach.call(document.body.children,function(e){if(e.tagName!=='MAIN'&&e.tagName!=='SCRIPT')hide.push(e)});var page=R.closest('.page');if(page)[].forEach.call(page.children,function(e){if(e!==R)hide.push(e)});hide.forEach(function(e){e.classList.add('eggcv-print-hide')});try{window.print()}finally{hide.forEach(function(e){e.classList.remove('eggcv-print-hide')})}};
+reset();mode(true);
+})();
+</script>
+</div>
+</section>
+<div class="article">
+<p>Our free <strong>Grade Curve Calculator</strong> helps students and teachers calculate adjusted test scores using five different methods: flat points, highest score to 100%, linear scaling, square root curve, and bell curve grading. You can calculate an individual score, enter an entire class&#x27;s results, and compare how different curve methods affect the final grades.</p>
+<p>Whether you want to understand your curved test score or adjust an exam for a class, this calculator makes the process easier.</p>
+<nav class="toc" aria-label="Table of contents"><h2>Table of Contents</h2><ul><li><a href="#how-to-use-the-grade-curve-calculator">How to Use the Grade Curve Calculator</a></li><li><a href="#what-is-grading-on-a-curve">What Is Grading on a Curve?</a></li><li><a href="#how-does-a-grade-curve-calculator-work">How Does a Grade Curve Calculator Work?</a></li><li><a href="#different-methods-of-grading-on-a-curve">Different Methods of Grading on a Curve</a></li><li><a href="#compare-five-grade-curve-methods-using-the-same-class">Compare Five Grade Curve Methods Using the Same Class</a></li><li><a href="#grade-curve-methods-compared">Grade Curve Methods Compared</a></li><li><a href="#understanding-bell-curve-grading">Understanding Bell Curve Grading</a></li><li><a href="#can-grading-on-a-curve-lower-your-grade">Can Grading on a Curve Lower Your Grade?</a></li><li><a href="#is-grading-on-a-curve-fair">Is Grading on a Curve Fair?</a></li><li><a href="#when-should-teachers-use-a-grade-curve">When Should Teachers Use a Grade Curve?</a></li><li><a href="#common-mistakes-when-calculating-curved-grades">Common Mistakes When Calculating Curved Grades</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li></ul></nav>
+<h2 id="how-to-use-the-grade-curve-calculator">How to Use the Grade Curve Calculator</h2>
+<p>The calculator offers two main ways to adjust test scores: Individual Score and Class Score. Choose the option that matches your situation.</p>
+<h3 id="1-choose-individual-score-or-class-score">1. Choose Individual Score or Class Score</h3>
+<ul><li><strong>Individual Score:</strong> Use this mode when you want to calculate the adjusted grade for one student. Enter the student&#x27;s original score and the class statistics required by the selected method.</li><li><strong>Class Score:</strong> Use this mode when you have multiple students&#x27; test scores. Enter or paste the class results, and the calculator can calculate the class average and standard deviation automatically.</li></ul>
+<h3 id="2-enter-your-test-score-or-class-scores">2. Enter Your Test Score or Class Scores</h3>
+<p>For an individual calculation, enter the student&#x27;s original score and the maximum possible test score.</p>
+<p>For a class calculation, add the students&#x27; scores to the roster. You can use the available fields to organize the results and review each student&#x27;s adjusted score.</p>
+<p>Make sure the scores use the same scale. For example, do not mix scores out of 50 with percentages unless you convert them first.</p>
+<h3 id="3-select-a-grade-curving-method">3. Select a Grade Curving Method</h3>
+<p>Choose the method you want to apply:</p>
+<ul><li>Flat Points</li><li>Highest Score to 100%</li><li>Linear Scaling</li><li>Square Root Curve</li><li>Bell Curve (Z-Score)</li></ul>
+<p>Each method uses a different formula and produces different results.</p>
+<h3 id="4-enter-the-required-settings">4. Enter the Required Settings</h3>
+<p>Depending on the selected method, you may need to enter additional information, such as:</p>
+<ul><li>Bonus points</li><li>Highest score in the class</li><li>Scaling factor</li><li>Class mean</li><li>Class standard deviation</li><li>Target mean and target standard deviation</li></ul>
+<p>In Class Score mode, the calculator can determine the original class statistics from the entered scores.</p>
+<h3 id="5-review-your-adjusted-grade">5. Review Your Adjusted Grade</h3>
+<p>After calculating, compare the original score with the curved score.</p>
+<p>When using the class option, review the class results to understand how the adjustment affects individual students and the overall class performance. You can also compare different methods to see which produces the most appropriate result for your grading policy.</p>
+<p><strong>Important:</strong> A calculated curved score is not automatically your official course grade. Your instructor&#x27;s grading policy determines which method, settings, and final letter-grade boundaries apply.</p>
+<h2 id="what-is-grading-on-a-curve">What Is Grading on a Curve?</h2>
+<p>Grading on a curve is a way of adjusting or interpreting students&#x27; test scores based on a chosen method. Depending on the instructor&#x27;s policy, the adjustment may use the highest score, class average, standard deviation, or a fixed number of bonus points.</p>
+<p>For example, imagine a test is worth 100 points, but the highest student score is only 82. An instructor might decide to scale the scores so that the highest result becomes 100. Another instructor might add five bonus points to every student&#x27;s score.</p>
+<p>Both approaches adjust the original results, but they use different grading methods.</p>
+<p>Grading on a curve is not one universal formula. Different instructors and institutions use different policies, and some do not curve grades at all.</p>
+<h3 id="how-does-grading-on-a-curve-work">How Does Grading on a Curve Work?</h3>
+<p>There are two broad ways to think about grading:</p>
+<p><strong>Absolute grading:</strong> Students are evaluated against fixed performance standards. For example, a score of 90% may qualify for an A regardless of how other students performed.</p>
+<p><strong>Relative grading:</strong> Students&#x27; results are evaluated in relation to the performance of a reference group, such as the rest of the class. The instructor may use class statistics or a predetermined grade distribution.</p>
+<p>Not every curve uses a strict relative ranking. Adding the same bonus points to every student&#x27;s score, for example, adjusts scores without changing the order of students.</p>
+<h3 id="why-do-teachers-curve-test-scores">Why Do Teachers Curve Test Scores?</h3>
+<p>Instructors may consider a curve when:</p>
+<ul><li>An exam was unusually difficult.</li><li>A question was ambiguous or incorrectly designed.</li><li>The class average was substantially lower than expected.</li><li>Scores need to be adjusted to a consistent scale.</li><li>A course uses a defined relative-grading policy.</li></ul>
+<p>A low class average alone does not prove that a test needs a curve. Instructors should also consider whether the exam accurately measured the intended learning objectives.</p>
+<h3 id="is-grading-on-a-curve-the-same-as-bell-curve-grading">Is Grading on a Curve the Same as Bell Curve Grading?</h3>
+<p>No. Bell curve grading is one particular approach associated with relative grading and a normal distribution.</p>
+<p>Other methods, such as adding bonus points or scaling the highest score to 100%, do not require a bell-shaped distribution.</p>
+<p>The distinction matters because the phrase &quot;grading on a curve&quot; is often used broadly, even when the actual adjustment has nothing to do with a statistical bell curve.</p>
+<h2 id="how-does-a-grade-curve-calculator-work">How Does a Grade Curve Calculator Work?</h2>
+<p>A grade curve calculator applies a mathematical formula to an original test score. The formula depends on the selected adjustment method.</p>
+<p>For example, suppose a student receives 70 out of 100:</p>
+<ul><li>Adding 10 points produces 80.</li><li>Multiplying the score by 1.10 produces 77.</li><li>Applying a square root curve produces approximately 83.67.</li><li>Applying a bell curve adjustment depends on the class average, standard deviation, and target statistics.</li></ul>
+<p>The same original score can therefore produce different adjusted results.</p>
+<p>This is why it is useful to understand the selected method instead of assuming that every grading curve works in the same way.</p>
+<h2 id="different-methods-of-grading-on-a-curve">Different Methods of Grading on a Curve</h2>
+<p>There are several ways to adjust test scores. The five methods below are available in this calculator.</p>
+<h3 id="1-flat-points-curve">1. Flat Points Curve</h3>
+<p>A flat-points curve adds the same number of points to every student&#x27;s original score.</p>
+<p><strong>Formula:</strong></p>
+<p>Adjusted Score = Original Score + Bonus Points</p>
+<p><strong>Example:</strong></p>
+<p>Suppose a student receives 68 out of 100, and the instructor adds 8 bonus points.</p>
+<p>Adjusted Score = 68 + 8 = 76</p>
+<p>The student&#x27;s adjusted score is <strong>76%</strong>.</p>
+<p><strong>When is this method useful?</strong></p>
+<p>A flat-points curve can be useful when an instructor wants to compensate for a difficult exam or a specific grading issue by giving every student the same number of additional points.</p>
+<p><strong>Important limitation:</strong> If scores are capped at 100%, students who are already near the maximum may receive a smaller effective increase than other students.</p>
+<h3 id="2-highest-score-to-100">2. Highest Score to 100%</h3>
+<p>This method uses the highest score achieved by the class as the reference point. Every student&#x27;s score is scaled so that the highest score becomes 100%.</p>
+<p><strong>Formula:</strong></p>
+<p>Adjusted Score = (Student&#x27;s Original Score ÷ Highest Class Score) × 100</p>
+<p><strong>Example:</strong></p>
+<p>Suppose the highest score in a class is 80 out of 100, while another student receives 60.</p>
+<p>Adjusted Score = (60 ÷ 80) × 100</p>
+<p>Adjusted Score = 75%</p>
+<p>The student&#x27;s adjusted score becomes <strong>75%</strong>.</p>
+<p>The highest-scoring student receives 100%.</p>
+<p><strong>When is this method useful?</strong></p>
+<p>It can be used when an instructor wants to scale results relative to the highest performance on a test.</p>
+<p><strong>Important limitation:</strong> This method depends heavily on one student&#x27;s result. If the highest score is unusually low, the scaling can create unexpected grade outcomes. It does not necessarily produce a fair distribution for the entire class.</p>
+<h3 id="3-linear-scaling">3. Linear Scaling</h3>
+<p>Linear scaling multiplies each original score by a chosen factor.</p>
+<p><strong>Formula:</strong></p>
+<p>Adjusted Score = Original Score × Scaling Factor</p>
+<p><strong>Example:</strong></p>
+<p>Suppose a student receives 70%, and the instructor chooses a scaling factor of 1.10.</p>
+<p>Adjusted Score = 70 × 1.10</p>
+<p>Adjusted Score = 77%</p>
+<p>The adjusted grade is <strong>77%</strong>.</p>
+<p>A factor of 1.10 increases scores by 10%, while a factor of 1.05 increases them by 5%.</p>
+<p><strong>When is this method useful?</strong></p>
+<p>Linear scaling can be useful when an instructor wants to increase or decrease scores proportionally rather than adding the same number of points to everyone.</p>
+<p><strong>Important limitation:</strong> A scaling factor greater than 1 can push scores above 100%. An instructor should decide whether to cap results at the maximum possible score.</p>
+<h3 id="4-square-root-curve">4. Square Root Curve</h3>
+<p>A square root curve applies the square root of the original percentage and multiplies the result by 10.</p>
+<p><strong>Formula:</strong></p>
+<p>Adjusted Score = 10 × √Original Percentage</p>
+<p>This formula assumes the original score is expressed as a percentage between 0 and 100.</p>
+<p><strong>Example:</strong></p>
+<p>Suppose a student receives 64%.</p>
+<p>Adjusted Score = 10 × √64</p>
+<p>Adjusted Score = 10 × 8</p>
+<p>Adjusted Score = 80%</p>
+<p>The student&#x27;s score increases from 64% to <strong>80%</strong>.</p>
+<p>Here are a few more examples:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Original Score</th><th scope="col">Adjusted Score</th></tr></thead><tbody><tr><td>36%</td><td>60%</td></tr><tr><td>49%</td><td>70%</td></tr><tr><td>64%</td><td>80%</td></tr><tr><td>81%</td><td>90%</td></tr><tr><td>100%</td><td>100%</td></tr></tbody></table></div>
+<p><strong>When is this method useful?</strong></p>
+<p>A square root curve can provide a larger adjustment to lower scores than to higher scores. An instructor may use it when they want to soften the impact of a difficult exam.</p>
+<p><strong>Important limitation:</strong> This method is not the same as adding a fixed number of points. It changes scores nonlinearly, so students with lower original scores generally receive a larger percentage-point increase.</p>
+<h3 id="5-bell-curve-z-score">5. Bell Curve (Z-Score)</h3>
+<p>Bell curve grading is associated with comparing student performance to the class average and the spread of scores.</p>
+<p>A common way to standardize an individual result is to calculate its z-score.</p>
+<p><strong>Step 1: Calculate the original z-score.</strong></p>
+<p>z = (Student Score − Class Mean) ÷ Class Standard Deviation</p>
+<p><strong>Step 2: Convert the z-score to a target scale.</strong></p>
+<p>Adjusted Score = Target Mean + (z × Target Standard Deviation)</p>
+<p><strong>Example:</strong></p>
+<p>Suppose:</p>
+<ul><li>Student score = 80</li><li>Original class mean = 70</li><li>Original class standard deviation = 10</li><li>Target mean = 75</li><li>Target standard deviation = 8</li></ul>
+<p>First, calculate the z-score:</p>
+<p>z = (80 − 70) ÷ 10</p>
+<p>z = 1</p>
+<p>The student scored one standard deviation above the original class average.</p>
+<p>Now calculate the adjusted score:</p>
+<p>Adjusted Score = 75 + (1 × 8)</p>
+<p>Adjusted Score = 83%</p>
+<p>The student&#x27;s adjusted score is <strong>83%</strong>.</p>
+<p><strong>When is this method useful?</strong></p>
+<p>A z-score transformation can help instructors compare relative performance on different assessments or map scores to a new scale.</p>
+<p><strong>Important limitations:</strong></p>
+<ul><li>The original standard deviation must be greater than zero.</li><li>A small class may not provide a stable reference group.</li><li>The transformation does not automatically make the score distribution normal.</li><li>The adjusted results may fall below 0 or above 100 unless a cap is applied.</li><li>A z-score transformation changes the scale but preserves the shape of the original score distribution.</li></ul>
+<h2 id="compare-five-grade-curve-methods-using-the-same-class">Compare Five Grade Curve Methods Using the Same Class</h2>
+<p>The easiest way to understand different grading curves is to apply them to the same set of test scores.</p>
+<p>Imagine five students receive the following results:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Student</th><th scope="col">Original Score</th></tr></thead><tbody><tr><td>Student A</td><td>50%</td></tr><tr><td>Student B</td><td>60%</td></tr><tr><td>Student C</td><td>70%</td></tr><tr><td>Student D</td><td>80%</td></tr><tr><td>Student E</td><td>90%</td></tr></tbody></table></div>
+<p>For this example, assume the instructor uses:</p>
+<ul><li>Flat points: +10 points</li><li>Highest score to 100%: highest score is 90</li><li>Linear scaling: 1.10</li><li>Square root curve: 10 × √score</li><li>Bell curve: target mean 75 and target standard deviation 10</li></ul>
+<p>The resulting scores are:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Student</th><th scope="col">Original</th><th scope="col">Flat +10</th><th scope="col">Highest to 100</th><th scope="col">Linear ×1.10</th><th scope="col">Square Root</th><th scope="col">Bell Curve</th></tr></thead><tbody><tr><td>A</td><td>50</td><td>60</td><td>55.56</td><td>55</td><td>70.71</td><td>60.86</td></tr><tr><td>B</td><td>60</td><td>70</td><td>66.67</td><td>66</td><td>77.46</td><td>67.93</td></tr><tr><td>C</td><td>70</td><td>80</td><td>77.78</td><td>77</td><td>83.67</td><td>75.00</td></tr><tr><td>D</td><td>80</td><td>90</td><td>88.89</td><td>88</td><td>89.44</td><td>82.07</td></tr><tr><td>E</td><td>90</td><td>100</td><td>100</td><td>99</td><td>94.87</td><td>89.14</td></tr></tbody></table></div>
+<p><em>Figures are rounded to two decimal places. The bell curve example uses the population standard deviation of the five original scores, approximately 14.14.</em></p>
+<h3 id="what-does-this-comparison-tell-us">What Does This Comparison Tell Us?</h3>
+<p>Each method changes scores differently:</p>
+<ul><li><strong>Flat points:</strong> Everyone receives the same number of additional points.</li><li><strong>Highest score to 100%:</strong> Scores are scaled in proportion to the highest class result.</li><li><strong>Linear scaling:</strong> Every score is multiplied by the same factor.</li><li><strong>Square root:</strong> Lower scores receive a larger percentage-point increase than higher scores.</li><li><strong>Bell curve:</strong> The adjusted score depends on how far the student is above or below the original class average.</li></ul>
+<p>Notice that the bell curve example does not give everyone a higher score. Student E&#x27;s score decreases from 90% to approximately 89.14%.</p>
+<p>This is an important reminder: a curve does not always increase every student&#x27;s grade.</p>
+<h2 id="grade-curve-methods-compared">Grade Curve Methods Compared</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">How It Adjusts Scores</th><th scope="col">Best Used For</th></tr></thead><tbody><tr><td>Flat Points</td><td>Adds a fixed number of points</td><td>Giving everyone the same bonus</td></tr><tr><td>Highest Score to 100%</td><td>Scales scores against the class maximum</td><td>Adjusting scores relative to the top result</td></tr><tr><td>Linear Scaling</td><td>Multiplies scores by a factor</td><td>Proportional score adjustments</td></tr><tr><td>Square Root</td><td>Applies a square root formula</td><td>Giving larger adjustments to lower scores</td></tr><tr><td>Bell Curve</td><td>Uses mean and standard deviation</td><td>Comparing relative class performance</td></tr></tbody></table></div>
+<p>There is no universally best method. The appropriate approach depends on the exam, class size, grading policy, and intended learning outcomes.</p>
+<h2 id="understanding-bell-curve-grading">Understanding Bell Curve Grading</h2>
+<p>Bell curve grading is often misunderstood because people use the term to describe several different statistical and grading practices.</p>
+<p>A bell-shaped curve represents a normal distribution: a symmetrical distribution in which values cluster around the mean, with fewer observations appearing farther from the center.</p>
+<p>However, real classroom test scores do not always follow this pattern.</p>
+<h3 id="what-are-mean-and-standard-deviation">What Are Mean and Standard Deviation?</h3>
+<p>Two important statistics help describe a class&#x27;s test results.</p>
+<p><strong>Mean:</strong> The mean is the arithmetic average of all students&#x27; scores.</p>
+<p>Formula:</p>
+<p>Mean = Sum of All Scores ÷ Number of Students</p>
+<p>For example, if five students score 60, 65, 70, 75, and 80:</p>
+<p>Mean = (60 + 65 + 70 + 75 + 80) ÷ 5</p>
+<p>Mean = 70</p>
+<p>The class average is <strong>70%</strong>.</p>
+<p><strong>Standard deviation:</strong> Standard deviation measures how spread out scores are around the average.</p>
+<ul><li>A smaller standard deviation means scores are closer to the mean.</li><li>A larger standard deviation means scores are more spread out.</li></ul>
+<p>For example, two classes can have the same average score but different standard deviations.</p>
+<p>Class A: 68, 69, 70, 71, 72</p>
+<p>Class B: 50, 60, 70, 80, 90</p>
+<p>Both classes have an average of 70, but Class B has much more variation in scores.</p>
+<h3 id="what-is-a-z-score-in-grading">What Is a Z-Score in Grading?</h3>
+<p>A z-score tells you how many standard deviations a student&#x27;s result is above or below the class average.</p>
+<p>Formula:</p>
+<p>z = (Student Score − Class Mean) ÷ Standard Deviation</p>
+<p>For example, suppose:</p>
+<ul><li>Student score = 85</li><li>Class mean = 75</li><li>Standard deviation = 5</li></ul>
+<p>z = (85 − 75) ÷ 5</p>
+<p>z = 2</p>
+<p>The student&#x27;s result is two standard deviations above the class average.</p>
+<p>A negative z-score means the student scored below the average, while a positive z-score means the student scored above it.</p>
+<p>A z-score of zero means the student&#x27;s score equals the class mean.</p>
+<h3 id="what-are-target-mean-and-target-standard-deviation">What Are Target Mean and Target Standard Deviation?</h3>
+<p>When converting scores to a new scale, an instructor may choose a target mean and target standard deviation.</p>
+<ul><li><strong>Target mean:</strong> The desired average on the adjusted scale.</li><li><strong>Target standard deviation:</strong> The desired spread of the adjusted scores.</li></ul>
+<p>For example, an instructor might transform a class with an original mean of 65 and standard deviation of 12 to a target mean of 75 and standard deviation of 10.</p>
+<p>The transformation changes the numerical scale while preserving each student&#x27;s relative position.</p>
+<p>It does not guarantee that the resulting distribution will be bell-shaped.</p>
+<h3 id="does-bell-curve-grading-always-increase-scores">Does Bell Curve Grading Always Increase Scores?</h3>
+<p>No.</p>
+<p>A bell curve adjustment can increase, decrease, or leave a student&#x27;s score unchanged, depending on the original class statistics and the target scale.</p>
+<p>For example, if the target mean is higher than the original mean, students around the original average may receive an increase. However, students far above the original mean may receive a smaller increase or even a decrease if the target standard deviation is narrower.</p>
+<p>The result depends on both the target mean and target standard deviation, not just the class average.</p>
+<h3 id="is-a-bell-curve-the-same-as-a-normal-distribution">Is a Bell Curve the Same as a Normal Distribution?</h3>
+<p>No.</p>
+<p>A bell curve is a visual representation of a normal distribution. A normal distribution is a specific, symmetrical probability distribution.</p>
+<p>A set of test scores does not become normally distributed simply because an instructor calculates z-scores.</p>
+<p>Standardizing data produces z-scores with a mean of zero and a standard deviation of one (when calculated consistently), but it does not automatically change the original distribution&#x27;s shape.</p>
+<p>For example, if the original class scores are heavily skewed, their standardized scores will generally remain skewed.</p>
+<p>This distinction is important when using statistical methods to assign grades.</p>
+<h2 id="can-grading-on-a-curve-lower-your-grade">Can Grading on a Curve Lower Your Grade?</h2>
+<p>Yes, depending on the method.</p>
+<p>Some curves only add points or increase scores. Other methods can lower a student&#x27;s result.</p>
+<p>For example, a bell curve transformation may lower a score when the student performs substantially above the original class average but the target standard deviation is smaller.</p>
+<p>Similarly, linear scaling with a factor below 1 can reduce scores.</p>
+<p>However, a flat-points curve with a positive bonus does not reduce the original score before any applicable score cap or separate grading rule.</p>
+<p>If your adjusted score is lower than your original result, check:</p>
+<ol><li>Which curve method was selected?</li><li>What class average and standard deviation were used?</li><li>What target mean and standard deviation were entered?</li><li>Was a scaling factor below 1 applied?</li><li>Did the instructor apply a score cap or another grading rule?</li></ol>
+<p>Always check your instructor&#x27;s policy before assuming that an adjusted result will increase your final grade.</p>
+<h2 id="is-grading-on-a-curve-fair">Is Grading on a Curve Fair?</h2>
+<p>It depends on how the curve is designed and why it is being used.</p>
+<p>A curve may help when an exam contains unusually difficult questions or does not accurately reflect the intended level of learning.</p>
+<p>However, strict relative grading can also create problems.</p>
+<p>For example, if a fixed percentage of students must receive low grades, students may receive lower letter grades even when they demonstrate strong understanding of the material.</p>
+<p>The University of Illinois Center for Innovation in Teaching and Learning notes that fixed grade quotas can assign different outcomes to students with similar levels of achievement. It also cautions that student performance should not automatically be assumed to follow a normal distribution.</p>
+<p>A fair grading approach should consider:</p>
+<ul><li>Whether the assessment measured the intended learning outcomes.</li><li>Whether grading standards were communicated clearly.</li><li>Whether the curve treats students consistently.</li><li>Whether the class size is large enough to provide a useful comparison group.</li><li>Whether the adjustment is justified by the actual assessment results.</li></ul>
+<p>A curve should not replace clear learning standards or become an arbitrary way to distribute letter grades.</p>
+<h2 id="when-should-teachers-use-a-grade-curve">When Should Teachers Use a Grade Curve?</h2>
+<p>Teachers and instructors may consider adjusting scores when there is a clear educational reason.</p>
+<p>Examples include:</p>
+<p><strong>An unusually difficult exam:</strong> If an assessment turns out to be significantly harder than intended, an adjustment may help correct the effect on student grades.</p>
+<p><strong>An incorrect or ambiguous question:</strong> If a question was flawed, the instructor may remove it, award points, or use another appropriate adjustment.</p>
+<p><strong>Different assessment difficulty:</strong> Standardized scores may help compare performance across assessments with different averages and levels of score variation.</p>
+<p><strong>A defined relative-grading policy:</strong> Some courses use a relative system with clearly communicated grade boundaries or distributions.</p>
+<p>However, instructors should not automatically curve every exam with a low average. A low score distribution may also indicate that students need additional instruction, practice, or feedback.</p>
+<h2 id="common-mistakes-when-calculating-curved-grades">Common Mistakes When Calculating Curved Grades</h2>
+<p>Even a small mistake in the inputs or formula can produce an incorrect adjusted grade.</p>
+<p>Here are common mistakes to avoid:</p>
+<h3 id="1-confusing-points-with-percentages">1. Confusing Points With Percentages</h3>
+<p>A score of 40 out of 50 is not 40%.</p>
+<p>Convert it first:</p>
+<p>(40 ÷ 50) × 100 = 80%</p>
+<p>Always use the score scale required by the selected formula.</p>
+<h3 id="2-using-the-wrong-highest-score">2. Using the Wrong Highest Score</h3>
+<p>For highest-score normalization, use the highest valid score in the class, not the test&#x27;s maximum possible score.</p>
+<p>If the highest student score is 85, use 85 as the class maximum for this formula.</p>
+<h3 id="3-mixing-up-mean-and-median">3. Mixing Up Mean and Median</h3>
+<p>The mean is the arithmetic average, while the median is the middle value after sorting the scores.</p>
+<p>They are not interchangeable.</p>
+<h3 id="4-ignoring-standard-deviation">4. Ignoring Standard Deviation</h3>
+<p>A bell curve transformation requires the original standard deviation. Without it, the z-score cannot be calculated.</p>
+<p>If all students have the same score, the standard deviation is zero and the z-score formula cannot be used.</p>
+<h3 id="5-assuming-every-curve-increases-grades">5. Assuming Every Curve Increases Grades</h3>
+<p>Different methods produce different results. Some increase scores, some may reduce them, and some can do either depending on their settings.</p>
+<h3 id="6-forgetting-the-100-score-limit">6. Forgetting the 100% Score Limit</h3>
+<p>Some formulas can produce scores above 100%.</p>
+<p>Instructors should decide whether to cap adjusted scores at the maximum possible test score and communicate that rule clearly.</p>
+<h3 id="7-assuming-all-classes-follow-a-normal-distribution">7. Assuming All Classes Follow a Normal Distribution</h3>
+<p>Not every set of student results forms a bell-shaped curve. Applying a z-score transformation does not make an arbitrary distribution normal.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="what-is-a-curved-grade">What Is a Curved Grade?</h3>
+<p>A curved grade is a test or assignment score that has been adjusted or interpreted using a grading curve. The adjustment may use bonus points, scaling, class statistics, or relative performance.</p>
+<h3 id="how-do-i-calculate-a-curved-test-score">How Do I Calculate a Curved Test Score?</h3>
+<p>First, identify the curve method your instructor uses. Then apply its formula to your original score.</p>
+<p>For example, if your score is 70% and your instructor adds 10 points:</p>
+<p>70 + 10 = 80%</p>
+<p>Your curved score is 80%.</p>
+<h3 id="how-does-a-grade-curve-calculator-work-2">How Does a Grade Curve Calculator Work?</h3>
+<p>A grade curve calculator applies a selected mathematical formula to your original score or class results. Depending on the method, it may use bonus points, a scaling factor, the highest class score, or statistical information such as the mean and standard deviation.</p>
+<h3 id="what-is-the-easiest-way-to-curve-grades">What Is the Easiest Way to Curve Grades?</h3>
+<p>Adding a fixed number of points is one of the simplest methods because it requires only the original score and the bonus amount.</p>
+<p>However, the easiest method is not necessarily the most appropriate. The instructor should choose a method that matches the grading objective.</p>
+<h3 id="how-do-you-curve-a-test-when-the-highest-score-is-not-100">How Do You Curve a Test When the Highest Score Is Not 100?</h3>
+<p>One approach is to scale every student&#x27;s result relative to the highest score.</p>
+<p>For example, if the highest score is 80 and a student receives 60:</p>
+<p>(60 ÷ 80) × 100 = 75%</p>
+<p>The student&#x27;s adjusted score becomes 75%.</p>
+<h3 id="what-is-a-square-root-curve">What Is a Square Root Curve?</h3>
+<p>A square root curve uses the square root of the original percentage multiplied by 10.</p>
+<p>For example:</p>
+<p>10 × √64 = 80%</p>
+<p>A score of 64% becomes 80%.</p>
+<h3 id="how-does-bell-curve-grading-work">How Does Bell Curve Grading Work?</h3>
+<p>Bell curve grading uses students&#x27; relative performance and may use the class mean and standard deviation to establish adjusted scores or grade boundaries.</p>
+<p>A z-score measures how far a student&#x27;s result is from the class average in standard deviation units.</p>
+<h3 id="can-a-curve-lower-your-test-grade">Can a Curve Lower Your Test Grade?</h3>
+<p>Yes. Some methods, including certain z-score transformations and scaling factors below 1, can lower a score.</p>
+<p>Other methods, such as adding positive bonus points, generally increase scores before any applicable cap.</p>
+<h3 id="does-grading-on-a-curve-help-everyone">Does Grading on a Curve Help Everyone?</h3>
+<p>No. It depends on the method.</p>
+<p>A flat-points curve can benefit everyone by adding the same number of points, while relative grading may benefit some students more than others. Some statistical adjustments can even reduce certain scores.</p>
+<h3 id="is-grading-on-a-curve-the-same-as-a-weighted-grade">Is Grading on a Curve the Same as a Weighted Grade?</h3>
+<p>No.</p>
+<p>A curved grade adjusts or interprets a score using a selected method. A weighted grade combines different assignments, exams, or course components according to their assigned percentages.</p>
+<p>For example, a course may count exams as 40%, homework as 20%, and a final project as 40%. That is <a href="/weighted-grade-calculator/">weighted grading</a>, not necessarily grading on a curve.</p>
+<h3 id="what-is-a-good-class-average-for-a-curved-test">What Is a Good Class Average for a Curved Test?</h3>
+<p>There is no universal ideal class average.</p>
+<p>A class average of 70% may be reasonable for one assessment but unexpectedly low for another. Instructors should consider exam difficulty, learning objectives, previous assessment results, and the course&#x27;s grading standards.</p>
+<h3 id="do-all-professors-grade-on-a-curve">Do All Professors Grade on a Curve?</h3>
+<p>No. Some professors use fixed percentage boundaries, while others use relative grading or adjust individual assessments when necessary.</p>
+<p>Always check the syllabus or ask your instructor how grades are calculated.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A grade curve can change how test scores are interpreted, but the result depends on the method used. Flat points, highest-score scaling, linear scaling, square root curves, and bell curve transformations all work differently.</p>
+<p>The best approach is to understand the formula, use accurate class statistics when required, and compare the original and adjusted results before making conclusions.</p>
+<p>Use the <strong>Grade Curve Calculator</strong> above to calculate an individual curved score or adjust an entire class&#x27;s results. You can compare different methods and see how each one changes the original grades.</p>
+<p>Related free tools: <a href="/">Easy Grader</a>, <a href="/average-grade-calculator/">Average Grade Calculator</a>, <a href="/final-grade-calculator/">Final Grade Calculator</a>, <a href="/college-grade-calculator/">College Grade Calculator</a>, <a href="/weighted-grade-calculator/">Weighted Grade Calculator</a>, and <a href="/gpa-calculator/">GPA Calculator</a>.</p>
+</div>
+</div></main>
+
+<div class="wrap">
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-curve-calculator/" aria-current="page">Grade Curve Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
