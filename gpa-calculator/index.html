@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Calculate your college GPA with our free GPA calculator. Find semester and cumulative GPA, set a target GPA, and estimate how course retakes affect your GPA.">
+<link rel="canonical" href="https://easygraderr.com/gpa-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta property="og:title" content="GPA Calculator – Semester, Cumulative, Target &amp; Retake GPA">
+<meta property="og:description" content="Calculate your college GPA with our free GPA calculator. Find semester and cumulative GPA, set a target GPA, and estimate how course retakes affect your GPA.">
+<meta property="og:url" content="https://easygraderr.com/gpa-calculator/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPA Calculator – Semester, Cumulative, Target &amp; Retake GPA">
+<meta name="twitter:description" content="Calculate your college GPA with our free GPA calculator. Find semester and cumulative GPA, set a target GPA, and estimate how course retakes affect your GPA.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>GPA Calculator – Semester, Cumulative, Target &amp; Retake GPA</title>
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+<style id="footer-consistency-fix">
+:root{color-scheme:light!important}
+footer{background:#F3F6F4!important;color:#475569!important;margin-top:64px!important;padding:36px 0 10px!important}
+footer .footer-grid{max-width:1120px!important;margin:0 auto!important;border-top:1px solid #D8E0DC!important;padding:28px 20px 0!important;display:grid!important;gap:24px!important;grid-template-columns:1fr!important;background:transparent!important}
+@media(min-width:760px){footer .footer-grid{grid-template-columns:1.3fr 1fr 1fr!important}}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.4fr 1fr 1fr .7fr .7fr!important}}
+footer .footer-brand{color:#172033!important}
+footer p{color:#475569!important}
+footer .footer-grid h2{color:#172033!important;font-family:"Libre Franklin",Inter,system-ui,sans-serif!important;font-size:.95rem!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important}
+footer .footer-grid li a{color:#475569!important}
+footer .footer-grid li a:hover{color:#0F766E!important}
+footer a.email-link{color:#0F766E!important}
+footer .social-links{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+footer .social-links a{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #D8E0DC!important;border-radius:999px!important;background:#FFFFFF!important;color:#172033!important;text-decoration:none!important;font-weight:600!important}
+footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
+footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
+</style>
+<style id="gpa-article-headings-bold-v10">
+/* v10: bold article headings only; live College padding/layout unchanged */
+.article h2,.article h3,.article .toc h2{font-weight:750}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
+            <a href="/gpa-calculator/" role="menuitem" class="active" aria-current="page">GPA Calculator</a>
+          </div>
+        </div>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+
+<main class="wrap page-view" id="page-gpa-preview">
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>GPA Calculator</span></nav>
+    <div class="page-head"><h1>GPA Calculator: Calculate Your Semester, Cumulative, and Target GPA</h1><div class="article"><p>Your Grade Point Average (GPA) is one of the most important numbers in your college academic record. It can help you track your academic progress, understand your semester performance, plan future grades, and check whether you are moving toward your academic goals.</p></div></div>
+    <section aria-label="GPA Calculator tool">
+<div id="eggpa">
+<style id="gpa-preview-theme">
+#eggpa{--teal:#0F766E;--teal-dark:#0B4F4A;--ink:#172033;--muted:#475569;--line:#D8E0DC;--tint:#E6F4F1;max-width:760px;margin:0 auto;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+#eggpa *{box-sizing:border-box}
+#eggpa h2{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:var(--ink);font-size:1.15rem;margin:16px 0 8px}
+#eggpa p{margin:8px 0}
+#eggpa .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;margin-top:14px;box-shadow:0 8px 24px rgba(23,32,51,.06)}
+#eggpa summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#eggpa .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;background:#EEF3F1;padding:6px;border-radius:14px}
+#eggpa button{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:600}
+#eggpa button:hover{border-color:var(--teal);color:var(--teal-dark)}
+#eggpa button.p,#eggpa [aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#eggpa input,#eggpa select{font:inherit;font-size:16px;width:100%;min-width:0;min-height:48px;padding:9px 10px;border:1px solid #B9C6C0;border-radius:10px;background:#fff;color:var(--ink);margin-top:5px}
+#eggpa :focus-visible{outline:3px solid #D97706;outline-offset:2px}
+#eggpa label{display:block;font-size:.92rem;font-weight:600;color:var(--ink)}
+#eggpa .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#eggpa .row{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:8px;margin-bottom:10px;align-items:end}
+#eggpa .sem{grid-template-columns:1fr 1fr auto}
+#eggpa .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#eggpa .err{color:#B42318;font-weight:600;margin:10px 0 0}
+#eggpa .err:empty{margin:0}
+#eggpa .note{background:#FDF6E9;border:1px solid #F0D9AE;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+#eggpa .res{background:var(--tint);border:1px solid #BFE0D8}
+#eggpa .big{font-size:2.8rem;font-weight:800;color:var(--teal);line-height:1.1}
+#eggpa .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#eggpa table{width:100%;border-collapse:collapse;margin-top:8px}
+#eggpa td,#eggpa th{border-bottom:1px solid var(--line);padding:7px;text-align:left;white-space:nowrap}
+#eggpa .pts{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+#eggpa [hidden]{display:none!important}
+@media(max-width:640px){#eggpa .tabs{grid-template-columns:1fr 1fr}#eggpa .row{grid-template-columns:1fr 1fr auto}#eggpa .row .n{grid-column:1/-1}#eggpa .card{padding:15px}#eggpa .big{font-size:2.3rem}}
+@media print{body.eggpa-print *{visibility:hidden}body.eggpa-print #eggpa .res,body.eggpa-print #eggpa .res *{visibility:visible}body.eggpa-print #eggpa .res{position:absolute;left:0;top:0;width:100%}#eggpa .res .acts{display:none}}
+</style>
+
+
+
+
+
+
+
+<div class="tabs" role="tablist" aria-label="Calculator mode">
+  <button type="button" role="tab" data-m="semester" id="eggpa-tab-semester" aria-controls="eggpa-form">Semester GPA</button>
+  <button type="button" role="tab" data-m="cumulative" id="eggpa-tab-cumulative" aria-controls="eggpa-form">Cumulative GPA</button>
+  <button type="button" role="tab" data-m="target" id="eggpa-tab-target" aria-controls="eggpa-form">Target GPA</button>
+  <button type="button" role="tab" data-m="retake" id="eggpa-tab-retake" aria-controls="eggpa-form">Course Retake GPA</button>
+</div>
+
+<div class="card" id="eggpa-form" role="tabpanel" aria-labelledby="eggpa-tab-semester">
+  <p class="note" data-for="retake"><strong>Before you calculate:</strong> your current cumulative GPA and completed credits must already include the original attempt of this course. The custom percentage is only an approximation, not a standard university policy.</p>
+  <div class="g" data-for="cumulative target retake">
+    <label>Current cumulative GPA <input id="eggpa-gpa" inputmode="decimal"></label>
+    <label>Completed GPA credit hours <input id="eggpa-done" inputmode="decimal"></label>
+  </div>
+  <div class="g" data-for="target">
+    <label>Remaining credit hours <input id="eggpa-rem" inputmode="decimal"></label>
+    <label>Target cumulative GPA <input id="eggpa-goal" inputmode="decimal"></label>
+  </div>
+  <div data-for="semester cumulative">
+    <h2>Courses</h2>
+    <div id="eggpa-courses"></div>
+    <button type="button" id="eggpa-add">Add course</button>
+  </div>
+  <div data-for="cumulative">
+    <h2>Whole semesters (optional)</h2>
+    <p>Add a past or planned term by its GPA and credits. Don’t include credits already counted above or listed as courses.</p>
+    <div id="eggpa-sems"></div>
+    <button type="button" id="eggpa-addsem">Add semester</button>
+  </div>
+  <div data-for="retake">
+    <div class="g">
+      <label>Original grade <select id="eggpa-old"></select></label>
+      <label>Expected retake grade <select id="eggpa-new"></select></label>
+      <label>Course credit hours <input id="eggpa-cr" inputmode="decimal"></label>
+      <label>School policy <select id="eggpa-pol"><option value="0">Grade replacement</option><option value="1">Both attempts counted</option><option value="c">Custom (approximation)</option></select></label>
+      <label id="eggpa-wbox">Original attempt still counted (%) <input id="eggpa-w" inputmode="decimal" value="50"></label>
+    </div>
+    <p>This is an estimate for the policy you choose. Colleges treat repeated courses differently, so check with your registrar.</p>
+  </div>
+  <div class="acts">
+    <button type="button" class="p" id="eggpa-calc">Calculate GPA</button>
+    <button type="button" id="eggpa-reset">Reset</button>
+  </div>
+  <p class="err" id="eggpa-err" role="alert"></p>
+</div>
+
+<div class="card res" id="eggpa-res" aria-live="polite" hidden>
+  <div id="eggpa-out"></div>
+  <div class="acts"><button type="button" id="eggpa-copy">Copy result</button><button type="button" id="eggpa-print">Print result</button></div>
+</div>
+
+<details class="card">
+  <summary>GPA scale settings</summary>
+  <p><label>Scale <select id="eggpa-scale"><option value="4">4.0 (common US)</option><option value="4.3">4.3 (A+ = 4.3)</option><option value="5">5.0 (example mapping)</option><option value="c">Custom</option></select></label></p>
+  <p>Edit any value to match your college catalog. Scales differ between schools, and some give A+ extra points. The 5.0 values are only an example, not a universal US college standard.</p>
+  <div class="g pts" id="eggpa-pts"></div>
+</details>
+<div class="card">
+  <h2>GPA and credit hours</h2>
+  <p>Quality points are grade points × credit hours. GPA is total quality points ÷ GPA-counted credit hours, so a 4-credit course counts more than a 1-credit course.</p>
+  <p>Pass/Fail, withdrawals, incompletes and transfer credits are often left out of GPA, but not always (a failed Pass/Fail course may count). Choose “Not counted” only if your school excludes that course.</p>
+</div>
+
+
+</div>
+    </section>
+
+    <article class="article">
+<nav class="toc" aria-label="Table of contents"><h2>Table of Contents</h2><ul><li><a href="#gpa-calculator">GPA Calculator</a></li><li><a href="#how-to-use-the-gpa-calculator">How to Use the GPA Calculator</a></li><li><a href="#what-is-gpa-grade-point-average">What Is GPA (Grade Point Average)?</a></li><li><a href="#how-to-calculate-gpa-the-formula">How to Calculate GPA: The Formula</a></li><li><a href="#what-are-quality-points-in-gpa">What Are Quality Points in GPA?</a></li><li><a href="#common-college-gpa-scale-4-0-scale">Common College GPA Scale: 4.0 Scale</a></li><li><a href="#semester-gpa-vs-cumulative-gpa-what-s-the-difference">Semester GPA vs. Cumulative GPA: What&#x27;s the Difference?</a></li><li><a href="#how-to-calculate-cumulative-gpa-from-your-previous-gpa">How to Calculate Cumulative GPA From Your Previous GPA</a></li><li><a href="#what-is-a-target-gpa">What Is a Target GPA?</a></li><li><a href="#how-does-retaking-a-course-affect-your-gpa">How Does Retaking a Course Affect Your GPA?</a></li><li><a href="#weighted-gpa-vs-unweighted-gpa">Weighted GPA vs. Unweighted GPA</a></li><li><a href="#what-is-a-good-gpa-in-college">What Is a Good GPA in College?</a></li><li><a href="#why-is-my-calculated-gpa-different-from-my-college-transcript">Why Is My Calculated GPA Different From My College Transcript?</a></li><li><a href="#which-courses-count-toward-gpa">Which Courses Count Toward GPA?</a></li><li><a href="#common-gpa-calculation-mistakes-to-avoid">Common GPA Calculation Mistakes to Avoid</a></li><li><a href="#frequently-asked-questions-about-gpa">Frequently Asked Questions About GPA</a></li><li><a href="#final-thoughts">Final Thoughts</a></li></ul></nav>
+<p>Use the <strong>EasyGraderr GPA Calculator</strong> to calculate your semester GPA, update your cumulative GPA, find the average you need to reach a target GPA, or estimate how repeating a course could affect your overall GPA.</p>
+<p>The calculator includes four modes:</p>
+<ul>
+<li><strong>Semester GPA Calculator:</strong> Calculate your GPA for your current semester using course grades and credit hours.</li>
+<li><strong>Cumulative GPA Calculator:</strong> Combine your previous GPA and completed credits with new courses or semesters.</li>
+<li><strong>Target GPA Calculator:</strong> Find the average GPA you need in your remaining credits to reach a goal.</li>
+<li><strong>Course Retake GPA Calculator:</strong> Estimate how a repeated course could change your GPA under different grading policies.</li>
+</ul>
+<p>You can also select a grading scale, edit grade-point values, add courses, and review your calculation results. Because colleges use different grading rules, always compare your inputs with your institution&#x27;s official grading policy.</p>
+<h2 id="gpa-calculator">GPA Calculator</h2>
+<p>Use the calculator above to enter your grades and credit hours. Choose the mode that matches what you want to calculate.</p>
+<p>For the most accurate estimate, use the grade-point scale and GPA-counted credits shown on your college transcript or academic catalog.</p>
+<h2 id="how-to-use-the-gpa-calculator">How to Use the GPA Calculator</h2>
+<p>The right way to use the calculator depends on whether you want to calculate one semester, update your overall GPA, plan a future GPA goal, or estimate a course retake.</p>
+<h3 id="1-calculate-your-semester-gpa">1. Calculate Your Semester GPA</h3>
+<p>Choose <strong>Semester</strong> mode if you want to calculate your GPA for the courses you are taking during one academic term.</p>
+<p>Follow these steps:</p>
+<ol>
+<li>Select the grading scale used by your college.</li>
+<li>Enter each course&#x27;s name if you want to identify it.</li>
+<li>Select the letter grade earned or expected in each course.</li>
+<li>Enter the credit hours for every course.</li>
+<li>Add more course rows if needed.</li>
+<li>Select Calculate GPA to view your result.</li>
+</ol>
+<p>The calculator uses each course&#x27;s grade points and credit hours to calculate your semester GPA.</p>
+<h3 id="2-calculate-your-cumulative-gpa">2. Calculate Your Cumulative GPA</h3>
+<p>Choose <strong>Cumulative</strong> mode if you want to combine your previous academic performance with new courses or semesters.</p>
+<p>Enter:</p>
+<ul>
+<li>Your current cumulative GPA.</li>
+<li>Your previously completed GPA credit hours.</li>
+<li>Your new courses and their grades and credits, or additional semester GPA and credit-hour details if applicable.</li>
+</ul>
+<p>The calculator combines your previous quality points with the new quality points to estimate your updated cumulative GPA.</p>
+<p><strong>Important:</strong> Do not enter the same credits twice. If your previous GPA and completed credits already include an earlier semester, do not add that semester again.</p>
+<h3 id="3-calculate-your-target-gpa">3. Calculate Your Target GPA</h3>
+<p>Choose <strong>Target</strong> mode if you want to know what GPA you need in your remaining college credits to reach a specific cumulative GPA.</p>
+<p>Enter:</p>
+<ul>
+<li>Your current cumulative GPA.</li>
+<li>Your completed GPA credit hours.</li>
+<li>Your remaining credit hours.</li>
+<li>Your target cumulative GPA.</li>
+</ul>
+<p>The calculator determines the average GPA you would need across your remaining credits. It can also help identify when a target is mathematically out of reach under the selected grading scale.</p>
+<h3 id="4-estimate-the-effect-of-retaking-a-course">4. Estimate the Effect of Retaking a Course</h3>
+<p>Choose <strong>Retake</strong> mode if you are considering repeating a course to improve your GPA.</p>
+<p>Enter:</p>
+<ul>
+<li>Your current cumulative GPA.</li>
+<li>Your completed GPA credit hours.</li>
+<li>The original grade.</li>
+<li>The expected grade after repeating the course.</li>
+<li>The course&#x27;s credit hours.</li>
+<li>The repeat policy that best matches your college&#x27;s rules.</li>
+</ul>
+<p>The calculator offers three policy options:</p>
+<ul>
+<li><strong>Grade replacement:</strong> Estimates the result when the new grade replaces the original grade in the GPA calculation.</li>
+<li><strong>Both attempts counted:</strong> Estimates the result when the original and repeated attempts both count.</li>
+<li><strong>Custom approximation:</strong> Lets you estimate a policy in which some portion of the original attempt remains counted.</li>
+</ul>
+<p>Your college&#x27;s official repeat-course policy determines the actual result. The custom option is an estimate, not a universal academic rule.</p>
+<h2 id="what-is-gpa-grade-point-average">What Is GPA (Grade Point Average)?</h2>
+<p>GPA stands for <strong>Grade Point Average</strong>. It is a numerical representation of your academic performance based on the grades you earn in courses.</p>
+<p>In many US colleges, letter grades are converted into numerical grade points. Those points are then weighted by the number of credit hours assigned to each course.</p>
+<p>For example, on a common 4.0 scale:</p>
+<ul>
+<li>An A may equal 4.0 grade points.</li>
+<li>A B may equal 3.0 grade points.</li>
+<li>A C may equal 2.0 grade points.</li>
+<li>A D may equal 1.0 grade point.</li>
+<li>An F may equal 0.0 grade points.</li>
+</ul>
+<p>Your GPA is not necessarily the simple average of your letter grades. A course with more credit hours generally has a greater effect on your GPA than a course with fewer credit hours.</p>
+<p>Colleges may use GPA to evaluate academic progress, determine honors eligibility, assess scholarship requirements, and review applications for certain programs. The exact requirements depend on the institution and program.</p>
+<h2 id="how-to-calculate-gpa-the-formula">How to Calculate GPA: The Formula</h2>
+<p>The standard credit-weighted GPA calculation uses two important values:</p>
+<p><strong>Quality Points = Grade Points × Course Credit Hours</strong></p>
+<p><strong>GPA = Total Quality Points ÷ Total GPA-Counted Credit Hours</strong></p>
+<p>Here is how to calculate it manually:</p>
+<ol>
+<li>Convert each course grade into its numerical grade-point value.</li>
+<li>Multiply the grade points by the course&#x27;s credit hours.</li>
+<li>Add the quality points from all GPA-counted courses.</li>
+<li>Add the credit hours included in the GPA calculation.</li>
+<li>Divide total quality points by total GPA-counted credit hours.</li>
+</ol>
+<h3 id="gpa-calculation-example">GPA Calculation Example</h3>
+<p>Suppose you completed these five college courses:</p>
+<div class="table-scroll"><table><thead><tr><th>Course</th><th>Grade</th><th>Grade Points</th><th>Credits</th><th>Quality Points</th></tr></thead><tbody>
+<tr><td>English</td><td>A</td><td>4.0</td><td>3</td><td>12.0</td></tr>
+<tr><td>Mathematics</td><td>B</td><td>3.0</td><td>4</td><td>12.0</td></tr>
+<tr><td>Biology</td><td>B+</td><td>3.3</td><td>3</td><td>9.9</td></tr>
+<tr><td>History</td><td>C+</td><td>2.3</td><td>2</td><td>4.6</td></tr>
+<tr><td>Computer Science</td><td>A−</td><td>3.7</td><td>1</td><td>3.7</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td><strong>13</strong></td><td><strong>42.2</strong></td></tr>
+</tbody></table></div>
+<p>Now apply the formula:</p>
+<p>GPA = 42.2 ÷ 13</p>
+<p><strong>Semester GPA = 3.25</strong></p>
+<p>This example shows why credit hours matter. Mathematics has four credits, while Computer Science has only one. Therefore, the Mathematics grade has a larger effect on the semester GPA.</p>
+<p>You can use the Semester GPA mode in the calculator to perform this calculation automatically.</p>
+<h2 id="what-are-quality-points-in-gpa">What Are Quality Points in GPA?</h2>
+<p>Quality points are the numerical values earned from a course after multiplying its grade points by its credit hours.</p>
+<p>For example:</p>
+<ul>
+<li>Grade: A</li>
+<li>Grade-point value: 4.0</li>
+<li>Course credits: 3</li>
+</ul>
+<p>Quality Points = 4.0 × 3 = 12.0</p>
+<p>The course contributes 12 quality points to your GPA calculation.</p>
+<p>Here is another example:</p>
+<div class="table-scroll"><table><thead><tr><th>Grade</th><th>Grade Points</th><th>Credit Hours</th><th>Quality Points</th></tr></thead><tbody>
+<tr><td>A</td><td>4.0</td><td>3</td><td>12.0</td></tr>
+<tr><td>B</td><td>3.0</td><td>3</td><td>9.0</td></tr>
+<tr><td>C</td><td>2.0</td><td>4</td><td>8.0</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>10</strong></td><td><strong>29.0</strong></td></tr>
+</tbody></table></div>
+<p>GPA = 29.0 ÷ 10 = <strong>2.90</strong></p>
+<p>Remember: quality points are not the same as credit hours. Quality points measure the grade contribution, while credit hours measure the course weight in the calculation.</p>
+<h2 id="common-college-gpa-scale-4-0-scale">Common College GPA Scale: 4.0 Scale</h2>
+<p>Many US colleges use a 4.0-based grading system, but the exact grade-point values and percentage cutoffs can vary between institutions.</p>
+<p>The following is a common example of a plus/minus 4.0 scale:</p>
+<div class="table-scroll"><table><thead><tr><th>Letter Grade</th><th>Grade Points</th></tr></thead><tbody>
+<tr><td>A</td><td>4.00</td></tr>
+<tr><td>A−</td><td>3.70</td></tr>
+<tr><td>B+</td><td>3.30</td></tr>
+<tr><td>B</td><td>3.00</td></tr>
+<tr><td>B−</td><td>2.70</td></tr>
+<tr><td>C+</td><td>2.30</td></tr>
+<tr><td>C</td><td>2.00</td></tr>
+<tr><td>C−</td><td>1.70</td></tr>
+<tr><td>D+</td><td>1.30</td></tr>
+<tr><td>D</td><td>1.00</td></tr>
+<tr><td>D−</td><td>0.70</td></tr>
+<tr><td>F</td><td>0.00</td></tr>
+</tbody></table></div>
+<p><strong>What about A+?</strong></p>
+<p>An A+ does not have the same value at every college. Some institutions count it as 4.0, while others use a value such as 4.3 or 4.33.</p>
+<p>For example, Columbia University&#x27;s published standard A-F scale lists A+ as 4.33, while other institutions use different grading systems. Check your own college&#x27;s grading scale before selecting a preset.</p>
+<h3 id="which-gpa-scale-should-you-choose">Which GPA Scale Should You Choose?</h3>
+<p>The EasyGraderr GPA Calculator includes these scale settings:</p>
+<ul>
+<li><strong>4.0 scale:</strong> A common US-style option.</li>
+<li><strong>4.3 scale:</strong> An option for institutions that assign additional grade points to A+.</li>
+<li><strong>5.0 example mapping:</strong> A sample scale for estimation, not a universal US college standard.</li>
+<li><strong>Custom scale:</strong> Allows you to edit grade-point values to match your institution&#x27;s grading rules.</li>
+</ul>
+<p>If your transcript uses a different scale, select Custom and enter the correct values from your college catalog.</p>
+<p>Do not assume that a percentage automatically converts to the same letter grade at every college. For example, an 89% may be treated differently by two institutions. Use the percentage cutoffs published by your own school.</p>
+<h2 id="semester-gpa-vs-cumulative-gpa-what-s-the-difference">Semester GPA vs. Cumulative GPA: What&#x27;s the Difference?</h2>
+<p>Semester GPA and cumulative GPA measure different periods of academic performance.</p>
+<p><strong>Semester GPA</strong> measures your performance in one academic term, such as Fall or Spring.</p>
+<p><strong>Cumulative GPA</strong> measures your overall GPA across the coursework included in your academic record.</p>
+<p>For example, you may earn a 3.20 GPA in your first semester and a 3.80 GPA in your second semester. Your cumulative GPA is not automatically 3.50 because the two semesters may have different credit hours.</p>
+<h3 id="cumulative-gpa-example-with-different-credit-hours">Cumulative GPA Example With Different Credit Hours</h3>
+<p>Suppose your academic record looks like this:</p>
+<div class="table-scroll"><table><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>Quality Points</th></tr></thead><tbody>
+<tr><td>Fall</td><td>3.20</td><td>15</td><td>48.00</td></tr>
+<tr><td>Spring</td><td>3.80</td><td>12</td><td>45.60</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>27</strong></td><td><strong>93.60</strong></td></tr>
+</tbody></table></div>
+<p>Cumulative GPA = Total Quality Points ÷ Total Credits</p>
+<p>Cumulative GPA = 93.60 ÷ 27</p>
+<p><strong>Cumulative GPA = 3.47</strong></p>
+<p>A simple average of 3.20 and 3.80 would give 3.50, which is not the correct result in this example.</p>
+<p>Why? Because the Fall semester has 15 credits, while Spring has 12. The cumulative GPA must account for the different credit loads.</p>
+<p><strong>The key rule:</strong> Never average semester GPAs directly unless the semesters have equal GPA-counted credit hours.</p>
+<h2 id="how-to-calculate-cumulative-gpa-from-your-previous-gpa">How to Calculate Cumulative GPA From Your Previous GPA</h2>
+<p>You do not need to enter every course from your entire college history if you already know your previous cumulative GPA and completed GPA credits.</p>
+<p>You can use your existing GPA and credits to calculate an updated result.</p>
+<p>The formula is:</p>
+<p><strong>New Cumulative GPA = (Previous Quality Points + New Quality Points) ÷ (Previous GPA Credits + New GPA Credits)</strong></p>
+<p>Previous Quality Points = Previous GPA × Previously Completed GPA Credits</p>
+<h3 id="example-updating-your-cumulative-gpa">Example: Updating Your Cumulative GPA</h3>
+<p>Suppose:</p>
+<ul>
+<li>Previous cumulative GPA = 3.20</li>
+<li>Previously completed GPA credits = 45</li>
+<li>New semester GPA = 3.60</li>
+<li>New semester credits = 15</li>
+</ul>
+<p>First, calculate your previous quality points:</p>
+<p>3.20 × 45 = 144</p>
+<p>Next, calculate the new semester quality points:</p>
+<p>3.60 × 15 = 54</p>
+<p>Add both quality-point totals:</p>
+<p>144 + 54 = 198</p>
+<p>Add the GPA-counted credits:</p>
+<p>45 + 15 = 60</p>
+<p>Now calculate the updated cumulative GPA:</p>
+<p>198 ÷ 60 = <strong>3.30</strong></p>
+<p>Your updated cumulative GPA is <strong>3.30</strong>.</p>
+<p>Use the Cumulative mode in the EasyGraderr GPA Calculator. For one course grade, see the <a href="/college-grade-calculator/">College Grade Calculator</a> to combine your previous GPA with new courses or semesters.</p>
+<h2 id="what-is-a-target-gpa">What Is a Target GPA?</h2>
+<p>A target GPA is the cumulative GPA you want to achieve by the end of a future semester or academic program.</p>
+<p>For example, your current cumulative GPA may be 3.20, but you want to graduate with a 3.50. A target GPA calculation helps you understand what average you need in your remaining courses to reach that goal.</p>
+<p>It is especially useful when planning future semesters, checking academic goals, or estimating how much your GPA can improve.</p>
+<h3 id="target-gpa-formula">Target GPA Formula</h3>
+<p>The formula is:</p>
+<p><strong>Required GPA = (Target GPA × Total Expected Credits − Current GPA × Completed Credits) ÷ Remaining Credits</strong></p>
+<p>Where:</p>
+<ul>
+<li>Target GPA = Your desired final cumulative GPA.</li>
+<li>Total Expected Credits = Completed Credits + Remaining Credits.</li>
+<li>Current GPA = Your current cumulative GPA.</li>
+<li>Completed Credits = Credits already included in your current GPA.</li>
+<li>Remaining Credits = Future GPA-counted credits.</li>
+</ul>
+<h3 id="example-what-gpa-do-you-need-to-reach-a-3-40">Example: What GPA Do You Need to Reach a 3.40?</h3>
+<p>Suppose:</p>
+<ul>
+<li>Current GPA = 3.20</li>
+<li>Completed credits = 45</li>
+<li>Remaining credits = 30</li>
+<li>Target GPA = 3.40</li>
+</ul>
+<p>First, calculate total expected credits:</p>
+<p>45 + 30 = 75</p>
+<p>Calculate the quality points required for your target:</p>
+<p>3.40 × 75 = 255</p>
+<p>Calculate your current quality points:</p>
+<p>3.20 × 45 = 144</p>
+<p>Subtract your current quality points from the target total:</p>
+<p>255 − 144 = 111</p>
+<p>Divide by your remaining credits:</p>
+<p>111 ÷ 30 = <strong>3.70</strong></p>
+<p>You need an average GPA of <strong>3.70 across your remaining 30 credits</strong> to reach a 3.40 cumulative GPA.</p>
+<h3 id="what-if-your-target-gpa-is-not-possible">What If Your Target GPA Is Not Possible?</h3>
+<p>Not every GPA goal is mathematically achievable with the credits you have left.</p>
+<p>For example, suppose you have:</p>
+<ul>
+<li>Current GPA = 3.20</li>
+<li>Completed credits = 45</li>
+<li>Remaining credits = 30</li>
+<li>Target GPA = 3.80</li>
+<li>Maximum grade-point value = 4.00</li>
+</ul>
+<p>The required future GPA would be:</p>
+<p>(3.80 × 75 − 3.20 × 45\) ÷ 30</p>
+<p>= (285 − 144\) ÷ 30</p>
+<p>= 141 ÷ 30</p>
+<p>= <strong>4.70</strong></p>
+<p>A required GPA of 4.70 is above the selected 4.0 maximum, so the target is not achievable under this example&#x27;s grading scale and credit assumptions.</p>
+<p>You can also calculate your maximum possible final GPA:</p>
+<p>Maximum Final GPA = (Current Quality Points + Maximum Future Quality Points) ÷ Total Expected Credits</p>
+<p>= (144 + 120\) ÷ 75</p>
+<p>= <strong>3.52</strong></p>
+<p>Even with a 4.00 average in all remaining credits, the highest possible final GPA would be approximately 3.52.</p>
+<p>This does not mean you should stop trying to improve your grades. It simply gives you a realistic picture of what is mathematically possible.</p>
+<p>Use the Target mode to check whether your desired GPA is achievable before planning your remaining semesters.</p>
+<h2 id="how-does-retaking-a-course-affect-your-gpa">How Does Retaking a Course Affect Your GPA?</h2>
+<p>Repeating a course can improve your GPA, especially when your original grade was low. However, the effect depends on your college&#x27;s repeat-course policy.</p>
+<p>Colleges may use different rules, including:</p>
+<ul>
+<li>Replacing the original grade with the new grade.</li>
+<li>Counting both attempts in the GPA.</li>
+<li>Applying a more specific repeat-course rule based on the course, grade, or academic program.</li>
+</ul>
+<p>For this reason, you should never assume that repeating a course automatically removes the original grade from your GPA.</p>
+<h3 id="example-gpa-improvement-under-grade-replacement">Example: GPA Improvement Under Grade Replacement</h3>
+<p>Suppose your current academic record has:</p>
+<ul>
+<li>Current GPA = 2.80</li>
+<li>Completed GPA credits = 45</li>
+<li>Original course grade = C (2.00 grade points)</li>
+<li>Course credits = 3</li>
+<li>Expected retake grade = A (4.00 grade points)</li>
+</ul>
+<p>Your current quality points are:</p>
+<p>2.80 × 45 = 126</p>
+<p>The original course contributed:</p>
+<p>2.00 × 3 = 6 quality points</p>
+<p>If your college replaces the original grade with the new grade, the calculation becomes:</p>
+<p>Adjusted Quality Points = 126 − 6 + 12</p>
+<p>= 132</p>
+<p>The GPA-counted credits remain 45 in this simplified replacement example.</p>
+<p>New GPA = 132 ÷ 45</p>
+<p><strong>New GPA = 2.93</strong></p>
+<p>Your estimated GPA increases from 2.80 to 2.93.</p>
+<h3 id="what-if-both-attempts-count">What If Both Attempts Count?</h3>
+<p>If your college counts both attempts, the calculation is different.</p>
+<p>The original attempt remains included, and the new attempt adds additional quality points and GPA-counted credits.</p>
+<p>Using the same example:</p>
+<ul>
+<li>Original quality points = 126</li>
+<li>New attempt quality points = 4.00 × 3 = 12</li>
+<li>Original GPA credits = 45</li>
+<li>New attempt credits = 3</li>
+</ul>
+<p>New GPA = (126 + 12\) ÷ (45 + 3\)</p>
+<p>= 138 ÷ 48</p>
+<p><strong>New GPA = 2.88</strong></p>
+<p>Compare the two results:</p>
+<div class="table-scroll"><table><thead><tr><th>Policy</th><th>Estimated New GPA</th></tr></thead><tbody>
+<tr><td>Grade replacement</td><td>2.93</td></tr>
+<tr><td>Both attempts counted</td><td>2.88</td></tr>
+</tbody></table></div>
+<p>The difference shows why checking your institution&#x27;s retake policy is important.</p>
+<p>These examples assume the current GPA and completed credits already include the original attempt. If your transcript uses a different treatment, the calculation must be adjusted accordingly.</p>
+<p>The EasyGraderr Retake mode lets you compare grade replacement, both attempts counted, and a custom approximation. The custom percentage option is for estimation only and should not be treated as an official university policy.</p>
+<h2 id="weighted-gpa-vs-unweighted-gpa">Weighted GPA vs. Unweighted GPA</h2>
+<p>Weighted and unweighted GPA are different ways of representing academic performance.</p>
+<p><strong>Unweighted GPA</strong> uses the standard grade-point value without additional course-level bonuses.</p>
+<p><strong>Weighted GPA</strong> may give additional points for certain advanced high school courses, such as Honors, AP, or IB classes. The exact bonus depends on the school.</p>
+<p>For example, a high school might assign extra grade points to an AP course, while a regular course uses the standard scale.</p>
+<p>The EasyGraderr GPA Calculator focuses on course grades, credit hours, and editable grade-point values. It does not automatically identify AP, IB, or Honors classes or apply a universal weighted-GPA bonus.</p>
+<p>If you are calculating a college GPA, use the grading scale and course credits that apply to your college record. If you need category weights for a class, use the <a href="/weighted-grade-calculator/">Weighted Grade Calculator</a>. If you are calculating a weighted high school GPA, follow your high school&#x27;s specific weighting policy.</p>
+<h2 id="what-is-a-good-gpa-in-college">What Is a Good GPA in College?</h2>
+<p>A good GPA depends on your academic goals, college, major, scholarship requirements, and future plans.</p>
+<p>There is no single GPA that guarantees admission, a scholarship, or academic success at every institution.</p>
+<p>The following are broad reference points on a typical 4.0 scale, not official universal classifications:</p>
+<div class="table-scroll"><table><thead><tr><th>GPA Range</th><th>General Interpretation</th></tr></thead><tbody>
+<tr><td>3.7–4.0</td><td>Strong academic performance</td></tr>
+<tr><td>3.3–3.69</td><td>Good academic performance</td></tr>
+<tr><td>3.0–3.29</td><td>Generally solid academic standing</td></tr>
+<tr><td>2.0–2.99</td><td>May meet some minimum academic requirements</td></tr>
+<tr><td>Below 2.0</td><td>May require attention to academic standing rules</td></tr>
+</tbody></table></div>
+<p>Your college may use different academic-standing thresholds. Some majors, graduate programs, scholarships, and competitive opportunities require a higher GPA than the general institutional minimum.</p>
+<p>For example, a program may require a minimum overall GPA and a separate minimum GPA in major-related courses.</p>
+<p>If you are working toward a particular goal, check the official requirement rather than relying only on a general GPA range.</p>
+<h2 id="why-is-my-calculated-gpa-different-from-my-college-transcript">Why Is My Calculated GPA Different From My College Transcript?</h2>
+<p>You may enter your grades into a GPA calculator and still get a slightly different result from your official transcript.</p>
+<p>This does not automatically mean the calculation is wrong. Your institution may apply rules that differ from the calculator&#x27;s assumptions.</p>
+<p>Here are some common reasons.</p>
+<h3 id="1-your-college-uses-a-different-grading-scale">1. Your College Uses a Different Grading Scale</h3>
+<p>Some institutions assign 4.0 to an A, while others use a different value for A+ or plus/minus grades.</p>
+<p>For example, an A+ may be worth 4.0 at one institution and 4.33 at another.</p>
+<p><strong>What to do:</strong> Check your official grading scale and select the matching preset or enter your own values.</p>
+<h3 id="2-you-entered-the-wrong-credit-hours">2. You Entered the Wrong Credit Hours</h3>
+<p>A course with four credits has a greater effect on your GPA than a course with one credit.</p>
+<p>Entering the wrong number of credits can change the result.</p>
+<p><strong>What to do:</strong> Check the credit hours listed on your transcript or course schedule.</p>
+<h3 id="3-your-college-excludes-certain-grades">3. Your College Excludes Certain Grades</h3>
+<p>Pass/Fail courses, withdrawals, incomplete grades, audits, and transfer credits may be handled differently depending on institutional policy.</p>
+<p>For example, the University of Arizona states that Pass/Fail classes and transfer coursework are not included in its institutional GPA calculation. Other colleges may use different rules.</p>
+<p><strong>What to do:</strong> Check which courses and grades your institution includes in GPA calculations.</p>
+<h3 id="4-your-college-has-a-specific-repeat-course-policy">4. Your College Has a Specific Repeat-Course Policy</h3>
+<p>If you repeated a course, your institution may replace the original grade, count both attempts, or apply another rule.</p>
+<p><strong>What to do:</strong> Check the official repeat-course policy before entering the original and repeated grades.</p>
+<h3 id="5-you-rounded-values-too-early">5. You Rounded Values Too Early</h3>
+<p>Rounding each course&#x27;s quality points or GPA before completing the calculation can produce a small difference.</p>
+<p><strong>What to do:</strong> Use the full grade-point values and round only the final displayed GPA.</p>
+<h3 id="6-you-are-comparing-different-types-of-gpa">6. You Are Comparing Different Types of GPA</h3>
+<p>Your transcript may show more than one GPA, such as:</p>
+<ul>
+<li>Term or semester GPA.</li>
+<li>Cumulative institutional GPA.</li>
+<li>Major GPA.</li>
+<li>Overall GPA that includes other coursework.</li>
+</ul>
+<p>These numbers measure different groups of courses.</p>
+<p><strong>What to do:</strong> Make sure you are comparing the same GPA type.</p>
+<h2 id="which-courses-count-toward-gpa">Which Courses Count Toward GPA?</h2>
+<p>Not every course or grade necessarily contributes to your GPA.</p>
+<p>The treatment depends on your college&#x27;s academic rules.</p>
+<div class="table-scroll"><table><thead><tr><th>Course or Grade Type</th><th>Common Treatment</th></tr></thead><tbody>
+<tr><td>Regular letter-graded course</td><td>Usually included</td></tr>
+<tr><td>Failed course (F)</td><td>Often included with 0.0 grade points</td></tr>
+<tr><td>Pass/Fail course</td><td>Often excluded, but rules vary</td></tr>
+<tr><td>Withdrawal (W)</td><td>Often excluded</td></tr>
+<tr><td>Incomplete (I)</td><td>May be excluded until resolved</td></tr>
+<tr><td>Transfer course</td><td>Often excluded from the receiving institution&#x27;s GPA</td></tr>
+<tr><td>Repeated course</td><td>Depends on the repeat policy</td></tr>
+</tbody></table></div>
+<p>A failed course can still count as GPA credit hours even though it contributes zero quality points. A course that is excluded from GPA should not automatically be treated as an F.</p>
+<p>For example, the University of Arizona excludes transfer grades from its institutional GPA, while its repeated-course rules depend on the student&#x27;s program and the applicable policy.</p>
+<p>Always consult your college&#x27;s official catalog, registrar, or academic advisor when a grade affects academic standing, financial aid, graduation, or eligibility.</p>
+<h2 id="common-gpa-calculation-mistakes-to-avoid">Common GPA Calculation Mistakes to Avoid</h2>
+<p>Small input mistakes can produce misleading GPA results. Before relying on your calculation, check the following:</p>
+<ol>
+<li><strong>Using the wrong grading scale:</strong> Make sure your grade-point values match your college&#x27;s system.</li>
+<li><strong>Ignoring credit hours:</strong> Do not treat every course as equally weighted unless they have equal GPA-counted credits.</li>
+<li><strong>Averaging semester GPAs directly:</strong> Combine quality points and credits instead of simply averaging term GPAs.</li>
+<li><strong>Double-counting previous semesters:</strong> If your current GPA already includes a semester, do not enter those credits again.</li>
+<li><strong>Including excluded courses:</strong> Follow your college&#x27;s rules for Pass/Fail, withdrawals, incomplete grades, and transfer courses.</li>
+<li><strong>Assuming a retake replaces the original grade:</strong> Confirm your institution&#x27;s repeat-course policy first.</li>
+<li><strong>Rounding too early:</strong> Keep full precision until the final calculation.</li>
+<li><strong>Confusing weighted and unweighted GPA:</strong> Make sure you are comparing the same GPA type.</li>
+</ol>
+<p>Checking these details can make your estimate much closer to your official academic record.</p>
+<h2 id="frequently-asked-questions-about-gpa">Frequently Asked Questions About GPA</h2>
+<h3 id="1-how-do-i-calculate-my-gpa">1. How do I calculate my GPA?</h3>
+<p>Convert each course grade into grade points, multiply the grade points by the course&#x27;s credit hours, add all quality points, and divide by the total GPA-counted credit hours.</p>
+<p>GPA = Total Quality Points ÷ Total GPA-Counted Credits.</p>
+<h3 id="2-what-is-a-3-0-gpa">2. What is a 3.0 GPA?</h3>
+<p>On a common 4.0 scale, a 3.0 GPA is approximately equivalent to a B average. However, exact letter-grade equivalents and percentage cutoffs depend on your college&#x27;s grading policy.</p>
+<h3 id="3-what-is-a-3-5-gpa">3. What is a 3.5 GPA?</h3>
+<p>A 3.5 GPA is a strong result on a typical 4.0 scale. It generally falls between a B+ and A− average, depending on the grading system and course credits.</p>
+<h3 id="4-what-gpa-is-all-a-s">4. What GPA is all A&#x27;s?</h3>
+<p>If all your GPA-counted courses receive an A worth 4.0 grade points, your GPA will be 4.0, regardless of the number of credits, provided the same scale applies to every course.</p>
+<h3 id="5-how-many-a-s-do-i-need-to-raise-my-gpa">5. How many A&#x27;s do I need to raise my GPA?</h3>
+<p>It depends on your current GPA, completed credits, remaining credits, and target GPA. Use the Target GPA Calculator to find the average you need across your remaining credits.</p>
+<h3 id="6-can-i-raise-my-gpa-from-2-5-to-3-0">6. Can I raise my GPA from 2.5 to 3.0?</h3>
+<p>It may be possible, but it depends on how many GPA credits you have completed and how many remain. The more credits you have already completed, the more difficult a large GPA increase generally becomes.</p>
+<p>Enter your current GPA, completed credits, remaining credits, and target GPA to check the required average.</p>
+<h3 id="7-does-an-f-count-toward-gpa">7. Does an F count toward GPA?</h3>
+<p>An F commonly contributes zero grade points but may still count as attempted GPA credits. The exact treatment depends on your college&#x27;s policy.</p>
+<p>Do not assume that an F and an excluded course are treated the same way.</p>
+<h3 id="8-does-withdrawing-from-a-class-affect-gpa">8. Does withdrawing from a class affect GPA?</h3>
+<p>A standard withdrawal (W) is often excluded from GPA calculations, but withdrawal-related grades and institutional policies can differ. Check your transcript and college catalog for the exact treatment.</p>
+<h3 id="9-does-repeating-a-course-replace-the-original-grade">9. Does repeating a course replace the original grade?</h3>
+<p>Not always. Some colleges replace the original grade under certain conditions, while others count both attempts or apply specific limits. Check your college&#x27;s official repeat-course policy.</p>
+<h3 id="10-what-is-the-difference-between-semester-gpa-and-cumulative-gpa">10. What is the difference between semester GPA and cumulative GPA?</h3>
+<p>Semester GPA measures academic performance during one term. Cumulative GPA combines the GPA-counted coursework across multiple terms.</p>
+<p>Cumulative GPA must account for credit hours, so it is not always the simple average of semester GPAs.</p>
+<h3 id="11-can-my-cumulative-gpa-decrease-after-a-good-semester">11. Can my cumulative GPA decrease after a good semester?</h3>
+<p>Yes. If your new semester GPA is lower than your current cumulative GPA, your cumulative GPA may decrease. The size of the change depends on the number of credits involved.</p>
+<h3 id="12-can-i-have-a-gpa-higher-than-4-0">12. Can I have a GPA higher than 4.0?</h3>
+<p>Some colleges use scales that allow values above 4.0, such as 4.3 or 4.33 for an A+. Some high school systems also use weighted GPAs above 4.0.</p>
+<p>However, a GPA above 4.0 is not possible under a grading scale capped at 4.0. Always identify the scale before comparing GPA values.</p>
+<h3 id="13-how-many-decimal-places-should-i-use-for-gpa">13. How many decimal places should I use for GPA?</h3>
+<p>Many colleges display GPA to two decimal places, but the official reporting format can vary. For accurate manual calculations, keep full precision during the calculation and round the final result according to your institution&#x27;s rules.</p>
+<h3 id="14-is-an-online-gpa-calculator-accurate">14. Is an online GPA calculator accurate?</h3>
+<p>An online GPA calculator can provide an accurate mathematical estimate when you enter the correct grades, credit hours, and grading scale.</p>
+<p>However, it may not reproduce every institutional rule, such as special repeat policies, exclusions, or program-specific GPA calculations. Your official transcript and registrar remain the authority for your recorded GPA.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>Understanding your GPA is easier when you know how grades, credit hours, and quality points work together. Whether you want to calculate your semester performance, update your cumulative GPA, plan a target, or estimate the effect of repeating a course, using the correct inputs makes a meaningful difference.</p>
+<p>The <strong>EasyGraderr GPA Calculator</strong> brings these four calculations together in one place. Select the mode that matches your goal, enter your academic information, and review the result.</p>
+<p>For the closest estimate to your official GPA, use the grading scale and academic policies published by your college. Your registrar&#x27;s calculation is the final authority.</p>
+<p>Related free tools: <a href="/">Easy Grader</a>, <a href="/final-grade-calculator/">Final Grade Calculator</a>, <a href="/average-grade-calculator/">Average Grade Calculator</a>, <a href="/college-grade-calculator/">College Grade Calculator</a> and <a href="/weighted-grade-calculator/">Weighted Grade Calculator</a>.</p>
+    </article>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/" aria-current="page">GPA Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+var root=document.getElementById('eggpa'),$=function(i){return document.getElementById('eggpa-'+i)};
+var L=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
+var P={'4':[4,4,3.7,3.3,3,2.7,2.3,2,1.7,1.3,1,.7,0],'4.3':[4.3,4,3.7,3.3,3,2.7,2.3,2,1.7,1.3,1,.7,0],'5':[5,5,4.7,4.3,4,3.7,3.3,3,2.7,2.3,2,1.7,0]};
+var mode='semester',copyText='',HEAD=['Course','Grade','Points','Credits','Quality points'];
+function fail(m){throw new Error(m)}
+function num(v,name,min,max){v=String(v).trim();var n=Number(v);if(!/^-?(\d+(\.\d*)?|\.\d+)$/.test(v))fail('Enter a number for '+name+'.');if(n<min)fail(name+' can’t be below '+min+'.');if(max!==undefined&&n>max+1e-9)fail(name+' can’t be above '+max+'.');return n}
+function pos(v,name){var n=num(v,name,0,1000);if(n===0)fail(name+' must be more than 0.');return n}
+function f(n){return (Math.round((n+1e-9)*100)/100).toFixed(2)}
+function cr(n){return String(Math.round(n*1000)/1000)}
+function scale(){var a=L.map(function(l,i){return num($('pts').querySelectorAll('input')[i].value,l+' points',0,10)});if(Math.max.apply(null,a)<=0)fail('At least one grade needs points above 0.');return a}
+function max(){return Math.max.apply(null,scale())}
+function prior(m){var g=num($('gpa').value,'Current GPA',0,m),d=num($('done').value,'Completed credits',0,1000);if(!d&&g)fail('With 0 completed credits, current GPA must be 0.');return [g,d]}
+function options(extra){return '<option value="">Grade</option>'+L.map(function(l,i){return '<option value="'+i+'">'+l+'</option>'}).join('')+(extra?'<option value="x">Not counted (P, W, I, transfer)</option>':'')}
+function addRow(sem){
+  var d=document.createElement('div');d.className='row'+(sem?' sem':'');
+  d.innerHTML=(sem?'<label>Semester GPA<input class="s" inputmode="decimal"></label>':'<label class="n">Course (optional)<input class="c"></label><label>Grade<select>'+options(true)+'</select></label>')+'<label>Credits<input class="h" inputmode="decimal"></label><button type="button" aria-label="Remove row">✕</button>';
+  d.querySelector('button').onclick=function(){d.remove();clear()};
+  $(sem?'sems':'courses').appendChild(d);
+}
+function courses(){
+  var s=scale(),out=[],qp=0,h=0;
+  [].forEach.call($('courses').children,function(r,i){
+    var name=r.querySelector('.c').value.trim(),g=r.querySelector('select').value,c=r.querySelector('.h').value.trim();
+    if(!name&&!g&&!c)return;
+    var label=name||'Course '+(i+1);
+    if(!g)fail('Choose a grade for '+label+'.');
+    if(g==='x'){if(c)num(c,'Credits for '+label,0,1000);out.push([label,'Not counted','–',c||'–','–']);return}
+    var n=pos(c,'Credits for '+label),p=s[g];
+    qp+=p*n;h+=n;out.push([label,L[g],f(p),cr(n),f(p*n)]);
+  });
+  return {rows:out,qp:qp,h:h};
+}
+function table(rows){
+  var t=document.createElement('table');
+  [HEAD].concat(rows).forEach(function(r,i){var tr=t.insertRow();r.forEach(function(v){var c=document.createElement(i?'td':'th');c.textContent=v;tr.appendChild(c)})});
+  var w=document.createElement('div');w.className='scroll';w.appendChild(t);return w;
+}
+function show(title,big,lines,rows){
+  var o=$('out');o.innerHTML='';
+  function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;o.appendChild(e)}
+  el('h2',title);el('div',big,'big');lines.forEach(function(l){el('p',l)});
+  if(rows&&rows.length)o.appendChild(table(rows));
+  copyText=[title+': '+big].concat(lines,(rows&&rows.length?[HEAD].concat(rows):[]).map(function(r){return r.join(' | ')})).join('\n');
+  $('res').hidden=false;
+}
+var run={
+semester:function(){
+  var c=courses();if(!c.h)fail('Add at least one GPA-counted course with a grade and credits.');
+  show('Semester GPA',f(c.qp/c.h),['Total credit hours: '+cr(c.h),'Total quality points: '+f(c.qp)],c.rows);
+},
+cumulative:function(){
+  var m=max(),v=prior(m),g=v[0],d=v[1];
+  var c=courses(),qp=c.qp,h=c.h;
+  [].forEach.call($('sems').children,function(r,i){
+    var a=r.querySelector('.s').value.trim(),b=r.querySelector('.h').value.trim();if(!a&&!b)return;
+    var label='Semester '+(i+1),x=num(a,label+' GPA',0,m),n=pos(b,label+' credits');qp+=x*n;h+=n;
+    c.rows.push([label+' (whole term)','–',f(x),cr(n),f(x*n)]);
+  });
+  if(!h)fail('Add at least one new course or semester.');
+  show('Updated cumulative GPA',f((g*d+qp)/(d+h)),['Previous GPA: '+f(g),'Previous credits: '+cr(d),'New quality points: '+f(qp),'New GPA credits: '+cr(h),'Total accumulated GPA credits: '+cr(d+h)],c.rows);
+},
+target:function(){
+  var m=max(),v=prior(m),g=v[0],d=v[1],r=num($('rem').value,'Remaining credits',0,1000),t=num($('goal').value,'Target GPA',0);
+  if(t>m+1e-9)fail('A '+f(t)+' target is impossible: this scale’s maximum is '+f(m)+'.');
+  var lines=['Current GPA: '+f(g),'Target GPA: '+f(t),'Remaining credit hours: '+cr(r)],big,msg;
+  if(!r){if(!d)fail('Enter completed or remaining credits.');big=g>=t-1e-9?'Target met':'Not possible';msg=g>=t-1e-9?'Your current GPA already meets the target.':'There are no remaining credits to raise your GPA.'}
+  else{
+    var q=(t*(d+r)-g*d)/r,up=(Math.ceil(q*100-1e-7)/100).toFixed(2);
+    if(q<=1e-9){big='0.00';msg='Target secured: even all F grades in the remaining credits keep you at or above it (under this formula).'}
+    else if(q>m+1e-9){big=up;msg='Not possible. You would need more than the '+f(m)+' maximum. Earning the maximum in every remaining credit gives '+f((g*d+m*r)/(d+r))+'.'}
+    else{big=up;msg=Math.abs(q-m)<1e-9?'Possible only with the maximum grade points in every remaining credit.':d&&g>=t?'You have already reached the target. Average at least this to keep it.':'Achievable: average at least this across your remaining credits (rounded up).'}
+  }
+  lines.push('Maximum possible final GPA: '+f((g*d+m*r)/(d+r)));
+  show('Required future GPA',big,lines.concat(msg));
+},
+retake:function(){
+  var s=scale(),m=max(),v=prior(m),g=v[0],d=pos($('done').value,'Completed credits');
+  var a=$('old').value,b=$('new').value;if(a===''||b==='')fail('Choose both the original and retake grades.');
+  var c=pos($('cr').value,'Course credits'),pol=$('pol').value,w=pol==='c'?num($('w').value,'Original attempt percentage',0,100)/100:Number(pol);
+  if(c>d)fail('Course credits can’t exceed completed GPA credits.');
+  var rest=g*d-s[a]*c,tol=.005*d+1e-9;
+  if(rest<-tol||rest>m*(d-c)+tol)fail('These numbers don’t fit together. Check that your GPA and credits include the original attempt.');
+  var qp=Math.max(0,g*d-(1-w)*s[a]*c)+s[b]*c,h=d+w*c,n=Math.min(m,qp/h),diff=n-g;
+  show('Estimated GPA after retake',f(n),['GPA before retake: '+f(g),'Change: '+(diff>=0?'+':'−')+f(Math.abs(diff)),'Original: '+L[a]+', '+f(s[a]*c)+' quality points','Retake: '+L[b]+', '+f(s[b]*c)+' quality points','GPA credits after retake: '+cr(h),'Policy: original attempt counted at '+Math.round(w*100)+'%. Estimate only; assumes the original grade is in your current GPA.']);
+}};
+function clear(){$('err').textContent='';$('res').hidden=true}
+function setMode(m){
+  mode=m;clear();
+  $('form').setAttribute('aria-labelledby','eggpa-tab-'+m);
+  root.querySelectorAll('[data-for]').forEach(function(e){e.hidden=e.dataset.for.indexOf(m)<0});
+  root.querySelectorAll('[role=tab]').forEach(function(t){var on=t.dataset.m===m;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+}
+function fill(k){$('pts').querySelectorAll('input').forEach(function(x,i){x.value=P[k][i]})}
+function reset(){
+  $('scale').value='4';fill('4');root.querySelector('details').open=false;
+  root.querySelectorAll('#eggpa-form input').forEach(function(x){x.value=x.id==='eggpa-w'?50:''});
+  $('courses').innerHTML=$('sems').innerHTML='';addRow();addRow();addRow();
+  $('old').value=$('new').value='';$('pol').value='0';$('wbox').hidden=true;clear();
+}
+$('pts').innerHTML=L.map(function(l){return '<label>'+l+'<input inputmode="decimal"></label>'}).join('');
+$('old').innerHTML=$('new').innerHTML=options();reset();setMode(mode);
+$('scale').onchange=function(){if(this.value!=='c')fill(this.value);clear()};
+$('pts').oninput=function(){$('scale').value='c';clear()};
+$('form').addEventListener('input',clear);
+$('form').addEventListener('change',function(){$('wbox').hidden=$('pol').value!=='c'});
+$('add').onclick=function(){addRow();clear()};
+$('addsem').onclick=function(){addRow(true);clear()};
+$('reset').onclick=reset;
+$('calc').onclick=function(){clear();try{run[mode]()}catch(e){$('err').textContent=e.message}};
+var tabs=[].slice.call(root.querySelectorAll('[role=tab]'));
+tabs.forEach(function(t,i){t.onclick=function(){setMode(t.dataset.m)};t.onkeydown=function(e){var j={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];if(j!==undefined){e.preventDefault();tabs[j].focus();tabs[j].click()}}});
+$('copy').onclick=function(){var b=this;function done(x){b.textContent=x;setTimeout(function(){b.textContent='Copy result'},1500)}if(!navigator.clipboard)return done('Copy not supported');navigator.clipboard.writeText(copyText).then(function(){done('Copied')},function(){done('Copy failed')})};
+$('print').onclick=function(){document.body.classList.add('eggpa-print');window.print();document.body.classList.remove('eggpa-print')};
+})();
+</script>
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
