@@ -46,6 +46,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://easygraderr.com/blog/letter-grade-scale/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://easygraderr.com/privacy-policy/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
