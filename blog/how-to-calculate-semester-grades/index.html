@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://easygraderr.com/blog/how-to-calculate-semester-grades/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta name="description" content="Learn how to calculate semester grades using quarter scores, course weights, and final exams. Follow simple formulas and examples.">
+<meta property="og:title" content="How to Calculate Semester Grades: Formula &amp; Examples">
+<meta property="og:description" content="Learn how to calculate semester grades using quarter scores, course weights, and final exams. Follow simple formulas and examples.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Semester Grades: Formula &amp; Examples">
+<meta name="twitter:description" content="Learn how to calculate semester grades using quarter scores, course weights, and final exams. Follow simple formulas and examples.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+
+<meta property="og:url" content="https://easygraderr.com/blog/how-to-calculate-semester-grades/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>How to Calculate Semester Grades: Formula &amp; Examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+
+<style id="easygraderr-redesign-direction-a">
+/* Direction A: Calm Classroom. Presentation-only override; content and tool logic unchanged. */
+:root{color-scheme:light;--bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F3EFE5;--ink:#172033;--muted:#5B6472;--line:#E3DDCF;--teal:#0F766E;--teal-dark:#0B4F4A;--teal-soft:#E6F4F1;--amber:#D97706;--amber-soft:#FEF3C7;--red:#B42318;--red-soft:#FEF3F2;--green-soft:#E6F4F1;--radius:18px;--nav-h:68px}
+
+html{background:#FAF7F0}body{background:#FAF7F0!important;color:#172033;font-family:"Libre Franklin",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;padding-bottom:0}
+.wrap,.inner{max-width:1120px}.wrap{padding-left:20px;padding-right:20px}
+h1,h2{font-family:Lora,Georgia,"Times New Roman",serif;color:#172033;letter-spacing:-.018em}h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;font-weight:600}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.22;font-weight:600}h3{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:#172033;font-weight:650}
+a{color:#0F766E;text-underline-offset:3px}a:hover{color:#0B4F4A}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);border-bottom:1px solid #E3DDCF;box-shadow:0 1px 0 rgba(23,32,51,.03)}
+.site-header .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px;margin:0 auto}
+.brand,.footer-brand{color:#172033!important;text-decoration:none;font-weight:750;letter-spacing:-.02em}.logo-mark{background:#0F766E!important;color:#fff!important;border-radius:10px;box-shadow:none}
+.site-nav{display:flex;align-items:center;gap:8px;flex:none}.tools-menu{position:relative}.tools-button,.site-nav>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:#172033!important;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.tools-button:hover,.site-nav>a:hover,.tools-button.active,.site-nav>a.active{background:#E6F4F1;color:#0B4F4A!important}.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;max-width:calc(100vw - 24px);padding:8px;background:#fff;border:1px solid #E3DDCF;border-radius:14px;box-shadow:0 18px 42px rgba(23,32,51,.16)}
+.tools-dropdown a{display:flex;align-items:center;min-height:46px;padding:10px 12px;border-radius:9px;color:#172033;text-decoration:none;font-weight:600}.tools-dropdown a:hover,.tools-dropdown a.active{background:#E6F4F1;color:#0B4F4A}
+.hero,.page-head{padding-top:42px}.lede,.sec-head p,.muted{color:#5B6472}.badges{gap:8px}.badge,.pill{border-radius:8px!important;background:#fff;border:1px solid #E3DDCF;box-shadow:none;color:#3E4756}
+.card,.fg-card,.egavg-card,.info-card,.contact-grid>.card,.quick-links{background:#fff!important;border:1px solid #E3DDCF!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(23,32,51,.06)!important}
+.card{padding:24px}section{scroll-margin-top:88px}.article,.prose{max-width:760px}.article p,.prose p{margin-top:12px}.article h2,.prose h2{margin-top:38px}.article h3,.prose h3{margin-top:24px}
+label,.fg-control label,.egavg-lab{color:#172033;font-weight:650;text-align:left}
+input[type="number"],input[type="text"],input[type="email"],select,textarea,.egavg-in,.egavg-sel{min-height:52px;font-size:16px!important;border:1.5px solid #CFC7B4!important;border-radius:12px!important;background:#fff!important;color:#172033!important;padding:11px 13px;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(15,118,110,.35)!important;outline-offset:2px;border-color:#0F766E!important}
+.btn,.egavg-btn,.fg-row-btn{min-height:48px;border-radius:11px!important;border:1.5px solid #CFC7B4;background:#fff;color:#172033;font-weight:700;box-shadow:none}.btn.primary,.egavg-btn:not(.egavg-ghost){background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}.btn.primary:hover{background:#0B4F4A!important}
+.tabs,.fg-scale,.egavg-modes{background:#E6F4F1!important;border:1px solid #CFE5DF;border-radius:13px!important;padding:4px}.tab,.fg-scale-btn,.egavg-mode{min-height:48px;border-radius:10px!important;font-weight:700;color:#40505A}.tab[aria-selected="true"],.fg-scale-btn.fg-on,.fg-scale-btn.active,.egavg-mode.active,.egavg-mode[aria-selected="true"]{background:#fff!important;color:#0B4F4A!important;box-shadow:0 2px 8px rgba(23,32,51,.10)}
+.result,.fg-output,.egavg-result{background:#0B4F4A!important;color:#fff!important;border-radius:18px!important;border:0!important;box-shadow:none!important}.result .pct,.fg-output .fg-big,.egavg-big{font-variant-numeric:tabular-nums}.result .letter,.fg-output-letter,.egavg-badge{background:#D97706!important;color:#fff!important;border-radius:11px!important}
+.miss-box,.callout,.formula,.example-points,.example-line{background:#FFFBEB!important;border:1px solid #F1DFB8!important;border-radius:13px!important;color:#172033}
+.table-wrap,.chart-scroll,.egavg-tw{max-width:100%;overflow-x:auto;border:1px solid #E3DDCF;border-radius:14px;background:#fff}table{font-variant-numeric:tabular-nums}th{background:#E6F4F1!important;color:#0B4F4A!important}tbody tr:nth-child(even){background:#FAF7F0}th,td{border-color:#E3DDCF!important}
+details,.egavg-acc{border:1px solid #E3DDCF!important;border-radius:14px!important;background:#fff!important}summary{min-height:48px;cursor:pointer;font-weight:700;color:#172033}
+footer{background:#172033!important;color:#E8EAF0;margin-top:64px}footer h2{font-family:"Libre Franklin",Inter,system-ui,sans-serif;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:#F5C26B}footer a{color:#fff!important}footer p{color:#CBD2DE}.footer-grid{max-width:1120px;margin:0 auto;padding:42px 20px;display:grid;grid-template-columns:1.5fr 1fr .8fr .8fr .9fr;gap:28px}.footer-brand{color:#fff!important}.social-links a{border-radius:10px!important}
+.bottom-nav{display:none!important}
+@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}.site-header .inner{padding:7px 12px;gap:8px}.brand{font-size:1rem;gap:7px}.logo-mark{width:36px;height:36px}.tools-button,.site-nav>a{padding:8px 9px;font-size:.92rem}.hero,.page-head{padding-top:28px}.card{padding:18px}.footer-grid{grid-template-columns:1fr 1fr;padding:34px 18px}.footer-grid>div:first-child{grid-column:1/-1}body.redesign-home{padding-bottom:76px}body.redesign-home .bottom-nav{display:block!important;background:rgba(255,255,255,.98);border-top:1px solid #E3DDCF;box-shadow:0 -8px 24px rgba(23,32,51,.08)}body.redesign-home .bottom-nav a{color:#40505A;min-height:56px}body.redesign-home .bottom-nav a.active{color:#0B4F4A}}
+@media(max-width:430px){.brand span:last-child{font-size:.96rem}.site-nav{gap:2px}.tools-button,.site-nav>a{padding-left:7px;padding-right:7px;font-size:.88rem}.tools-dropdown{right:0;min-width:238px}h1{font-size:2rem}.result .stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:360px){.brand span:last-child{display:none}.tools-dropdown{right:0}}
+@media print{.site-header,.bottom-nav,footer,.no-print{display:none!important}body{background:#fff!important;padding:0}.card,.fg-card,.egavg-card{box-shadow:none!important;border-color:#bbb!important}.wrap{max-width:none;padding:0}h1,h2{color:#000}}
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+<style id="footer-consistency-fix">
+:root{color-scheme:light!important}
+footer{background:#F3F6F4!important;color:#475569!important;margin-top:64px!important;padding:36px 0 10px!important}
+footer .footer-grid{max-width:1120px!important;margin:0 auto!important;border-top:1px solid #D8E0DC!important;padding:28px 20px 0!important;display:grid!important;gap:24px!important;grid-template-columns:1fr!important;background:transparent!important}
+@media(min-width:760px){footer .footer-grid{grid-template-columns:1.3fr 1fr 1fr!important}}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr!important}}
+footer .footer-brand{color:#172033!important}
+footer p{color:#475569!important}
+footer .footer-grid h2{color:#172033!important;font-family:"Libre Franklin",Inter,system-ui,sans-serif!important;font-size:.95rem!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important}
+footer .footer-grid li a{color:#475569!important}
+footer .footer-grid li a:hover{color:#0F766E!important}
+footer a.email-link{color:#0F766E!important}
+footer .social-links{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+footer .social-links a{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #D8E0DC!important;border-radius:999px!important;background:#FFFFFF!important;color:#172033!important;text-decoration:none!important;font-weight:600!important}
+footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
+footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
+</style>
+<style id="gpa-article-headings-bold-v10">
+/* v10: bold article headings only; live College padding/layout unchanged */
+.article h2,.article h3,.article .toc h2{font-weight:750}
+</style>
+<style id="gc-article">
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px;scroll-margin-top:16px}
+.article h2,.article h3,.article .toc h2{font-weight:750}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{margin:0;padding-left:20px}
+.toc li{margin-bottom:4px}
+.article .table-scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem}
+.article th,.article td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--teal-soft)}
+@media(max-width:640px){.article{font-size:1rem;line-height:1.65}.article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}.article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}.toc{padding:14px 16px}.toc a{display:block;padding:7px 0;min-height:36px}}
+</style>
+<style id="blog-preview">
+.site-nav .blog-current{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:.92rem}
+@media(max-width:640px){.site-nav .blog-current{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+</style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
+            <a href="/gpa-calculator/" role="menuitem">GPA Calculator</a>
+            <a href="/grade-curve-calculator/" role="menuitem">Grade Curve Calculator</a>
+            <a href="/grading-scale-calculator/" role="menuitem">Grading Scale Calculator</a>
+            <a href="/10-question-grading-scale/" role="menuitem">10 Question Grading Scale</a>
+          </div>
+        </div>
+        <a href="/blog/" class="active" aria-current="page">Blog</a>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+
+<main class="wrap page-view"><div class="page"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>How to Calculate Semester Grades</span></nav><div class="page-head"><h1>How to Calculate Semester Grades: Step by Step Guide</h1><div class="article"><p>Knowing how to calculate semester grades helps you understand your academic progress, estimate your final course grade, and determine what scores you need on upcoming exams. However, the calculation depends on how your school or college assigns grades. Some schools combine two quarter grades with a semester exam, while others use weighted categories such as homework, quizzes, projects, midterms, and final exams.</p>
+<p><strong>To calculate a semester grade, multiply each grading component by its assigned weight and add the results.</strong> If all components have equal weight, calculate their average instead.</p>
+<p>For example, if your first-quarter grade is 88%, your second-quarter grade is 92%, and your final exam score is 85%, with weights of 40%, 40%, and 20%, your semester grade is 89%.</p>
+<p>Use our College Grade Calculator to calculate weighted course grades, estimate your final grade, and explore different grading scenarios.</p>
+<p>This guide explains the semester grading formula, how to calculate a semester average, how quarter grades and final exams affect your result, and how to find the final exam score you need to reach your target grade.</p></div></div><div class="article"><nav class="toc" aria-label="Table of contents"><h2>Table of Contents</h2><ul><li><a href="#quick-answer-how-do-you-calculate-semester-grades">Quick Answer: How Do You Calculate Semester Grades?</a></li><li><a href="#what-is-semester-grade-calculation">What Is Semester Grade Calculation?</a></li><li><a href="#how-to-calculate-semester-grades">How to Calculate Semester Grades</a></li><li><a href="#semester-grading-formula">Semester Grading Formula</a></li><li><a href="#how-to-calculate-semester-grades-with-quarter-grades-and-final-exam">How to Calculate Semester Grades With Quarter Grades and Final Exam</a></li><li><a href="#how-to-calculate-your-semester-course-average">How to Calculate Your Semester Course Average</a></li><li><a href="#how-to-calculate-your-current-semester-grade-without-a-final-exam">How to Calculate Your Current Semester Grade Without a Final Exam</a></li><li><a href="#how-to-calculate-the-final-exam-grade-you-need">How to Calculate the Final Exam Grade You Need</a></li><li><a href="#what-if-your-semester-grade-weights-dont-add-up-to-100">What If Your Semester Grade Weights Don&#x27;t Add Up to 100%?</a></li><li><a href="#how-to-calculate-semester-gpa">How to Calculate Semester GPA</a></li><li><a href="#why-your-semester-grade-may-differ-from-canvas-or-blackboard">Why Your Semester Grade May Differ From Canvas or Blackboard</a></li><li><a href="#common-semester-grade-calculation-mistakes">Common Semester Grade Calculation Mistakes</a></li><li><a href="#frequently-asked-questions-about-semester-grades">Frequently Asked Questions About Semester Grades</a></li><li><a href="#conclusion">Conclusion</a></li></ul></nav>
+<h2 id="quick-answer-how-do-you-calculate-semester-grades">Quick Answer: How Do You Calculate Semester Grades?</h2>
+<p>To calculate a semester grade, multiply each grading component by its assigned decimal weight and add the results. If all components have equal weight, add their grades and divide by the number of components.</p>
+<p><strong>Weighted Semester Grade Formula:</strong></p>
+<p>Semester Grade = (Grade 1 × Weight 1) + (Grade 2 × Weight 2) + (Final Exam × Exam Weight)</p>
+<p><strong>Example:</strong></p>
+<p>Suppose your first-quarter grade is 88%, your second-quarter grade is 92%, and your final exam score is 85%. Your school uses a 40/40/20 grading system.</p>
+<ul><li>First quarter: 88 × 0.40 = 35.2</li><li>Second quarter: 92 × 0.40 = 36.8</li><li>Final exam: 85 × 0.20 = 17</li></ul>
+<p><strong>Semester Grade = 35.2 + 36.8 + 17 = 89%</strong></p>
+<p>Your final semester grade is <strong>89%</strong>.</p>
+<p>If your final exam has not been graded yet, divide your earned weighted points by the total weight of completed coursework to calculate your current average.</p>
+<p><strong>Important:</strong> Semester grading weights vary by school and college. Always check your syllabus or official grading policy before calculating your final grade.</p>
+<h2 id="what-is-semester-grade-calculation">What Is Semester Grade Calculation?</h2>
+<p>Semester grade calculation is the process of combining the grades you earn throughout an academic semester to determine your overall course performance.</p>
+<p>A semester grade may include several academic components, such as:</p>
+<ul><li>First-quarter and second-quarter grades</li><li>Homework and class assignments</li><li>Quizzes and classroom tests</li><li>Projects and presentations</li><li>Midterm examinations</li><li>Semester or final examinations</li><li>Labs, participation, and other coursework</li></ul>
+<p>Each school or instructor determines which components count toward the final grade and how much each one contributes.</p>
+<p>For example, one high school may calculate semester grades using two quarter grades and a final exam. A college course may calculate the grade using homework, quizzes, midterms, and a final examination.</p>
+<p>Therefore, always check your syllabus, grading policy, or school handbook before calculating your semester grade.</p>
+<h3 id="semester-grade-vs-quarter-grade-vs-semester-gpa">Semester Grade vs. Quarter Grade vs. Semester GPA</h3>
+<p>These terms are related, but they do not mean the same thing.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Quarter grade</td><td>Your performance during one grading period, usually part of a semester.</td></tr><tr><td>Semester grade</td><td>Your overall grade for a course during the semester.</td></tr><tr><td>Semester GPA</td><td>Your grade-point average across all courses taken during a particular semester.</td></tr><tr><td>Cumulative GPA</td><td>Your overall grade-point average across multiple semesters.</td></tr></tbody></table></div>
+<p>For example, an 89% semester grade in Biology represents your performance in that course. Your semester GPA combines the grade points from all your courses, taking their credit hours into account.</p>
+<h2 id="how-to-calculate-semester-grades">How to Calculate Semester Grades</h2>
+<p>The correct method depends on whether your school uses equal grading periods, weighted categories, or a points-based grading system.</p>
+<p>Follow these steps to calculate your semester grade:</p>
+<p><strong>Step 1: Identify all grading components.</strong></p>
+<p>Write down the grades that contribute to your semester result. These might include quarter grades, homework, quizzes, midterms, and final exams.</p>
+<p><strong>Step 2: Find the weight of each component.</strong></p>
+<p>Check your syllabus or grading policy to determine how much each component contributes to the final grade.</p>
+<p>For example:</p>
+<ul><li>Quarter 1: 40%</li><li>Quarter 2: 40%</li><li>Final exam: 20%</li></ul>
+<p><strong>Step 3: Convert percentage weights into decimals.</strong></p>
+<p>Divide each weight by 100.</p>
+<ul><li>40% = 0.40</li><li>20% = 0.20</li><li>30% = 0.30</li></ul>
+<p><strong>Step 4: Multiply each grade by its weight.</strong></p>
+<p>Multiply each score by its corresponding decimal weight to calculate its contribution to the semester grade.</p>
+<p><strong>Step 5: Add all weighted contributions.</strong></p>
+<p>The sum gives you the semester grade when the listed components represent the entire course grade and their weights total 100%.</p>
+<h2 id="semester-grading-formula">Semester Grading Formula</h2>
+<p>The standard weighted semester grade formula is:</p>
+<p><strong>Semester Grade = (Grade 1 × Weight 1) + (Grade 2 × Weight 2) + ... + (Grade n × Weight n)</strong></p>
+<p>Use decimal weights rather than whole-number percentages.</p>
+<p>For example, if your semester includes two quarter grades and one final exam:</p>
+<p><strong>Semester Grade = (Q1 × W1) + (Q2 × W2) + (Final Exam × WF)</strong></p>
+<p>Where:</p>
+<ul><li>Q1 = First-quarter grade</li><li>Q2 = Second-quarter grade</li><li>W1 = First-quarter weight</li><li>W2 = Second-quarter weight</li><li>WF = Final exam weight</li></ul>
+<p>The weights should add up to 1.00, or 100%, when calculating the complete semester grade.</p>
+<h3 id="how-to-calculate-a-semester-average-using-equal-weights">How to Calculate a Semester Average Using Equal Weights</h3>
+<p>If all grading components count equally, add their grades and divide by the number of components.</p>
+<p><strong>Simple Average Formula:</strong></p>
+<p>Semester Average = (Sum of All Grades) ÷ (Number of Grades)</p>
+<p>For example, suppose your grades are:</p>
+<ul><li>First quarter: 85%</li><li>Second quarter: 90%</li><li>Semester exam: 95%</li></ul>
+<p>If all three components have equal weight:</p>
+<p>Semester Average = (85 + 90 + 95) ÷ 3</p>
+<p>Semester Average = 270 ÷ 3</p>
+<p><strong>Semester Average = 90%</strong></p>
+<p>However, this method is only correct when all three components count equally. If the final exam has a different weight, use the weighted semester grade formula instead.</p>
+<h3 id="how-to-multiply-grades-by-their-weights">How to Multiply Grades by Their Weights</h3>
+<p>To calculate a weighted semester grade, convert each percentage weight into a decimal and multiply it by the corresponding grade.</p>
+<p>For example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Grade</th><th scope="col">Weight</th><th scope="col">Calculation</th><th scope="col">Contribution</th></tr></thead><tbody><tr><td>90%</td><td>40%</td><td>90 × 0.40</td><td>36</td></tr><tr><td>85%</td><td>35%</td><td>85 × 0.35</td><td>29.75</td></tr><tr><td>95%</td><td>25%</td><td>95 × 0.25</td><td>23.75</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td><td><strong>89.5%</strong></td></tr></tbody></table></div>
+<p>The semester grade is 89.5%.</p>
+<p>Each weighted contribution represents the portion of your final course grade earned from that component.</p>
+<h2 id="how-to-calculate-semester-grades-with-quarter-grades-and-final-exam">How to Calculate Semester Grades With Quarter Grades and Final Exam</h2>
+<p>Many high schools calculate semester grades by combining the first quarter, second quarter, and semester exam. However, the percentage assigned to each component varies by school.</p>
+<p>One illustrative grading structure is:</p>
+<ul><li>First quarter: 40%</li><li>Second quarter: 40%</li><li>Final exam: 20%</li></ul>
+<p>This is an example of a 40/40/20 grading method, not a universal grading policy.</p>
+<h3 id="calculate-a-semester-grade-using-the-40-40-20-method">Calculate a Semester Grade Using the 40/40/20 Method</h3>
+<p>Suppose you received the following grades:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Grading Component</th><th scope="col">Grade</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>First quarter</td><td>88%</td><td>40%</td></tr><tr><td>Second quarter</td><td>92%</td><td>40%</td></tr><tr><td>Final exam</td><td>85%</td><td>20%</td></tr></tbody></table></div>
+<p>Apply the weighted semester grade formula:</p>
+<p><strong>Semester Grade = (88 × 0.40) + (92 × 0.40) + (85 × 0.20)</strong></p>
+<p>Calculate each contribution:</p>
+<ul><li>First quarter: 88 × 0.40 = 35.2</li><li>Second quarter: 92 × 0.40 = 36.8</li><li>Final exam: 85 × 0.20 = 17</li></ul>
+<p>Add the results:</p>
+<p>Semester Grade = 35.2 + 36.8 + 17</p>
+<p><strong>Final Semester Grade = 89%</strong></p>
+<p>Your semester grade is 89%, based on the example&#x27;s grading weights.</p>
+<h3 id="calculate-a-semester-grade-using-different-quarter-and-exam-weights">Calculate a Semester Grade Using Different Quarter and Exam Weights</h3>
+<p>Not every school uses a 40/40/20 system. Some schools assign more weight to the semester examination, while others place greater emphasis on coursework.</p>
+<p>Suppose your school uses:</p>
+<ul><li>First quarter: 45%</li><li>Second quarter: 45%</li><li>Final exam: 10%</li></ul>
+<p>Your grades are:</p>
+<ul><li>First quarter: 86%</li><li>Second quarter: 90%</li><li>Final exam: 92%</li></ul>
+<p>Calculation:</p>
+<p>Semester Grade = (86 × 0.45) + (90 × 0.45) + (92 × 0.10)</p>
+<p>= 38.7 + 40.5 + 9.2</p>
+<p><strong>Semester Grade = 88.4%</strong></p>
+<p>Although the final exam score is higher than both quarter grades, it contributes only 10% to the overall result.</p>
+<p>This shows why checking semester grade weights is important before estimating your final grade.</p>
+<h3 id="how-to-calculate-a-semester-grade-when-quarter-weights-are-different">How to Calculate a Semester Grade When Quarter Weights Are Different</h3>
+<p>If the two quarters have different weights, multiply each quarter grade by its own assigned percentage.</p>
+<p>For example, suppose:</p>
+<ul><li>First quarter: 80%, worth 30%</li><li>Second quarter: 90%, worth 50%</li><li>Final exam: 85%, worth 20%</li></ul>
+<p>Semester Grade = (80 × 0.30) + (90 × 0.50) + (85 × 0.20)</p>
+<p>= 24 + 45 + 17</p>
+<p><strong>Semester Grade = 86%</strong></p>
+<p>Do not assume both quarter grades count equally. Use the actual percentages stated in your school&#x27;s grading policy.</p>
+<h2 id="how-to-calculate-your-semester-course-average">How to Calculate Your Semester Course Average</h2>
+<p>College courses and some high-school classes use weighted assignment categories instead of separate quarter grades.</p>
+<p>These categories may include homework, quizzes, tests, projects, participation, and final examinations.</p>
+<p>To calculate your semester course average, multiply each category average by its assigned course weight and add the weighted contributions.</p>
+<h3 id="calculate-grades-using-assignments-quizzes-and-exams">Calculate Grades Using Assignments, Quizzes, and Exams</h3>
+<p>Suppose your course uses the following grading structure:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Average Grade</th><th scope="col">Course Weight</th></tr></thead><tbody><tr><td>Homework</td><td>90%</td><td>20%</td></tr><tr><td>Quizzes</td><td>84%</td><td>20%</td></tr><tr><td>Midterm exams</td><td>88%</td><td>30%</td></tr><tr><td>Final exam</td><td>92%</td><td>30%</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>Calculate the weighted contributions:</p>
+<ul><li>Homework: 90 × 0.20 = 18</li><li>Quizzes: 84 × 0.20 = 16.8</li><li>Midterms: 88 × 0.30 = 26.4</li><li>Final exam: 92 × 0.30 = 27.6</li></ul>
+<p>Add all contributions:</p>
+<p>Semester Course Average = 18 + 16.8 + 26.4 + 27.6</p>
+<p><strong>Semester Course Average = 88.8%</strong></p>
+<p>Your final course average is 88.8%.</p>
+<h3 id="how-to-calculate-a-semester-average-with-multiple-assignments">How to Calculate a Semester Average With Multiple Assignments</h3>
+<p>Some courses assign different weights to individual assignments. Others group assignments into categories.</p>
+<p>For example, a course may have five quizzes, three tests, and several homework assignments.</p>
+<p>If the instructor assigns equal weight to every quiz, calculate the quiz average by adding all quiz percentages and dividing by the number of quizzes.</p>
+<p>Suppose your quiz grades are:</p>
+<p>80%, 85%, 90%, 95%, and 90%.</p>
+<p>Quiz Average = (80 + 85 + 90 + 95 + 90) ÷ 5</p>
+<p><strong>Quiz Average = 88%</strong></p>
+<p>If quizzes are worth 20% of your course grade, their contribution is:</p>
+<p>88 × 0.20 = 17.6 percentage points.</p>
+<p>You can then combine this contribution with the other weighted categories.</p>
+<h3 id="equal-weighted-assignments-vs-points-based-assignments">Equal-Weighted Assignments vs. Points-Based Assignments</h3>
+<p>An important distinction is whether your instructor averages assignment percentages equally or calculates your grade using total points.</p>
+<p>Consider two assignments:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Points Earned</th><th scope="col">Points Possible</th><th scope="col">Percentage</th></tr></thead><tbody><tr><td>Assignment 1</td><td>10</td><td>10</td><td>100%</td></tr><tr><td>Assignment 2</td><td>60</td><td>100</td><td>60%</td></tr></tbody></table></div>
+<p>If both assignments have equal weight:</p>
+<p>Average = (100 + 60) ÷ 2</p>
+<p><strong>Equal-Weighted Average = 80%</strong></p>
+<p>If the instructor uses total points:</p>
+<p>Total Points Earned = 10 + 60 = 70</p>
+<p>Total Points Possible = 10 + 100 = 110</p>
+<p>Points-Based Average = (70 ÷ 110) × 100</p>
+<p><strong>Points-Based Average = 63.64%</strong></p>
+<p>The results are very different because the second assignment is worth more points.</p>
+<p>Always check whether your course uses equal assignment weights, category weights, or total points. For a more detailed explanation, read our guide on <a href="https://easygraderr.com/blog/how-to-calculate-weighted-grades/">how to calculate weighted grades</a>.</p>
+<h2 id="how-to-calculate-your-current-semester-grade-without-a-final-exam">How to Calculate Your Current Semester Grade Without a Final Exam</h2>
+<p>Your current semester grade is the average of the coursework that has already been graded. It may be different from your final semester grade because some course components have not been completed yet.</p>
+<p>To calculate your current grade when some weighted categories remain ungraded, divide your earned weighted contribution by the total weight of the graded components.</p>
+<p><strong>Current Grade Formula:</strong></p>
+<p>Current Grade = Earned Weighted Contribution ÷ Completed Weight</p>
+<p>Suppose your semester grading structure is:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Component</th><th scope="col">Grade</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>First quarter</td><td>88%</td><td>40%</td></tr><tr><td>Second quarter</td><td>92%</td><td>40%</td></tr><tr><td>Final exam</td><td>Not graded</td><td>20%</td></tr></tbody></table></div>
+<p>First, calculate the weighted contribution from the completed quarters:</p>
+<ul><li>First quarter: 88 × 0.40 = 35.2</li><li>Second quarter: 92 × 0.40 = 36.8</li></ul>
+<p>Total earned weighted contribution = 72.</p>
+<p>Completed weight = 0.40 + 0.40 = 0.80.</p>
+<p>Current Grade = 72 ÷ 0.80</p>
+<p><strong>Current Semester Average = 90%</strong></p>
+<p>Your current average is 90%, but you have not yet earned the final 20% of your course grade.</p>
+<p>This distinction matters: 72 is your current contribution toward the complete semester grade, while 90% is your average across the completed components.</p>
+<p>If your gradebook uses a different method for ungraded work, follow the instructor&#x27;s grading policy.</p>
+<h2 id="how-to-calculate-the-final-exam-grade-you-need">How to Calculate the Final Exam Grade You Need</h2>
+<p>If you know your current grade and the final exam weight, you can calculate the exam score required to reach your desired semester grade.</p>
+<p><strong>Required Final Exam Score Formula:</strong></p>
+<p>Required Final Exam Score = (Target Grade − Earned Weighted Contribution) ÷ Final Exam Weight</p>
+<p>For a course with one final exam remaining:</p>
+<p>Earned Weighted Contribution = Current Grade × Completed Weight</p>
+<h3 id="example-what-score-do-you-need-to-get-an-a">Example: What Score Do You Need to Get an A?</h3>
+<p>Suppose:</p>
+<ul><li>Current completed-work average: 90%</li><li>Completed coursework weight: 80%</li><li>Final exam weight: 20%</li><li>Target semester grade: 92%</li></ul>
+<p>First, calculate your earned weighted contribution:</p>
+<p>90 × 0.80 = 72</p>
+<p>Next, subtract this contribution from your target:</p>
+<p>92 − 72 = 20</p>
+<p>Finally, divide by the final exam weight:</p>
+<p>20 ÷ 0.20 = 100</p>
+<p><strong>Required Final Exam Score = 100%</strong></p>
+<p>You need 100% on your final exam to finish the semester with a 92% grade.</p>
+<p>Whether 92% earns an A depends on your school&#x27;s grading scale.</p>
+<h3 id="can-you-still-reach-your-target-semester-grade">Can You Still Reach Your Target Semester Grade?</h3>
+<p>You can estimate your maximum possible semester grade by assuming you earn 100% on all remaining coursework.</p>
+<p><strong>Maximum Possible Grade = Earned Weighted Contribution + Remaining Weight</strong></p>
+<p>For example, suppose:</p>
+<ul><li>Earned weighted contribution: 72</li><li>Remaining course weight: 20%</li></ul>
+<p>Maximum Possible Grade = 72 + 20</p>
+<p><strong>Maximum Possible Semester Grade = 92%</strong></p>
+<p>This means a 92% is the highest possible result under these assumptions.</p>
+<p>If your target grade is higher than your maximum possible grade, that target is no longer mathematically achievable through the remaining coursework alone, assuming the grading weights and maximum score remain unchanged.</p>
+<p>If your required final exam score is above 100%, your target cannot be reached through that exam alone.</p>
+<h2 id="what-if-your-semester-grade-weights-dont-add-up-to-100">What If Your Semester Grade Weights Don&#x27;t Add Up to 100%?</h2>
+<p>Semester grade weights should generally total 100% when they represent all components of the complete course grade.</p>
+<p>For example:</p>
+<ul><li>Homework: 20%</li><li>Quizzes: 20%</li><li>Midterms: 30%</li><li>Final exam: 30%</li></ul>
+<p>Total weight = 100%.</p>
+<p>However, your completed coursework may represent only part of the semester grade if some assignments, exams, or categories are still pending.</p>
+<p>For example, if 80% of the course has been graded and the remaining final exam is worth 20%, the completed weights total 80%, not 100%.</p>
+<p>You should not treat the earned weighted contribution as your current average.</p>
+<p>Instead:</p>
+<p>Current Average = Earned Weighted Contribution ÷ Completed Weight</p>
+<p>If the completed work has earned 72 weighted points out of an available 80, the current average is:</p>
+<p>72 ÷ 80 × 100 = 90%.</p>
+<p>If the course uses normalized weights rather than fixed portions of the entire course, the calculation may also involve dividing the weighted sum by the sum of the included weights. Follow the specific grading method used by your instructor.</p>
+<h2 id="how-to-calculate-semester-gpa">How to Calculate Semester GPA</h2>
+<p>A semester grade is usually expressed as a percentage or letter grade for an individual course. Semester GPA represents your academic performance across all courses during one semester.</p>
+<p>To calculate semester GPA, convert each course grade into its corresponding grade points, multiply those points by the course credit hours, add the results, and divide by the total credit hours.</p>
+<p><strong>Semester GPA Formula:</strong></p>
+<p>Semester GPA = Total Quality Points ÷ Total Credit Hours</p>
+<p>Or:</p>
+<p>Semester GPA = Σ(Grade Points × Credit Hours) ÷ Σ(Credit Hours)</p>
+<h3 id="example-calculate-semester-gpa-using-course-credits">Example: Calculate Semester GPA Using Course Credits</h3>
+<p>Suppose you completed three courses:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Course</th><th scope="col">Grade Points</th><th scope="col">Credit Hours</th><th scope="col">Quality Points</th></tr></thead><tbody><tr><td>Mathematics</td><td>4.0</td><td>3</td><td>12.0</td></tr><tr><td>Biology</td><td>3.0</td><td>4</td><td>12.0</td></tr><tr><td>English</td><td>3.7</td><td>3</td><td>11.1</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>10</strong></td><td><strong>35.1</strong></td></tr></tbody></table></div>
+<p>Semester GPA = 35.1 ÷ 10</p>
+<p><strong>Semester GPA = 3.51</strong></p>
+<p>This example uses an illustrative 4.0-style grade-point system. Actual grade-point conversions vary by institution, and some colleges use different scales.</p>
+<p>You can also use our <a href="https://easygraderr.com/gpa-calculator/">GPA Calculator</a> to calculate semester GPA, cumulative GPA, and other GPA scenarios.</p>
+<h3 id="semester-gpa-vs-cumulative-gpa">Semester GPA vs. Cumulative GPA</h3>
+<p>Semester GPA measures your performance during one academic term. Cumulative GPA includes coursework from multiple semesters.</p>
+<p>For example, your fall semester GPA may be 3.40 and your spring semester GPA may be 3.70. Your cumulative GPA depends on the credit hours and grade points from both semesters, along with any previous coursework included in your institution&#x27;s calculation.</p>
+<p>Do not calculate semester GPA by simply averaging all course percentages. Convert grades using your institution&#x27;s official grade-point scale and account for course credit hours.</p>
+<h2 id="why-your-semester-grade-may-differ-from-canvas-or-blackboard">Why Your Semester Grade May Differ From Canvas or Blackboard</h2>
+<p>Sometimes, a manually calculated semester grade does not match the grade displayed in your learning management system (LMS), such as Canvas or Blackboard.</p>
+<p>This can happen because online gradebooks follow the assignment groups, category weights, grading rules, and instructor settings configured for the course.</p>
+<p>For example, Canvas allows instructors to weight assignment groups when calculating the final course grade. Blackboard also supports different overall-grade calculation methods and grading configurations.</p>
+<p>Common reasons for differences include:</p>
+<ul><li><strong>Ungraded assignments:</strong> Some gradebook configurations exclude ungraded work from the current grade, while others treat it differently.</li><li><strong>Assignment group weights:</strong> Homework, quizzes, tests, and projects may have separate category weights.</li><li><strong>Different assignment values:</strong> A 100-point test may affect a points-based grade differently from a 10-point quiz.</li><li><strong>Dropped assignments:</strong> An instructor may exclude the lowest quiz or assignment score.</li><li><strong>Extra credit:</strong> Additional points may change the grade without increasing the regular course weight.</li><li><strong>Rounding rules:</strong> Your displayed grade may be rounded differently from your manual calculation.</li><li><strong>Missing assignments:</strong> A missing assignment may count as zero depending on the course settings.</li></ul>
+<p>If your manually calculated result does not match the gradebook, check the syllabus and ask your instructor how the course calculates ungraded assignments, dropped scores, and weighted categories.</p>
+<p>Official guidance:</p>
+<ul><li><a href="https://community.instructure.com/en/instructure/kb/articles/660669-how-do-i-weight-the-final-course-grade-based-on-assignment-groups" target="_blank" rel="noopener noreferrer">Canvas: How to Weight the Final Course Grade Based on Assignment Groups</a></li><li><a href="https://help.anthology.com/blackboard/Instructor/en/grading/how-grades-are-calculated/grade-columns/overall-grade-column.html" target="_blank" rel="noopener noreferrer">Blackboard: How Grades Are Calculated</a></li><li><a href="https://infocanvas.upenn.edu/instructors/setting-up-the-gradebook/" target="_blank" rel="noopener noreferrer">University of Pennsylvania: Setting Up the Canvas Gradebook</a></li></ul>
+<h2 id="common-semester-grade-calculation-mistakes">Common Semester Grade Calculation Mistakes</h2>
+<p>Even a simple calculation can produce an incorrect result if you use the wrong weights or grading method.</p>
+<p>Avoid these common mistakes:</p>
+<p><strong>1. Averaging grades when they have different weights.</strong></p>
+<p>If your first quarter counts for 40% and your final exam counts for 20%, you cannot simply average their percentages. Multiply each grade by its assigned weight.</p>
+<p><strong>2. Forgetting to convert percentages into decimals.</strong></p>
+<p>Use 0.40 for 40%, not 40, when multiplying a grade by its weight.</p>
+<p><strong>3. Treating all assignments as equally weighted.</strong></p>
+<p>A small homework assignment and a major exam may not contribute equally to your course grade.</p>
+<p><strong>4. Confusing your current average with your final grade.</strong></p>
+<p>Your current average only reflects completed coursework. Your final semester grade includes all required grading components.</p>
+<p><strong>5. Counting a final exam twice.</strong></p>
+<p>If your final exam is already included in a category or quarter grade, do not add it again as a separate component unless your grading policy explicitly requires it.</p>
+<p><strong>6. Ignoring school-specific grading policies.</strong></p>
+<p>Different schools and colleges may use different quarter weights, exam weights, grading scales, and rounding rules.</p>
+<p><strong>7. Rounding too early.</strong></p>
+<p>Keep full precision during intermediate calculations and round only the final result according to your school&#x27;s policy.</p>
+<h2 id="frequently-asked-questions-about-semester-grades">Frequently Asked Questions About Semester Grades</h2>
+<details class="faq-item" id="1-how-do-you-calculate-semester-grades"><summary><h3>1. How do you calculate semester grades?</h3></summary><div class="body"><p>Multiply each grading component by its assigned decimal weight and add the weighted contributions. If all components count equally, add their grades and divide by the number of components.</p></div></details>
+<details class="faq-item" id="2-what-is-the-formula-for-calculating-semester-grades"><summary><h3>2. What is the formula for calculating semester grades?</h3></summary><div class="body"><p>The weighted semester grade formula is:</p>
+<p>Semester Grade = (Grade 1 × Weight 1) + (Grade 2 × Weight 2) + ... + (Grade n × Weight n).</p>
+<p>Use decimal weights, and make sure the weights represent the complete course grade.</p></div></details>
+<details class="faq-item" id="3-how-do-you-calculate-a-semester-average"><summary><h3>3. How do you calculate a semester average?</h3></summary><div class="body"><p>If all grades have equal weight, add the grades and divide by the number of grades. If they have different weights, calculate the weighted average by multiplying each grade by its assigned weight and adding the results.</p></div></details>
+<details class="faq-item" id="4-how-do-you-calculate-semester-grades-with-quarter-grades-and-a-final-exam"><summary><h3>4. How do you calculate semester grades with quarter grades and a final exam?</h3></summary><div class="body"><p>Multiply the first-quarter grade, second-quarter grade, and final exam score by their respective weights. Add the results to get the semester grade.</p>
+<p>For example, with 88%, 92%, and 85% using 40%, 40%, and 20% weights:</p>
+<p>(88 × 0.40) + (92 × 0.40) + (85 × 0.20) = <strong>89%</strong>.</p></div></details>
+<details class="faq-item" id="5-does-the-final-exam-count-toward-your-semester-grade"><summary><h3>5. Does the final exam count toward your semester grade?</h3></summary><div class="body"><p>It depends on your school&#x27;s grading policy. Some schools assign a separate percentage to the semester exam, while others calculate the semester grade entirely from coursework or use a different assessment structure.</p></div></details>
+<details class="faq-item" id="6-how-much-does-a-final-exam-affect-your-semester-grade"><summary><h3>6. How much does a final exam affect your semester grade?</h3></summary><div class="body"><p>The effect depends on the exam&#x27;s assigned weight. If your final exam is worth 20%, a 10-point increase in your exam score changes your overall semester grade by 2 percentage points, assuming the other grades remain unchanged.</p></div></details>
+<details class="faq-item" id="7-how-do-you-calculate-your-semester-grade-without-a-final-exam"><summary><h3>7. How do you calculate your semester grade without a final exam?</h3></summary><div class="body"><p>If the final exam has not been completed, divide your earned weighted contribution by the total weight of the graded coursework to calculate your current completed-work average.</p>
+<p>For example, 72 earned weighted points divided by 80% completed coursework gives a current average of 90%.</p></div></details>
+<details class="faq-item" id="8-can-you-calculate-a-semester-grade-if-the-weights-do-not-add-up-to-100"><summary><h3>8. Can you calculate a semester grade if the weights do not add up to 100%?</h3></summary><div class="body"><p>Yes, if you know which components are completed and which are remaining. Divide the earned weighted contribution by the completed weight to calculate the current average. Do not treat the incomplete weighted contribution as the final semester grade.</p></div></details>
+<details class="faq-item" id="9-is-semester-grade-the-same-as-semester-gpa"><summary><h3>9. Is semester grade the same as semester GPA?</h3></summary><div class="body"><p>No. A semester grade is generally the percentage or letter grade earned in one course. Semester GPA combines grade points across all courses taken during a semester and usually accounts for credit hours.</p></div></details>
+<details class="faq-item" id="10-how-do-you-calculate-the-grade-needed-on-a-final-exam"><summary><h3>10. How do you calculate the grade needed on a final exam?</h3></summary><div class="body"><p>Subtract your earned weighted contribution from your target grade, then divide the result by the final exam&#x27;s decimal weight.</p>
+<p>Required Final Exam Score = (Target Grade − Earned Weighted Contribution) ÷ Final Exam Weight.</p></div></details>
+<details class="faq-item" id="11-is-a-90-a-good-semester-grade"><summary><h3>11. Is a 90% a good semester grade?</h3></summary><div class="body"><p>A 90% is a strong percentage in many grading systems, but its letter-grade equivalent depends on your school&#x27;s grading scale. Some institutions assign an A at 90%, while others use different cutoffs.</p></div></details>
+<h2 id="conclusion">Conclusion</h2>
+<p>Calculating semester grades becomes easier when you understand the grading method used by your school or college. The key is to identify each grading component, check its assigned weight, and apply the correct formula.</p>
+<p>For equal-weighted grades, calculate a simple average. For courses with different grading weights, multiply each score by its decimal weight and add the contributions. If a final exam is still pending, calculate your current average separately and use the remaining exam weight to estimate your final result.</p>
+<p>Most importantly, remember that semester grading policies are not universal. Always use the weights and grading rules provided by your instructor or institution to get an accurate result.</p></div></div></main><footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+          <li><a href="/grading-scale-calculator/">Grading Scale Calculator</a></li>
+          <li><a href="/10-question-grading-scale/">10 Question Grading Scale</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Blog">
+        <h2>Blog</h2>
+        <ul>
+          <li><a href="/blog/how-to-calculate-semester-grades/">How to Calculate Semester Grades</a></li>
+          <li><a href="/blog/how-to-calculate-weighted-grades/">How to Calculate Weighted Grades</a></li>
+          <li><a href="/blog/letter-grade-scale/">Letter Grade Scale</a></li>
+          <li><a href="/blog/how-to-calculate-grades/">How to Calculate Grades</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

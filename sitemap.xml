@@ -66,6 +66,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://easygraderr.com/blog/how-to-calculate-semester-grades/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://easygraderr.com/privacy-policy/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
