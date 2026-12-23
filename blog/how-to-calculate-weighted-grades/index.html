@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://easygraderr.com/blog/how-to-calculate-weighted-grades/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta name="description" content="Learn how to calculate weighted grades with formulas and examples. Find weighted averages, category weights, and the score needed on your final exam.">
+<meta property="og:title" content="How to Calculate Weighted Grades: Formula &amp; Examples">
+<meta property="og:description" content="Learn how to calculate weighted grades with formulas and examples. Find weighted averages, category weights, and the score needed on your final exam.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Weighted Grades: Formula &amp; Examples">
+<meta name="twitter:description" content="Learn how to calculate weighted grades with formulas and examples. Find weighted averages, category weights, and the score needed on your final exam.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+
+<meta property="og:url" content="https://easygraderr.com/blog/how-to-calculate-weighted-grades/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>How to Calculate Weighted Grades: Formula &amp; Examples</title>
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+<style id="footer-consistency-fix">
+:root{color-scheme:light!important}
+footer{background:#F3F6F4!important;color:#475569!important;margin-top:64px!important;padding:36px 0 10px!important}
+footer .footer-grid{max-width:1120px!important;margin:0 auto!important;border-top:1px solid #D8E0DC!important;padding:28px 20px 0!important;display:grid!important;gap:24px!important;grid-template-columns:1fr!important;background:transparent!important}
+@media(min-width:760px){footer .footer-grid{grid-template-columns:1.3fr 1fr 1fr!important}}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr!important}}
+footer .footer-brand{color:#172033!important}
+footer p{color:#475569!important}
+footer .footer-grid h2{color:#172033!important;font-family:"Libre Franklin",Inter,system-ui,sans-serif!important;font-size:.95rem!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important}
+footer .footer-grid li a{color:#475569!important}
+footer .footer-grid li a:hover{color:#0F766E!important}
+footer a.email-link{color:#0F766E!important}
+footer .social-links{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+footer .social-links a{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #D8E0DC!important;border-radius:999px!important;background:#FFFFFF!important;color:#172033!important;text-decoration:none!important;font-weight:600!important}
+footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
+footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
+</style>
+<style id="gpa-article-headings-bold-v10">
+/* v10: bold article headings only; live College padding/layout unchanged */
+.article h2,.article h3,.article .toc h2{font-weight:750}
+</style>
+<style id="gc-article">
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px;scroll-margin-top:16px}
+.article h2,.article h3,.article .toc h2{font-weight:750}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{margin:0;padding-left:20px}
+.toc li{margin-bottom:4px}
+.article .table-scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem}
+.article th,.article td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--teal-soft)}
+@media(max-width:640px){.article{font-size:1rem;line-height:1.65}.article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}.article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}.toc{padding:14px 16px}.toc a{display:block;padding:7px 0;min-height:36px}}
+</style>
+<style id="blog-preview">
+.site-nav .blog-current{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:.92rem}
+@media(max-width:640px){.site-nav .blog-current{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
+            <a href="/gpa-calculator/" role="menuitem">GPA Calculator</a>
+            <a href="/grade-curve-calculator/" role="menuitem">Grade Curve Calculator</a>
+            <a href="/grading-scale-calculator/" role="menuitem">Grading Scale Calculator</a>
+            <a href="/10-question-grading-scale/" role="menuitem">10 Question Grading Scale</a>
+          </div>
+        </div>
+        <a href="/blog/" class="active" aria-current="page">Blog</a>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+
+<main class="wrap page-view"><div class="page"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>How to Calculate Weighted Grades</span></nav><div class="page-head"><h1>How to Calculate Weighted Grades: Step by Step Guide</h1><div class="article"><p>Calculating weighted grades helps you understand how much each assignment, quiz, project, or exam contributes to your overall course grade. Unlike a simple average, a weighted grade gives different importance to different parts of your coursework.</p>
+<p>For example, your homework might count for 20% of your grade, quizzes for 20%, midterm exams for 25%, and your final exam for 35%. Since each category has a different weight, you cannot simply add your scores and divide by the number of assignments.</p>
+<p>To calculate a weighted grade, multiply each grade by its assigned weight (as a decimal), then add the weighted results together. When all course components are included and their weights total 100%, the result is your final weighted course grade.</p>
+<p>In this guide, you&#x27;ll learn how to calculate weighted grades step by step, use the weighted grade formula, calculate weighted assignment categories, find your current grade, and determine what score you need on your final exam.</p></div></div><div class="article"><nav class="toc" aria-label="Table of contents"><h2>Table of Contents</h2><ul><li><a href="#what-is-a-weighted-grade">What Is a Weighted Grade?</a></li><li><a href="#weighted-grade-formula">Weighted Grade Formula</a></li><li><a href="#how-to-calculate-weighted-average-grade">How to Calculate Weighted Average Grade</a></li><li><a href="#how-to-calculate-weighted-assignment-categories">How to Calculate Weighted Assignment Categories</a></li><li><a href="#how-to-calculate-your-current-weighted-grade">How to Calculate Your Current Weighted Grade</a></li><li><a href="#how-to-calculate-your-final-weighted-course-grade">How to Calculate Your Final Weighted Course Grade</a></li><li><a href="#how-to-calculate-the-grade-you-need-on-your-final-exam">How to Calculate the Grade You Need on Your Final Exam</a></li><li><a href="#what-happens-when-grade-weights-don-t-add-up-to-100">What Happens When Grade Weights Don&#x27;t Add Up to 100%?</a></li><li><a href="#why-your-weighted-grade-may-differ-in-canvas-or-blackboard">Why Your Weighted Grade May Differ in Canvas or Blackboard</a></li><li><a href="#weighted-vs-unweighted-grades">Weighted vs. Unweighted Grades</a></li><li><a href="#common-weighted-grade-calculation-mistakes">Common Weighted Grade Calculation Mistakes</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li></ul></nav>
+<h2 id="what-is-a-weighted-grade">What Is a Weighted Grade?</h2>
+<p>A weighted grade is a grade calculated by giving different assignments or grading categories different levels of importance.</p>
+<p>Each assignment or category has a percentage called its <em>weight</em>. This weight determines how much that part of your coursework contributes to your overall grade.</p>
+<p>For example, your instructor might use this grading structure:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Grading Category</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>Homework</td><td>20%</td></tr><tr><td>Quizzes</td><td>20%</td></tr><tr><td>Midterm Exam</td><td>25%</td></tr><tr><td>Final Exam</td><td>35%</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>In this example, the final exam has the greatest impact because it accounts for 35% of your course grade. Homework and quizzes each contribute 20%.</p>
+<p>This means a low final exam score can affect your overall grade more than a similar score on a smaller homework assignment.</p>
+<p><strong>The key difference:</strong> A simple average treats every included score equally. A weighted average considers how important each score is according to its assigned weight.</p>
+<h2 id="weighted-grade-formula">Weighted Grade Formula</h2>
+<p>The weighted grade formula is:</p>
+<p><strong>Weighted Grade = Σ (Grade × Weight)</strong></p>
+<p>In a more straightforward format:</p>
+<p><strong>Weighted Grade = (Grade 1 × Weight 1) + (Grade 2 × Weight 2) + ...</strong></p>
+<p>Before multiplying, convert each percentage weight into a decimal.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Percentage Weight</th><th scope="col">Decimal Weight</th></tr></thead><tbody><tr><td>5%</td><td>0.05</td></tr><tr><td>10%</td><td>0.10</td></tr><tr><td>15%</td><td>0.15</td></tr><tr><td>20%</td><td>0.20</td></tr><tr><td>25%</td><td>0.25</td></tr><tr><td>30%</td><td>0.30</td></tr><tr><td>40%</td><td>0.40</td></tr><tr><td>50%</td><td>0.50</td></tr></tbody></table></div>
+<p>For a complete course grade, the weights should add up to 100%, or 1.00 in decimal form.</p>
+<h3 id="how-to-multiply-grades-by-weights">How to Multiply Grades by Weights</h3>
+<p>To multiply grades by weights correctly, follow these steps:</p>
+<ol><li>Identify each assignment or category grade.</li><li>Find the percentage weight assigned to each one.</li><li>Convert every weight into a decimal.</li><li>Multiply each grade by its corresponding decimal weight.</li><li>Add all the weighted results together.</li></ol>
+<p>For example, suppose you receive 85% on an assignment worth 20% of your final grade.</p>
+<p>Convert 20% into 0.20:</p>
+<p>85 × 0.20 = 17</p>
+<p>That assignment contributes <strong>17 percentage points</strong> toward your final course grade.</p>
+<p>Repeat this calculation for the other graded components, then add their contributions.</p>
+<p><strong>Important:</strong> The formula assumes that the weights represent portions of the same overall grade. If you are calculating an average using weights that do not total 100%, you may need to divide by the sum of the included weights. The correct approach depends on whether you are calculating a complete course grade or an average across only some completed work.</p>
+<h2 id="how-to-calculate-weighted-average-grade">How to Calculate Weighted Average Grade</h2>
+<p>You can calculate a weighted average grade manually using a few simple steps. The easiest approach is to organize your grades and weights in a table before performing the calculation.</p>
+<p>Let&#x27;s use this example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Grade</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>Homework</td><td>90%</td><td>20%</td></tr><tr><td>Quizzes</td><td>80%</td><td>20%</td></tr><tr><td>Midterm Exam</td><td>85%</td><td>25%</td></tr><tr><td>Final Exam</td><td>90%</td><td>35%</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<h3 id="step-1-convert-the-weights-into-decimals">Step 1: Convert the Weights Into Decimals</h3>
+<ul><li>Homework: 20% = 0.20</li><li>Quizzes: 20% = 0.20</li><li>Midterm: 25% = 0.25</li><li>Final Exam: 35% = 0.35</li></ul>
+<h3 id="step-2-multiply-each-grade-by-its-weight">Step 2: Multiply Each Grade by Its Weight</h3>
+<ul><li>Homework: 90 × 0.20 = 18</li><li>Quizzes: 80 × 0.20 = 16</li><li>Midterm: 85 × 0.25 = 21.25</li><li>Final Exam: 90 × 0.35 = 31.5</li></ul>
+<h3 id="step-3-add-the-weighted-results">Step 3: Add the Weighted Results</h3>
+<p>18 + 16 + 21.25 + 31.5 = 86.75</p>
+<p><strong>Final weighted grade: 86.75%</strong></p>
+<p>Your overall course grade is <strong>86.75%</strong>, based on the example&#x27;s grading weights.</p>
+<h3 id="weighted-grade-example-with-different-scores">Weighted Grade Example With Different Scores</h3>
+<p>Consider another student with these grades:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Grade</th><th scope="col">Weight</th><th scope="col">Weighted Contribution</th></tr></thead><tbody><tr><td>Homework</td><td>95%</td><td>15%</td><td>14.25</td></tr><tr><td>Quizzes</td><td>85%</td><td>15%</td><td>12.75</td></tr><tr><td>Midterm</td><td>78%</td><td>30%</td><td>23.40</td></tr><tr><td>Final Exam</td><td>88%</td><td>40%</td><td>35.20</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100%</strong></td><td><strong>85.60%</strong></td></tr></tbody></table></div>
+<p>The calculation is:</p>
+<p>(95 × 0.15) + (85 × 0.15) + (78 × 0.30) + (88 × 0.40)</p>
+<p>= 14.25 + 12.75 + 23.40 + 35.20</p>
+<p>= <strong>85.60%</strong></p>
+<p>The student&#x27;s final weighted grade is <strong>85.60%</strong>.</p>
+<p>Notice that the student scored 95% on homework, but the final exam has a greater effect because it carries a higher weight. This is why a high score on a small assignment cannot always compensate for a low score on a heavily weighted exam.</p>
+<h2 id="how-to-calculate-weighted-assignment-categories">How to Calculate Weighted Assignment Categories</h2>
+<p>Many schools and colleges organize coursework into categories instead of assigning a separate weight to every individual assignment.</p>
+<p>For example, a course might have homework, quizzes, exams, and projects. Each category has its own overall weight, while individual assignments contribute to the category average.</p>
+<p>There are two common ways to calculate grades within a category:</p>
+<ul><li>Equal-weighted assignments</li><li>Points-based assignments</li></ul>
+<p>Understanding which method your instructor uses is essential because the two methods can produce different category averages.</p>
+<h3 id="method-1-equal-weighted-assignments">Method 1: Equal-Weighted Assignments</h3>
+<p>When every assignment within a category has equal importance, add the assignment scores and divide by the number of assignments.</p>
+<p>For example, suppose your homework scores are:</p>
+<ul><li>Assignment 1: 90%</li><li>Assignment 2: 80%</li><li>Assignment 3: 100%</li></ul>
+<p>Calculate the average:</p>
+<p>(90 + 80 + 100) ÷ 3 = 90%</p>
+<p>Your homework category average is <strong>90%</strong>.</p>
+<p>If homework is worth 20% of your course grade:</p>
+<p>90 × 0.20 = 18</p>
+<p>Your homework contributes <strong>18 percentage points</strong> toward your overall grade.</p>
+<h3 id="method-2-points-based-assignments">Method 2: Points-Based Assignments</h3>
+<p>Some instructors calculate category grades using total points earned divided by total points possible. In this system, assignments with more available points have a greater impact.</p>
+<p>For example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Points Earned</th><th scope="col">Points Possible</th></tr></thead><tbody><tr><td>Assignment 1</td><td>9</td><td>10</td></tr><tr><td>Assignment 2</td><td>18</td><td>20</td></tr><tr><td>Assignment 3</td><td>45</td><td>50</td></tr><tr><td><strong>Total</strong></td><td><strong>72</strong></td><td><strong>80</strong></td></tr></tbody></table></div>
+<p>Calculate the category percentage:</p>
+<p>(72 ÷ 80) × 100 = 90%</p>
+<p>Your category average is <strong>90%</strong>.</p>
+<p>If this category is worth 25% of your course grade:</p>
+<p>90 × 0.25 = 22.5</p>
+<p>The category contributes <strong>22.5 percentage points</strong> toward your final grade.</p>
+<h3 id="why-equal-weighted-and-points-based-grades-can-be-different">Why Equal-Weighted and Points-Based Grades Can Be Different</h3>
+<p>Consider two assignments:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Score</th><th scope="col">Points Possible</th></tr></thead><tbody><tr><td>Assignment 1</td><td>100%</td><td>10</td></tr><tr><td>Assignment 2</td><td>60%</td><td>100</td></tr></tbody></table></div>
+<p>If both assignments are equally weighted:</p>
+<p>(100 + 60) ÷ 2 = 80%</p>
+<p>But if the instructor uses total points:</p>
+<p>(10 + 60) ÷ (10 + 100) × 100 = 63.64%</p>
+<p>The results are very different:</p>
+<ul><li>Equal-weighted average: 80%</li><li>Points-based average: 63.64%</li></ul>
+<p>The reason is that the second assignment is worth ten times as many points as the first.</p>
+<p><strong>Always check your syllabus or gradebook to determine whether assignments are equally weighted or calculated using total points.</strong></p>
+<h3 id="how-to-calculate-a-course-grade-with-weighted-categories">How to Calculate a Course Grade With Weighted Categories</h3>
+<p>Once you have calculated the average for each category, multiply each category average by its course weight and add the contributions.</p>
+<p>For example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Category Average</th><th scope="col">Course Weight</th><th scope="col">Contribution</th></tr></thead><tbody><tr><td>Homework</td><td>90%</td><td>20%</td><td>18</td></tr><tr><td>Quizzes</td><td>85%</td><td>20%</td><td>17</td></tr><tr><td>Exams</td><td>80%</td><td>40%</td><td>32</td></tr><tr><td>Projects</td><td>95%</td><td>20%</td><td>19</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100%</strong></td><td><strong>86%</strong></td></tr></tbody></table></div>
+<p>Calculation:</p>
+<p>(90 × 0.20) + (85 × 0.20) + (80 × 0.40) + (95 × 0.20)</p>
+<p>= 18 + 17 + 32 + 19</p>
+<p>= <strong>86%</strong></p>
+<p>Your final weighted course grade is <strong>86%</strong>.</p>
+<p>This method works when your instructor assigns a separate course weight to each category and the category weights total 100%.</p>
+<h2 id="how-to-calculate-your-current-weighted-grade">How to Calculate Your Current Weighted Grade</h2>
+<p>Your current weighted grade tells you how well you are performing based on the coursework that has been graded so far.</p>
+<p>However, there is an important difference between:</p>
+<ul><li>Your average across completed coursework.</li><li>The percentage points your completed work has contributed toward your final course grade.</li></ul>
+<p>Consider this example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Course Weight</th><th scope="col">Current Grade</th></tr></thead><tbody><tr><td>Homework</td><td>20%</td><td>90%</td></tr><tr><td>Quizzes</td><td>20%</td><td>80%</td></tr><tr><td>Midterm</td><td>30%</td><td>85%</td></tr><tr><td>Final Exam</td><td>30%</td><td>Not graded</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td></tr></tbody></table></div>
+<p>Only 70% of the course has been completed.</p>
+<h3 id="step-1-calculate-the-completed-weighted-contributions">Step 1: Calculate the Completed Weighted Contributions</h3>
+<ul><li>Homework: 90 × 0.20 = 18</li><li>Quizzes: 80 × 0.20 = 16</li><li>Midterm: 85 × 0.30 = 25.5</li></ul>
+<h3 id="step-2-add-the-contributions">Step 2: Add the Contributions</h3>
+<p>18 + 16 + 25.5 = 59.5</p>
+<p>You have earned 59.5 percentage points toward your final course grade so far.</p>
+<h3 id="step-3-divide-by-the-completed-weight">Step 3: Divide by the Completed Weight</h3>
+<p>59.5 ÷ 0.70 = 85%</p>
+<p>Your current average across completed coursework is <strong>85%</strong>.</p>
+<p>Your final course grade is not yet 85%, because the final exam still accounts for 30% of the course.</p>
+<p>This distinction is important when checking your grade in an online learning management system. A gradebook might display your completed-work average rather than the points you have earned toward the final course grade.</p>
+<h2 id="how-to-calculate-your-final-weighted-course-grade">How to Calculate Your Final Weighted Course Grade</h2>
+<p>To calculate your final weighted course grade, multiply each category&#x27;s average by its assigned weight and add all the contributions together.</p>
+<p>For example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Average</th><th scope="col">Weight</th><th scope="col">Contribution</th></tr></thead><tbody><tr><td>Homework</td><td>90%</td><td>20%</td><td>18</td></tr><tr><td>Quizzes</td><td>85%</td><td>20%</td><td>17</td></tr><tr><td>Midterm</td><td>80%</td><td>25%</td><td>20</td></tr><tr><td>Final Exam</td><td>90%</td><td>35%</td><td>31.5</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>100%</strong></td><td><strong>86.5%</strong></td></tr></tbody></table></div>
+<p>Calculation:</p>
+<p>(90 × 0.20) + (85 × 0.20) + (80 × 0.25) + (90 × 0.35)</p>
+<p>= 18 + 17 + 20 + 31.5</p>
+<p>= <strong>86.5%</strong></p>
+<p>The student&#x27;s final weighted course grade is <strong>86.5%</strong>.</p>
+<p>Once you have the final percentage, compare it with your instructor&#x27;s grading scale to determine your <a href="/blog/letter-grade-scale/">letter grade</a>.</p>
+<p>You can also use our <a href="/grading-scale-calculator/">Grading Scale Calculator</a> to compare your percentage with a selected grading scale.</p>
+<h2 id="how-to-calculate-the-grade-you-need-on-your-final-exam">How to Calculate the Grade You Need on Your Final Exam</h2>
+<p>One of the most useful applications of weighted grades is finding out what score you need on your final exam to reach a target course grade.</p>
+<p>You need three pieces of information:</p>
+<ul><li>Your current average across completed coursework.</li><li>The percentage weight of your final exam.</li><li>Your desired overall course grade.</li></ul>
+<p>Use this formula:</p>
+<p><strong>Required Final Exam Grade = [Target Grade − (Current Grade × Completed Weight)] ÷ Final Exam Weight</strong></p>
+<p>Convert the completed weight and final exam weight into decimals before calculating.</p>
+<h3 id="example-what-grade-do-you-need-on-a-final-worth-30">Example: What Grade Do You Need on a Final Worth 30%?</h3>
+<p>Suppose:</p>
+<ul><li>Your current average is 85%.</li><li>Your final exam is worth 30%.</li><li>You want an overall course grade of 90%.</li><li>Your completed coursework accounts for 70%.</li></ul>
+<p><strong>Step 1: Multiply your current grade by its completed weight</strong></p>
+<p>85 × 0.70 = 59.5</p>
+<p><strong>Step 2: Subtract this result from your target grade</strong></p>
+<p>90 − 59.5 = 30.5</p>
+<p><strong>Step 3: Divide by the final exam weight</strong></p>
+<p>30.5 ÷ 0.30 = 101.67%</p>
+<p>You would need approximately <strong>101.67% on your final exam</strong> to finish with a 90% overall course grade.</p>
+<p>If your exam is capped at 100% and no extra credit or grade adjustment is available, reaching that target is not mathematically possible.</p>
+<h3 id="what-is-the-highest-grade-you-can-still-earn">What Is the Highest Grade You Can Still Earn?</h3>
+<p>You can also calculate the maximum possible final grade if you score 100% on all remaining coursework.</p>
+<p>Use this formula:</p>
+<p><strong>Maximum Final Grade = Earned Weighted Contribution + Remaining Course Weight</strong></p>
+<p>For example, suppose:</p>
+<ul><li>Your completed coursework has contributed 59.5 percentage points.</li><li>Your remaining final exam is worth 30%.</li></ul>
+<p>If you earn 100% on the final exam:</p>
+<p>59.5 + (100 × 0.30) = 89.5%</p>
+<p>Your highest possible final course grade would be <strong>89.5%</strong>.</p>
+<p>This calculation helps you set realistic academic targets before your remaining assignments and exams.</p>
+<h2 id="what-happens-when-grade-weights-don-t-add-up-to-100">What Happens When Grade Weights Don&#x27;t Add Up to 100%?</h2>
+<p>Sometimes the weights in your calculation do not add up to 100%. This can happen when some assignments have not been graded or when you are calculating only the completed portion of a course.</p>
+<p>For example:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">Course Weight</th><th scope="col">Current Grade</th></tr></thead><tbody><tr><td>Homework</td><td>20%</td><td>90%</td></tr><tr><td>Quizzes</td><td>25%</td><td>80%</td></tr><tr><td>Midterm</td><td>25%</td><td>85%</td></tr><tr><td>Final Exam</td><td>30%</td><td>Not graded</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td></tr></tbody></table></div>
+<p>If the final exam has not happened yet, only 70% of the course is completed.</p>
+<p>The completed weighted contribution is:</p>
+<p>(90 × 0.20) + (80 × 0.25) + (85 × 0.25)</p>
+<p>= 18 + 20 + 21.25</p>
+<p>= 59.25</p>
+<p>Your current average across completed work is:</p>
+<p>59.25 ÷ 0.70 = <strong>84.64%</strong></p>
+<p>The 59.25 is your contribution toward the final course grade so far, while 84.64% is your average across completed coursework.</p>
+<p>These are two different numbers.</p>
+<h3 id="should-you-divide-by-the-total-weight">Should You Divide by the Total Weight?</h3>
+<p>It depends on what you are calculating.</p>
+<ul><li><strong>Complete course grade:</strong> If all course components are included and weights total 100%, add the weighted contributions without dividing again.</li><li><strong>Current completed-work average:</strong> If only some categories have been graded, divide their weighted contributions by the sum of their completed weights.</li><li><strong>Weighted average with arbitrary weights:</strong> If you are averaging scores using weights that do not represent portions of a 100% course grade, divide the sum of the weighted scores by the sum of the weights.</li></ul>
+<p>For example, if you have two scores of 80 and 90 with weights of 2 and 3:</p>
+<p>[(80 × 2) + (90 × 3)] ÷ (2 + 3)</p>
+<p>= 430 ÷ 5</p>
+<p>= 86</p>
+<p>This is a normalized weighted average.</p>
+<p><strong>Do not automatically treat missing weight as zero.</strong> An ungraded assignment may simply be excluded from the current calculation. A missing assignment recorded as a zero is different and can lower your grade.</p>
+<p>Always check your instructor&#x27;s grading policy and how your online gradebook handles ungraded work.</p>
+<h2 id="why-your-weighted-grade-may-differ-in-canvas-or-blackboard">Why Your Weighted Grade May Differ in Canvas or Blackboard</h2>
+<p>If your manually calculated grade does not match the grade shown in Canvas or Blackboard, the difference may come from how your instructor configured the course gradebook.</p>
+<p>Learning management systems can calculate grades using different methods, including weighted assignment categories, total points, equal weighting, and proportional weighting.</p>
+<h3 id="how-canvas-calculates-weighted-grades">How Canvas Calculates Weighted Grades</h3>
+<p>Canvas can calculate a course grade using assignment groups. For example, an instructor might create groups for homework, quizzes, and exams, then assign a percentage weight to each group.</p>
+<p>Within a weighted assignment group, Canvas calculates the group&#x27;s score using the points earned and points possible for its assignments. It then applies the group&#x27;s course weight to calculate the overall grade. <a href="https://community.instructure.com/en/instructure/kb/articles/660669-how-do-i-weight-the-final-course-grade-based-on-assignment-groups" target="_blank" rel="noopener">Read Canvas&#x27;s official assignment-group weighting guide</a>.</p>
+<p>Canvas can also display a current grade based only on graded assignments, depending on the course settings and the calculation option available to students. This means the displayed current grade may differ from a calculation that includes all course assignments. <a href="https://community.canvaslms.com/html/assets/Canvas_Basics_Guide.pdf#page=158" target="_blank" rel="noopener">See the Canvas Basics Guide</a>.</p>
+<h3 id="how-blackboard-calculates-weighted-grades">How Blackboard Calculates Weighted Grades</h3>
+<p>Blackboard allows instructors to create weighted grade calculations using course categories and individual grade items.</p>
+<p>Instructors can choose whether items within a category are weighted proportionally or equally:</p>
+<ul><li><strong>Proportionally:</strong> Assignments with more possible points have more influence within the category.</li><li><strong>Equally:</strong> Included assignment percentages are averaged so that each item has equal importance.</li></ul>
+<p>Blackboard also allows instructors to exclude certain items or apply rules such as dropping selected scores. <a href="https://help.anthology.com/blackboard/Instructor/en/grading/how-grades-are-calculated/grade-columns/overall-grade-column.html" target="_blank" rel="noopener">Read Blackboard&#x27;s official weighted-grade documentation</a>.</p>
+<h3 id="what-to-check-when-your-grade-does-not-match">What to Check When Your Grade Does Not Match</h3>
+<p>Before assuming your calculator or gradebook is wrong, check these details:</p>
+<ol><li><strong>Category weights:</strong> Do the percentages match the grading policy in your syllabus?</li><li><strong>Points-based grading:</strong> Does your instructor use total points instead of weighted categories?</li><li><strong>Equal or proportional weighting:</strong> Are assignments within a category treated equally or according to their point values?</li><li><strong>Ungraded assignments:</strong> Are unfinished assignments excluded from the current grade or included in another way?</li><li><strong>Dropped scores:</strong> Does the course automatically remove the lowest assignment or exam score?</li><li><strong>Extra credit:</strong> Are bonus assignments or extra-credit categories affecting the total?</li></ol>
+<p>For additional guidance, the <a href="https://infocanvas.upenn.edu/instructors/setting-up-the-gradebook/" target="_blank" rel="noopener">University of Pennsylvania&#x27;s Canvas gradebook documentation</a> explains how weighted assignment groups and points-based grading work.</p>
+<p><strong>Remember:</strong> Your instructor&#x27;s syllabus and actual gradebook settings determine your course calculation. A general weighted grade formula cannot account for every course-specific rule.</p>
+<h2 id="weighted-vs-unweighted-grades">Weighted vs. Unweighted Grades</h2>
+<p>Weighted and unweighted grades use different methods to calculate an average.</p>
+<p>An unweighted average gives every included score equal importance. A weighted average gives each score importance according to its assigned weight.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Feature</th><th scope="col">Unweighted Grade</th><th scope="col">Weighted Grade</th></tr></thead><tbody><tr><td>Importance of scores</td><td>Equal</td><td>Depends on assigned weights</td></tr><tr><td>Calculation</td><td>Add scores and divide by count</td><td>Multiply scores by weights and add</td></tr><tr><td>Assignment impact</td><td>Each score counts equally</td><td>Higher-weight scores have more impact</td></tr><tr><td>Common use</td><td>Equally weighted assignments</td><td>Courses with different assignment or category weights</td></tr></tbody></table></div>
+<h3 id="example-of-an-unweighted-average">Example of an Unweighted Average</h3>
+<p>Suppose you receive 80%, 90%, and 100% on three assignments.</p>
+<p>(80 + 90 + 100) ÷ 3 = 90%</p>
+<p>Your unweighted average is <strong>90%</strong>.</p>
+<h3 id="example-of-a-weighted-average">Example of a Weighted Average</h3>
+<p>Now suppose those same grades have different weights:</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Grade</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>80%</td><td>20%</td></tr><tr><td>90%</td><td>30%</td></tr><tr><td>100%</td><td>50%</td></tr><tr><td><strong>Total</strong></td><td><strong>100%</strong></td></tr></tbody></table></div>
+<p>Calculation:</p>
+<p>(80 × 0.20) + (90 × 0.30) + (100 × 0.50)</p>
+<p>= 16 + 27 + 50</p>
+<p>= <strong>93%</strong></p>
+<p>The weighted average is 93%, compared with the unweighted average of 90%.</p>
+<p>The difference occurs because the 100% score has the highest weight.</p>
+<h2 id="common-weighted-grade-calculation-mistakes">Common Weighted Grade Calculation Mistakes</h2>
+<p>Even a small mistake in the formula can produce an incorrect course grade. Watch out for these common errors.</p>
+<h3 id="1-forgetting-to-convert-percentages-into-decimals">1. Forgetting to Convert Percentages Into Decimals</h3>
+<p>A weight of 25% must be entered as 0.25 when multiplying by a grade.</p>
+<p>Using 25 instead of 0.25 will produce an incorrect result.</p>
+<h3 id="2-treating-every-assignment-as-equally-important">2. Treating Every Assignment as Equally Important</h3>
+<p>Not every assignment has the same impact on your final grade. A final exam worth 40% can affect your course grade much more than homework worth 5%.</p>
+<p>Always check the assigned weights.</p>
+<h3 id="3-confusing-category-averages-with-individual-assignment-weights">3. Confusing Category Averages With Individual Assignment Weights</h3>
+<p>Some courses give every assignment within a category equal importance. Others use points earned and points possible.</p>
+<p>Check your syllabus or gradebook before choosing a calculation method.</p>
+<h3 id="4-assuming-ungraded-work-is-worth-zero">4. Assuming Ungraded Work Is Worth Zero</h3>
+<p>An ungraded assignment is not necessarily a zero. Some gradebooks exclude ungraded work from the current average, while others may handle it differently.</p>
+<p>Check your course&#x27;s grading rules before calculating.</p>
+<h3 id="5-ignoring-the-remaining-course-weight">5. Ignoring the Remaining Course Weight</h3>
+<p>Your current average across completed work is not necessarily your final course grade.</p>
+<p>If 30% of the course remains, your final result can still change significantly.</p>
+<h3 id="6-using-the-wrong-grading-scale">6. Using the Wrong Grading Scale</h3>
+<p>A percentage does not always translate to the same letter grade at every school. Your instructor&#x27;s syllabus or institution&#x27;s grading policy should determine the correct letter grade.</p>
+<h3 id="7-rounding-too-early">7. Rounding Too Early</h3>
+<p>Rounding each assignment contribution before adding everything can create small calculation differences.</p>
+<p>Keep the full available precision during the calculation and round the final result according to your instructor&#x27;s policy.</p>
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="1-how-do-you-calculate-weighted-grades">1. How do you calculate weighted grades?</h3>
+<p>Multiply each grade by its corresponding weight in decimal form, then add the results together. For a complete final course grade, the weights should total 100%.</p>
+<h3 id="2-what-is-the-formula-for-weighted-grades">2. What is the formula for weighted grades?</h3>
+<p>The formula is:</p>
+<p>Weighted Grade = Σ (Grade × Weight)</p>
+<p>For example, a grade of 90% with a weight of 20% contributes 18 percentage points toward the overall course grade.</p>
+<h3 id="3-how-do-you-calculate-a-weighted-average-grade">3. How do you calculate a weighted average grade?</h3>
+<p>Convert each weight into a decimal, multiply each grade by its weight, and add the weighted contributions. If the weights do not total 100%, divide by their sum when calculating a normalized weighted average.</p>
+<h3 id="4-how-do-you-calculate-weighted-assignment-categories">4. How do you calculate weighted assignment categories?</h3>
+<p>First, calculate the average for each category using the method specified by your instructor. Then multiply each category average by its assigned course weight and add the contributions together.</p>
+<h3 id="5-how-do-you-calculate-your-current-grade-with-weights">5. How do you calculate your current grade with weights?</h3>
+<p>Multiply each completed category grade by its weight, add the contributions, and divide by the total completed weight. This gives your average across completed coursework when ungraded categories are excluded.</p>
+<h3 id="6-how-do-you-calculate-a-final-grade-with-weighted-categories">6. How do you calculate a final grade with weighted categories?</h3>
+<p>Multiply every category average by its assigned weight and add the results. Include all categories, including the final exam, once their grades are available and the weights total 100%.</p>
+<h3 id="7-what-happens-if-grade-weights-don-t-add-up-to-100">7. What happens if grade weights don&#x27;t add up to 100%?</h3>
+<p>The weights may represent only completed coursework, or some course components may be missing from your calculation. If you are calculating a current grade, divide the completed weighted contributions by the completed weight. Do not assume the missing portion is zero unless your course policy says so.</p>
+<h3 id="8-how-do-you-calculate-the-grade-you-need-on-your-final-exam">8. How do you calculate the grade you need on your final exam?</h3>
+<p>Use this formula:</p>
+<p>Required Final Exam Grade = [Target Grade − (Current Grade × Completed Weight)] ÷ Final Exam Weight</p>
+<p>This estimates the score required to reach your target, assuming your current average and remaining exam weight are accurate.</p>
+<h3 id="9-can-a-weighted-grade-be-lower-than-an-unweighted-average">9. Can a weighted grade be lower than an unweighted average?</h3>
+<p>Yes. If you receive lower scores on assignments with higher weights, your weighted average can be lower than your unweighted average. The opposite can also happen when your stronger scores carry more weight.</p>
+<h3 id="10-why-is-my-weighted-grade-different-from-the-grade-shown-in-canvas-or-blackboard">10. Why is my weighted grade different from the grade shown in Canvas or Blackboard?</h3>
+<p>Your learning management system may use grading rules that differ from your manual calculation. For example, it may use weighted assignment groups, total points, equal or proportional category calculations, dropped-score rules, or settings that exclude ungraded assignments.</p>
+<p>Check the syllabus and gradebook settings to confirm which assignments and weights are included.</p>
+<h3 id="11-do-weighted-grades-include-missing-assignments">11. Do weighted grades include missing assignments?</h3>
+<p>It depends on your instructor&#x27;s grading policy. An ungraded assignment may be excluded from the current average, while a missing assignment recorded as a zero can lower your grade. Check how your course handles missing and ungraded work.</p>
+<h3 id="12-can-i-calculate-weighted-grades-in-excel">12. Can I calculate weighted grades in Excel?</h3>
+<p>Yes. If your grades are in cells B2:B5 and their decimal weights are in C2:C5, you can use:</p>
+<p><code>=SUMPRODUCT(B2:B5,C2:C5)</code></p>
+<p>This works for a complete weighted grade when the weights total 1.00. For a normalized weighted average when the weights do not total 1.00, use:</p>
+<p><code>=SUMPRODUCT(B2:B5,C2:C5)/SUM(C2:C5)</code></p>
+<p>Make sure your grades and weights use consistent formats.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Learning how to calculate weighted grades makes it easier to understand your academic performance, evaluate assignment results, and plan for upcoming exams.</p>
+<p>The key is to identify the correct grading weights, convert percentages into decimals, multiply each grade by its weight, and add the weighted contributions together.</p>
+<p>If some coursework is still ungraded, distinguish your average across completed work from the contribution those assignments have made toward your final course grade. Also, check whether your instructor uses equal-weighted assignments, points-based grading, or weighted categories.</p>
+<p>Always follow the grading rules in your syllabus or course gradebook, because different instructors and institutions may handle assignments, missing work, and ungraded categories differently.</p>
+<p>For more help with your academic calculations, explore our <a href="/college-grade-calculator/">College Grade Calculator</a>, <a href="/gpa-calculator/">GPA Calculator</a>, and <a href="/grading-scale-calculator/">Grading Scale Calculator</a>.</p></div></div></main><footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+          <li><a href="/grading-scale-calculator/">Grading Scale Calculator</a></li>
+          <li><a href="/10-question-grading-scale/">10 Question Grading Scale</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Blog">
+        <h2>Blog</h2>
+        <ul>
+          <li><a href="/blog/how-to-calculate-weighted-grades/">How to Calculate Weighted Grades</a></li>
+          <li><a href="/blog/letter-grade-scale/">Letter Grade Scale</a></li>
+          <li><a href="/blog/how-to-calculate-grades/">How to Calculate Grades</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var button=document.querySelector('.tools-button');
+  var menu=document.getElementById('tools-dropdown');
+  if(!button||!menu)return;
+  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
+  function setOpen(open){
+    button.setAttribute('aria-expanded',open?'true':'false');
+    menu.hidden=!open;
+  }
+  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
+  button.addEventListener('click',function(){setOpen(!isOpen());});
+  button.addEventListener('keydown',function(event){
+    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+      event.preventDefault();setOpen(true);
+      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
+    }else if(event.key==='Escape'&&isOpen()){
+      event.preventDefault();setOpen(false);
+    }
+  });
+  menu.addEventListener('keydown',function(event){
+    var index=links.indexOf(document.activeElement);
+    if(event.key==='Escape'){
+      event.preventDefault();setOpen(false);button.focus();
+    }else if(event.key==='ArrowDown'){
+      event.preventDefault();links[(index+1)%links.length].focus();
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();links[(index-1+links.length)%links.length].focus();
+    }else if(event.key==='Home'){
+      event.preventDefault();links[0].focus();
+    }else if(event.key==='End'){
+      event.preventDefault();links[links.length-1].focus();
+    }else if(event.key==='Tab'){
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
+      setOpen(false);button.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
