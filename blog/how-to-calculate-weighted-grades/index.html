@@ -28,6 +28,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <title>How to Calculate Weighted Grades: Formula &amp; Examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
   --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
@@ -447,6 +450,40 @@ footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
 
 @media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
 
+</style>
+
+<style id="easygraderr-redesign-direction-a">
+/* Direction A: Calm Classroom. Presentation-only override; content and tool logic unchanged. */
+:root{color-scheme:light;--bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F3EFE5;--ink:#172033;--muted:#5B6472;--line:#E3DDCF;--teal:#0F766E;--teal-dark:#0B4F4A;--teal-soft:#E6F4F1;--amber:#D97706;--amber-soft:#FEF3C7;--red:#B42318;--red-soft:#FEF3F2;--green-soft:#E6F4F1;--radius:18px;--nav-h:68px}
+
+html{background:#FAF7F0}body{background:#FAF7F0!important;color:#172033;font-family:"Libre Franklin",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;padding-bottom:0}
+.wrap,.inner{max-width:1120px}.wrap{padding-left:20px;padding-right:20px}
+h1,h2{font-family:Lora,Georgia,"Times New Roman",serif;color:#172033;letter-spacing:-.018em}h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;font-weight:600}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.22;font-weight:600}h3{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:#172033;font-weight:650}
+a{color:#0F766E;text-underline-offset:3px}a:hover{color:#0B4F4A}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);border-bottom:1px solid #E3DDCF;box-shadow:0 1px 0 rgba(23,32,51,.03)}
+.site-header .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px;margin:0 auto}
+.brand,.footer-brand{color:#172033!important;text-decoration:none;font-weight:750;letter-spacing:-.02em}.logo-mark{background:#0F766E!important;color:#fff!important;border-radius:10px;box-shadow:none}
+.site-nav{display:flex;align-items:center;gap:8px;flex:none}.tools-menu{position:relative}.tools-button,.site-nav>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:#172033!important;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.tools-button:hover,.site-nav>a:hover,.tools-button.active,.site-nav>a.active{background:#E6F4F1;color:#0B4F4A!important}.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;max-width:calc(100vw - 24px);padding:8px;background:#fff;border:1px solid #E3DDCF;border-radius:14px;box-shadow:0 18px 42px rgba(23,32,51,.16)}
+.tools-dropdown a{display:flex;align-items:center;min-height:46px;padding:10px 12px;border-radius:9px;color:#172033;text-decoration:none;font-weight:600}.tools-dropdown a:hover,.tools-dropdown a.active{background:#E6F4F1;color:#0B4F4A}
+.hero,.page-head{padding-top:42px}.lede,.sec-head p,.muted{color:#5B6472}.badges{gap:8px}.badge,.pill{border-radius:8px!important;background:#fff;border:1px solid #E3DDCF;box-shadow:none;color:#3E4756}
+.card,.fg-card,.egavg-card,.info-card,.contact-grid>.card,.quick-links{background:#fff!important;border:1px solid #E3DDCF!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(23,32,51,.06)!important}
+.card{padding:24px}section{scroll-margin-top:88px}.article,.prose{max-width:760px}.article p,.prose p{margin-top:12px}.article h2,.prose h2{margin-top:38px}.article h3,.prose h3{margin-top:24px}
+label,.fg-control label,.egavg-lab{color:#172033;font-weight:650;text-align:left}
+input[type="number"],input[type="text"],input[type="email"],select,textarea,.egavg-in,.egavg-sel{min-height:52px;font-size:16px!important;border:1.5px solid #CFC7B4!important;border-radius:12px!important;background:#fff!important;color:#172033!important;padding:11px 13px;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(15,118,110,.35)!important;outline-offset:2px;border-color:#0F766E!important}
+.btn,.egavg-btn,.fg-row-btn{min-height:48px;border-radius:11px!important;border:1.5px solid #CFC7B4;background:#fff;color:#172033;font-weight:700;box-shadow:none}.btn.primary,.egavg-btn:not(.egavg-ghost){background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}.btn.primary:hover{background:#0B4F4A!important}
+.tabs,.fg-scale,.egavg-modes{background:#E6F4F1!important;border:1px solid #CFE5DF;border-radius:13px!important;padding:4px}.tab,.fg-scale-btn,.egavg-mode{min-height:48px;border-radius:10px!important;font-weight:700;color:#40505A}.tab[aria-selected="true"],.fg-scale-btn.fg-on,.fg-scale-btn.active,.egavg-mode.active,.egavg-mode[aria-selected="true"]{background:#fff!important;color:#0B4F4A!important;box-shadow:0 2px 8px rgba(23,32,51,.10)}
+.result,.fg-output,.egavg-result{background:#0B4F4A!important;color:#fff!important;border-radius:18px!important;border:0!important;box-shadow:none!important}.result .pct,.fg-output .fg-big,.egavg-big{font-variant-numeric:tabular-nums}.result .letter,.fg-output-letter,.egavg-badge{background:#D97706!important;color:#fff!important;border-radius:11px!important}
+.miss-box,.callout,.formula,.example-points,.example-line{background:#FFFBEB!important;border:1px solid #F1DFB8!important;border-radius:13px!important;color:#172033}
+.table-wrap,.chart-scroll,.egavg-tw{max-width:100%;overflow-x:auto;border:1px solid #E3DDCF;border-radius:14px;background:#fff}table{font-variant-numeric:tabular-nums}th{background:#E6F4F1!important;color:#0B4F4A!important}tbody tr:nth-child(even){background:#FAF7F0}th,td{border-color:#E3DDCF!important}
+details,.egavg-acc{border:1px solid #E3DDCF!important;border-radius:14px!important;background:#fff!important}summary{min-height:48px;cursor:pointer;font-weight:700;color:#172033}
+footer{background:#172033!important;color:#E8EAF0;margin-top:64px}footer h2{font-family:"Libre Franklin",Inter,system-ui,sans-serif;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:#F5C26B}footer a{color:#fff!important}footer p{color:#CBD2DE}.footer-grid{max-width:1120px;margin:0 auto;padding:42px 20px;display:grid;grid-template-columns:1.5fr 1fr .8fr .8fr .9fr;gap:28px}.footer-brand{color:#fff!important}.social-links a{border-radius:10px!important}
+.bottom-nav{display:none!important}
+@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}.site-header .inner{padding:7px 12px;gap:8px}.brand{font-size:1rem;gap:7px}.logo-mark{width:36px;height:36px}.tools-button,.site-nav>a{padding:8px 9px;font-size:.92rem}.hero,.page-head{padding-top:28px}.card{padding:18px}.footer-grid{grid-template-columns:1fr 1fr;padding:34px 18px}.footer-grid>div:first-child{grid-column:1/-1}body.redesign-home{padding-bottom:76px}body.redesign-home .bottom-nav{display:block!important;background:rgba(255,255,255,.98);border-top:1px solid #E3DDCF;box-shadow:0 -8px 24px rgba(23,32,51,.08)}body.redesign-home .bottom-nav a{color:#40505A;min-height:56px}body.redesign-home .bottom-nav a.active{color:#0B4F4A}}
+@media(max-width:430px){.brand span:last-child{font-size:.96rem}.site-nav{gap:2px}.tools-button,.site-nav>a{padding-left:7px;padding-right:7px;font-size:.88rem}.tools-dropdown{right:0;min-width:238px}h1{font-size:2rem}.result .stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:360px){.brand span:last-child{display:none}.tools-dropdown{right:0}}
+@media print{.site-header,.bottom-nav,footer,.no-print{display:none!important}body{background:#fff!important;padding:0}.card,.fg-card,.egavg-card{box-shadow:none!important;border-color:#bbb!important}.wrap{max-width:none;padding:0}h1,h2{color:#000}}
 </style>
 <style>
   * { box-sizing: border-box; }
