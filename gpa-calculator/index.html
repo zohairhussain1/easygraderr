@@ -598,6 +598,21 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 /* v10: bold article headings only; live College padding/layout unchanged */
 .article h2,.article h3,.article .toc h2{font-weight:750}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1125,40 +1140,54 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 </ol>
 <p>Checking these details can make your estimate much closer to your official academic record.</p>
 <h2 id="frequently-asked-questions-about-gpa">Frequently Asked Questions About GPA</h2>
-<h3 id="1-how-do-i-calculate-my-gpa">1. How do I calculate my GPA?</h3>
+<details class="faq-item" id="1-how-do-i-calculate-my-gpa"><summary><h3>1. How do I calculate my GPA?</h3></summary><div class="body">
 <p>Convert each course grade into grade points, multiply the grade points by the course&#x27;s credit hours, add all quality points, and divide by the total GPA-counted credit hours.</p>
 <p>GPA = Total Quality Points ÷ Total GPA-Counted Credits.</p>
-<h3 id="2-what-is-a-3-0-gpa">2. What is a 3.0 GPA?</h3>
+</div></details>
+<details class="faq-item" id="2-what-is-a-3-0-gpa"><summary><h3>2. What is a 3.0 GPA?</h3></summary><div class="body">
 <p>On a common 4.0 scale, a 3.0 GPA is approximately equivalent to a B average. However, exact letter-grade equivalents and percentage cutoffs depend on your college&#x27;s grading policy.</p>
-<h3 id="3-what-is-a-3-5-gpa">3. What is a 3.5 GPA?</h3>
+</div></details>
+<details class="faq-item" id="3-what-is-a-3-5-gpa"><summary><h3>3. What is a 3.5 GPA?</h3></summary><div class="body">
 <p>A 3.5 GPA is a strong result on a typical 4.0 scale. It generally falls between a B+ and A− average, depending on the grading system and course credits.</p>
-<h3 id="4-what-gpa-is-all-a-s">4. What GPA is all A&#x27;s?</h3>
+</div></details>
+<details class="faq-item" id="4-what-gpa-is-all-a-s"><summary><h3>4. What GPA is all A&#x27;s?</h3></summary><div class="body">
 <p>If all your GPA-counted courses receive an A worth 4.0 grade points, your GPA will be 4.0, regardless of the number of credits, provided the same scale applies to every course.</p>
-<h3 id="5-how-many-a-s-do-i-need-to-raise-my-gpa">5. How many A&#x27;s do I need to raise my GPA?</h3>
+</div></details>
+<details class="faq-item" id="5-how-many-a-s-do-i-need-to-raise-my-gpa"><summary><h3>5. How many A&#x27;s do I need to raise my GPA?</h3></summary><div class="body">
 <p>It depends on your current GPA, completed credits, remaining credits, and target GPA. Use the Target GPA Calculator to find the average you need across your remaining credits.</p>
-<h3 id="6-can-i-raise-my-gpa-from-2-5-to-3-0">6. Can I raise my GPA from 2.5 to 3.0?</h3>
+</div></details>
+<details class="faq-item" id="6-can-i-raise-my-gpa-from-2-5-to-3-0"><summary><h3>6. Can I raise my GPA from 2.5 to 3.0?</h3></summary><div class="body">
 <p>It may be possible, but it depends on how many GPA credits you have completed and how many remain. The more credits you have already completed, the more difficult a large GPA increase generally becomes.</p>
 <p>Enter your current GPA, completed credits, remaining credits, and target GPA to check the required average.</p>
-<h3 id="7-does-an-f-count-toward-gpa">7. Does an F count toward GPA?</h3>
+</div></details>
+<details class="faq-item" id="7-does-an-f-count-toward-gpa"><summary><h3>7. Does an F count toward GPA?</h3></summary><div class="body">
 <p>An F commonly contributes zero grade points but may still count as attempted GPA credits. The exact treatment depends on your college&#x27;s policy.</p>
 <p>Do not assume that an F and an excluded course are treated the same way.</p>
-<h3 id="8-does-withdrawing-from-a-class-affect-gpa">8. Does withdrawing from a class affect GPA?</h3>
+</div></details>
+<details class="faq-item" id="8-does-withdrawing-from-a-class-affect-gpa"><summary><h3>8. Does withdrawing from a class affect GPA?</h3></summary><div class="body">
 <p>A standard withdrawal (W) is often excluded from GPA calculations, but withdrawal-related grades and institutional policies can differ. Check your transcript and college catalog for the exact treatment.</p>
-<h3 id="9-does-repeating-a-course-replace-the-original-grade">9. Does repeating a course replace the original grade?</h3>
+</div></details>
+<details class="faq-item" id="9-does-repeating-a-course-replace-the-original-grade"><summary><h3>9. Does repeating a course replace the original grade?</h3></summary><div class="body">
 <p>Not always. Some colleges replace the original grade under certain conditions, while others count both attempts or apply specific limits. Check your college&#x27;s official repeat-course policy.</p>
-<h3 id="10-what-is-the-difference-between-semester-gpa-and-cumulative-gpa">10. What is the difference between semester GPA and cumulative GPA?</h3>
+</div></details>
+<details class="faq-item" id="10-what-is-the-difference-between-semester-gpa-and-cumulative-gpa"><summary><h3>10. What is the difference between semester GPA and cumulative GPA?</h3></summary><div class="body">
 <p>Semester GPA measures academic performance during one term. Cumulative GPA combines the GPA-counted coursework across multiple terms.</p>
 <p>Cumulative GPA must account for credit hours, so it is not always the simple average of semester GPAs.</p>
-<h3 id="11-can-my-cumulative-gpa-decrease-after-a-good-semester">11. Can my cumulative GPA decrease after a good semester?</h3>
+</div></details>
+<details class="faq-item" id="11-can-my-cumulative-gpa-decrease-after-a-good-semester"><summary><h3>11. Can my cumulative GPA decrease after a good semester?</h3></summary><div class="body">
 <p>Yes. If your new semester GPA is lower than your current cumulative GPA, your cumulative GPA may decrease. The size of the change depends on the number of credits involved.</p>
-<h3 id="12-can-i-have-a-gpa-higher-than-4-0">12. Can I have a GPA higher than 4.0?</h3>
+</div></details>
+<details class="faq-item" id="12-can-i-have-a-gpa-higher-than-4-0"><summary><h3>12. Can I have a GPA higher than 4.0?</h3></summary><div class="body">
 <p>Some colleges use scales that allow values above 4.0, such as 4.3 or 4.33 for an A+. Some high school systems also use weighted GPAs above 4.0.</p>
 <p>However, a GPA above 4.0 is not possible under a grading scale capped at 4.0. Always identify the scale before comparing GPA values.</p>
-<h3 id="13-how-many-decimal-places-should-i-use-for-gpa">13. How many decimal places should I use for GPA?</h3>
+</div></details>
+<details class="faq-item" id="13-how-many-decimal-places-should-i-use-for-gpa"><summary><h3>13. How many decimal places should I use for GPA?</h3></summary><div class="body">
 <p>Many colleges display GPA to two decimal places, but the official reporting format can vary. For accurate manual calculations, keep full precision during the calculation and round the final result according to your institution&#x27;s rules.</p>
-<h3 id="14-is-an-online-gpa-calculator-accurate">14. Is an online GPA calculator accurate?</h3>
+</div></details>
+<details class="faq-item" id="14-is-an-online-gpa-calculator-accurate"><summary><h3>14. Is an online GPA calculator accurate?</h3></summary><div class="body">
 <p>An online GPA calculator can provide an accurate mathematical estimate when you enter the correct grades, credit hours, and grading scale.</p>
 <p>However, it may not reproduce every institutional rule, such as special repeat policies, exclusions, or program-specific GPA calculations. Your official transcript and registrar remain the authority for your recorded GPA.</p>
+</div></details>
 <h2 id="final-thoughts">Final Thoughts</h2>
 <p>Understanding your GPA is easier when you know how grades, credit hours, and quality points work together. Whether you want to calculate your semester performance, update your cumulative GPA, plan a target, or estimate the effect of repeating a course, using the correct inputs makes a meaningful difference.</p>
 <p>The <strong>EasyGraderr GPA Calculator</strong> brings these four calculations together in one place. Select the mode that matches your goal, enter your academic information, and review the result.</p>

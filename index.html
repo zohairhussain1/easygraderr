@@ -445,6 +445,21 @@ footer .social-links a{display:inline-flex!important;align-items:center!importan
 footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
 footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head>
 <body data-page="home" class="redesign-home">
 <div class="wrap">
@@ -900,18 +915,18 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
     </div>
 
     <h2 id="faq">Frequently Asked Questions</h2>
-    <details><summary><h3>Can I Use Easy Grader on My Phone?</h3></summary><div class="body">Yes, you can open the Easy (EZ) Grader online calculator on a smartphone, tablet, or computer. You only need a compatible web browser and an internet connection.</div></details>
-    <details><summary><h3>Is Easy Grader Free to Use?</h3></summary><div class="body">Yes, Easy (EZ) Grader is completely free to use on our website. You can calculate test scores without paying any fees or creating an account.</div></details>
-    <details><summary><h3>Can Easy Grader Calculate Weighted Grades?</h3></summary><div class="body">The basic Easy (EZ) Grader calculates test percentages from the total number of questions and wrong answers. It does not calculate weighted grades unless this feature is available. For weighted scores, use our <a href="/weighted-grade-calculator/">weighted grade calculator</a>.</div></details>
-    <details><summary><h3>Can Easy Grader Calculate Scores with Decimal Percentages?</h3></summary><div class="body">Yes, the percentage result can include decimal places when the calculator supports decimal precision. For example, a test score can appear as 87.5% instead of a rounded whole number.</div></details>
-    <details><summary><h3>Does Easy Grader Save Student Results?</h3></summary><div class="body">No, it does not automatically save student results. Record the scores separately if you need them later.</div></details>
-    <details><summary><h3>Can I Use EZ Grader for True or False Tests?</h3></summary><div class="body">Yes, the calculator only needs the total number of questions and the number of wrong answers. It works for true or false, multiple-choice, and short-answer tests when all questions have equal marks.</div></details>
-    <details><summary><h3>What Is a Good Test Score?</h3></summary><div class="body">A good test score depends on your school’s grading scale and the difficulty of the exam. Many schools consider 70% or higher a passing score, but the exact passing mark can vary. You should check your school’s grading rules for the correct result.</div></details>
-    <details><summary><h3>Is 89.5% an A or a B+?</h3></summary><div class="body">On the standard US plus/minus scale, 89.5% is a B+. An A− starts at 90%. Some teachers round 89.5 up to 90 first; that’s why EasyGraderr grades from the exact percentage and tells you so. Your syllabus decides which rule your school uses.</div></details>
-    <details><summary><h3>What is 85% as a letter grade?</h3></summary><div class="body">US: B. UK A-Level: A. Canada (Ontario university): A. Australia: HD on the 85-scale, D on the 80-scale. Same percentage, different grades, so always check the scale, or pick it in the grader above.</div></details>
-    <details><summary><h3>How do I grade half points / partial credit?</h3></summary><div class="body">Use the + and − steppers next to “Wrong answers”. They move in halves, or press E to add a half wrong. A partly-right answer worth half a question is entered as 0.5 wrong, and the chart and percentage update instantly.</div></details>
-    <details><summary><h3>Can I use my school’s own grading scale?</h3></summary><div class="body">Yes. Choose “Custom cutoffs…” in the grade scale selector and enter the minimum percentage for A, B, C and D. The result and the full chart rebuild on your scale. It’s free here; other graders charge for custom tables.</div></details>
-    <details><summary><h3>What is a passing grade?</h3></summary><div class="body">It depends on the system: 60% (D−) in most US schools, 50% in Canada and Australia, and 40% at UK A-Level (an E).</div></details>
+    <details class="faq-item"><summary><h3>Can I Use Easy Grader on My Phone?</h3></summary><div class="body">Yes, you can open the Easy (EZ) Grader online calculator on a smartphone, tablet, or computer. You only need a compatible web browser and an internet connection.</div></details>
+    <details class="faq-item"><summary><h3>Is Easy Grader Free to Use?</h3></summary><div class="body">Yes, Easy (EZ) Grader is completely free to use on our website. You can calculate test scores without paying any fees or creating an account.</div></details>
+    <details class="faq-item"><summary><h3>Can Easy Grader Calculate Weighted Grades?</h3></summary><div class="body">The basic Easy (EZ) Grader calculates test percentages from the total number of questions and wrong answers. It does not calculate weighted grades unless this feature is available. For weighted scores, use our <a href="/weighted-grade-calculator/">weighted grade calculator</a>.</div></details>
+    <details class="faq-item"><summary><h3>Can Easy Grader Calculate Scores with Decimal Percentages?</h3></summary><div class="body">Yes, the percentage result can include decimal places when the calculator supports decimal precision. For example, a test score can appear as 87.5% instead of a rounded whole number.</div></details>
+    <details class="faq-item"><summary><h3>Does Easy Grader Save Student Results?</h3></summary><div class="body">No, it does not automatically save student results. Record the scores separately if you need them later.</div></details>
+    <details class="faq-item"><summary><h3>Can I Use EZ Grader for True or False Tests?</h3></summary><div class="body">Yes, the calculator only needs the total number of questions and the number of wrong answers. It works for true or false, multiple-choice, and short-answer tests when all questions have equal marks.</div></details>
+    <details class="faq-item"><summary><h3>What Is a Good Test Score?</h3></summary><div class="body">A good test score depends on your school’s grading scale and the difficulty of the exam. Many schools consider 70% or higher a passing score, but the exact passing mark can vary. You should check your school’s grading rules for the correct result.</div></details>
+    <details class="faq-item"><summary><h3>Is 89.5% an A or a B+?</h3></summary><div class="body">On the standard US plus/minus scale, 89.5% is a B+. An A− starts at 90%. Some teachers round 89.5 up to 90 first; that’s why EasyGraderr grades from the exact percentage and tells you so. Your syllabus decides which rule your school uses.</div></details>
+    <details class="faq-item"><summary><h3>What is 85% as a letter grade?</h3></summary><div class="body">US: B. UK A-Level: A. Canada (Ontario university): A. Australia: HD on the 85-scale, D on the 80-scale. Same percentage, different grades, so always check the scale, or pick it in the grader above.</div></details>
+    <details class="faq-item"><summary><h3>How do I grade half points / partial credit?</h3></summary><div class="body">Use the + and − steppers next to “Wrong answers”. They move in halves, or press E to add a half wrong. A partly-right answer worth half a question is entered as 0.5 wrong, and the chart and percentage update instantly.</div></details>
+    <details class="faq-item"><summary><h3>Can I use my school’s own grading scale?</h3></summary><div class="body">Yes. Choose “Custom cutoffs…” in the grade scale selector and enter the minimum percentage for A, B, C and D. The result and the full chart rebuild on your scale. It’s free here; other graders charge for custom tables.</div></details>
+    <details class="faq-item"><summary><h3>What is a passing grade?</h3></summary><div class="body">It depends on the system: 60% (D−) in most US schools, 50% in Canada and Australia, and 40% at UK A-Level (an E).</div></details>
 
     <h2 id="conclusion">Conclusion</h2>
     <p>The Easy Grader calculator helps you check test scores without spending time on manual calculations. Enter the total number of questions and wrong answers to find the percentage score in seconds. It works for quizzes, class tests, and exams with different question counts. Use the results to review student performance and assign grades according to your school’s grading scale.</p>

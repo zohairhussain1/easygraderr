@@ -623,6 +623,21 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 .article th{background:var(--teal-soft)}
 @media(max-width:640px){.article{font-size:1rem;line-height:1.65}.article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}.article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}.toc{padding:14px 16px}.toc a{display:block;padding:7px 0;min-height:36px}}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head><body>
 <div class="wrap">
   <header class="site-header">
@@ -1040,47 +1055,59 @@ reset();mode(true);
 <h3 id="7-assuming-all-classes-follow-a-normal-distribution">7. Assuming All Classes Follow a Normal Distribution</h3>
 <p>Not every set of student results forms a bell-shaped curve. Applying a z-score transformation does not make an arbitrary distribution normal.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="what-is-a-curved-grade">What Is a Curved Grade?</h3>
+<details class="faq-item" id="what-is-a-curved-grade"><summary><h3>What Is a Curved Grade?</h3></summary><div class="body">
 <p>A curved grade is a test or assignment score that has been adjusted or interpreted using a grading curve. The adjustment may use bonus points, scaling, class statistics, or relative performance.</p>
-<h3 id="how-do-i-calculate-a-curved-test-score">How Do I Calculate a Curved Test Score?</h3>
+</div></details>
+<details class="faq-item" id="how-do-i-calculate-a-curved-test-score"><summary><h3>How Do I Calculate a Curved Test Score?</h3></summary><div class="body">
 <p>First, identify the curve method your instructor uses. Then apply its formula to your original score.</p>
 <p>For example, if your score is 70% and your instructor adds 10 points:</p>
 <p>70 + 10 = 80%</p>
 <p>Your curved score is 80%.</p>
-<h3 id="how-does-a-grade-curve-calculator-work-2">How Does a Grade Curve Calculator Work?</h3>
+</div></details>
+<details class="faq-item" id="how-does-a-grade-curve-calculator-work-2"><summary><h3>How Does a Grade Curve Calculator Work?</h3></summary><div class="body">
 <p>A grade curve calculator applies a selected mathematical formula to your original score or class results. Depending on the method, it may use bonus points, a scaling factor, the highest class score, or statistical information such as the mean and standard deviation.</p>
-<h3 id="what-is-the-easiest-way-to-curve-grades">What Is the Easiest Way to Curve Grades?</h3>
+</div></details>
+<details class="faq-item" id="what-is-the-easiest-way-to-curve-grades"><summary><h3>What Is the Easiest Way to Curve Grades?</h3></summary><div class="body">
 <p>Adding a fixed number of points is one of the simplest methods because it requires only the original score and the bonus amount.</p>
 <p>However, the easiest method is not necessarily the most appropriate. The instructor should choose a method that matches the grading objective.</p>
-<h3 id="how-do-you-curve-a-test-when-the-highest-score-is-not-100">How Do You Curve a Test When the Highest Score Is Not 100?</h3>
+</div></details>
+<details class="faq-item" id="how-do-you-curve-a-test-when-the-highest-score-is-not-100"><summary><h3>How Do You Curve a Test When the Highest Score Is Not 100?</h3></summary><div class="body">
 <p>One approach is to scale every student&#x27;s result relative to the highest score.</p>
 <p>For example, if the highest score is 80 and a student receives 60:</p>
 <p>(60 ÷ 80) × 100 = 75%</p>
 <p>The student&#x27;s adjusted score becomes 75%.</p>
-<h3 id="what-is-a-square-root-curve">What Is a Square Root Curve?</h3>
+</div></details>
+<details class="faq-item" id="what-is-a-square-root-curve"><summary><h3>What Is a Square Root Curve?</h3></summary><div class="body">
 <p>A square root curve uses the square root of the original percentage multiplied by 10.</p>
 <p>For example:</p>
 <p>10 × √64 = 80%</p>
 <p>A score of 64% becomes 80%.</p>
-<h3 id="how-does-bell-curve-grading-work">How Does Bell Curve Grading Work?</h3>
+</div></details>
+<details class="faq-item" id="how-does-bell-curve-grading-work"><summary><h3>How Does Bell Curve Grading Work?</h3></summary><div class="body">
 <p>Bell curve grading uses students&#x27; relative performance and may use the class mean and standard deviation to establish adjusted scores or grade boundaries.</p>
 <p>A z-score measures how far a student&#x27;s result is from the class average in standard deviation units.</p>
-<h3 id="can-a-curve-lower-your-test-grade">Can a Curve Lower Your Test Grade?</h3>
+</div></details>
+<details class="faq-item" id="can-a-curve-lower-your-test-grade"><summary><h3>Can a Curve Lower Your Test Grade?</h3></summary><div class="body">
 <p>Yes. Some methods, including certain z-score transformations and scaling factors below 1, can lower a score.</p>
 <p>Other methods, such as adding positive bonus points, generally increase scores before any applicable cap.</p>
-<h3 id="does-grading-on-a-curve-help-everyone">Does Grading on a Curve Help Everyone?</h3>
+</div></details>
+<details class="faq-item" id="does-grading-on-a-curve-help-everyone"><summary><h3>Does Grading on a Curve Help Everyone?</h3></summary><div class="body">
 <p>No. It depends on the method.</p>
 <p>A flat-points curve can benefit everyone by adding the same number of points, while relative grading may benefit some students more than others. Some statistical adjustments can even reduce certain scores.</p>
-<h3 id="is-grading-on-a-curve-the-same-as-a-weighted-grade">Is Grading on a Curve the Same as a Weighted Grade?</h3>
+</div></details>
+<details class="faq-item" id="is-grading-on-a-curve-the-same-as-a-weighted-grade"><summary><h3>Is Grading on a Curve the Same as a Weighted Grade?</h3></summary><div class="body">
 <p>No.</p>
 <p>A curved grade adjusts or interprets a score using a selected method. A weighted grade combines different assignments, exams, or course components according to their assigned percentages.</p>
 <p>For example, a course may count exams as 40%, homework as 20%, and a final project as 40%. That is <a href="/weighted-grade-calculator/">weighted grading</a>, not necessarily grading on a curve.</p>
-<h3 id="what-is-a-good-class-average-for-a-curved-test">What Is a Good Class Average for a Curved Test?</h3>
+</div></details>
+<details class="faq-item" id="what-is-a-good-class-average-for-a-curved-test"><summary><h3>What Is a Good Class Average for a Curved Test?</h3></summary><div class="body">
 <p>There is no universal ideal class average.</p>
 <p>A class average of 70% may be reasonable for one assessment but unexpectedly low for another. Instructors should consider exam difficulty, learning objectives, previous assessment results, and the course&#x27;s grading standards.</p>
-<h3 id="do-all-professors-grade-on-a-curve">Do All Professors Grade on a Curve?</h3>
+</div></details>
+<details class="faq-item" id="do-all-professors-grade-on-a-curve"><summary><h3>Do All Professors Grade on a Curve?</h3></summary><div class="body">
 <p>No. Some professors use fixed percentage boundaries, while others use relative grading or adjust individual assessments when necessary.</p>
 <p>Always check the syllabus or ask your instructor how grades are calculated.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>A grade curve can change how test scores are interpreted, but the result depends on the method used. Flat points, highest-score scaling, linear scaling, square root curves, and bell curve transformations all work differently.</p>
 <p>The best approach is to understand the formula, use accurate class statistics when required, and compare the original and adjusted results before making conclusions.</p>

@@ -637,7 +637,22 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 .article table{width:100%;border-collapse:collapse}.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
 .article th{background:var(--teal-soft)}
 @media(max-width:640px){.wrap{padding:0 14px}.toc{padding:14px 16px}.article{font-size:1rem;line-height:1.65}}
-</style></head><body>
+</style><style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
+</head><body>
 <div class="wrap">
   <header class="site-header">
     <div class="inner">
@@ -971,29 +986,38 @@ update();
 <p>Always check your syllabus or ask your instructor if you are unsure which grading scale applies to your test.</p>
 <p>If you want to explore different percentage-to-letter-grade boundaries, use our <a href="/grading-scale-calculator/">Grading Scale Calculator</a>. You can also review the <a href="/blog/letter-grade-scale/">Letter Grade Scale chart</a> for more information about A–F grades.</p>
 <h2 id="frequently-asked-questions-about-the-10-question-grading-scale">Frequently Asked Questions About the 10 Question Grading Scale</h2>
-<h3 id="1-is-9-out-of-10-a-good-grade">1. Is 9 out of 10 a good grade?</h3>
+<details class="faq-item" id="1-is-9-out-of-10-a-good-grade"><summary><h3>1. Is 9 out of 10 a good grade?</h3></summary><div class="body">
 <p>Yes. 9 out of 10 equals 90%, which is an A on the example whole-letter scale and an A− on the example plus/minus scale.</p>
-<h3 id="2-is-8-out-of-10-a-passing-grade">2. Is 8 out of 10 a passing grade?</h3>
+</div></details>
+<details class="faq-item" id="2-is-8-out-of-10-a-passing-grade"><summary><h3>2. Is 8 out of 10 a passing grade?</h3></summary><div class="body">
 <p>On the example grading scales, 8 out of 10 equals 80%, which is a B on the whole-letter scale and a B− on the plus/minus scale. It meets both example passing thresholds.</p>
-<h3 id="3-is-7-out-of-10-a-c">3. Is 7 out of 10 a C?</h3>
+</div></details>
+<details class="faq-item" id="3-is-7-out-of-10-a-c"><summary><h3>3. Is 7 out of 10 a C?</h3></summary><div class="body">
 <p>Yes. 7 out of 10 equals 70%, which is a C on the example whole-letter scale and a C− on the example plus/minus scale.</p>
-<h3 id="4-is-6-out-of-10-passing">4. Is 6 out of 10 passing?</h3>
+</div></details>
+<details class="faq-item" id="4-is-6-out-of-10-passing"><summary><h3>4. Is 6 out of 10 passing?</h3></summary><div class="body">
 <p>If your school uses 60% as its minimum passing score, 6 out of 10 is passing. However, some courses require a higher percentage.</p>
-<h3 id="5-what-is-5-out-of-10-as-a-percentage">5. What is 5 out of 10 as a percentage?</h3>
+</div></details>
+<details class="faq-item" id="5-what-is-5-out-of-10-as-a-percentage"><summary><h3>5. What is 5 out of 10 as a percentage?</h3></summary><div class="body">
 <p>5 out of 10 equals 50%.</p>
 <p>Calculation: (5 ÷ 10) × 100 = 50%.</p>
 <p>On both example grading scales in this guide, 50% is an F.</p>
-<h3 id="6-how-many-questions-can-i-get-wrong-and-still-get-a-90">6. How many questions can I get wrong and still get a 90%?</h3>
+</div></details>
+<details class="faq-item" id="6-how-many-questions-can-i-get-wrong-and-still-get-a-90"><summary><h3>6. How many questions can I get wrong and still get a 90%?</h3></summary><div class="body">
 <p>You can miss one question out of 10 and still earn 90%, assuming all questions have equal value. You must answer at least nine questions correctly.</p>
-<h3 id="7-what-is-the-lowest-passing-score-on-a-10-question-test">7. What is the lowest passing score on a 10-question test?</h3>
+</div></details>
+<details class="faq-item" id="7-what-is-the-lowest-passing-score-on-a-10-question-test"><summary><h3>7. What is the lowest passing score on a 10-question test?</h3></summary><div class="body">
 <p>On the example grading scale with a 60% passing threshold, the lowest passing score is 6 correct answers out of 10. Your school&#x27;s actual passing threshold may be different.</p>
-<h3 id="8-can-i-calculate-my-grade-if-each-question-has-a-different-point-value">8. Can I calculate my grade if each question has a different point value?</h3>
+</div></details>
+<details class="faq-item" id="8-can-i-calculate-my-grade-if-each-question-has-a-different-point-value"><summary><h3>8. Can I calculate my grade if each question has a different point value?</h3></summary><div class="body">
 <p>Yes, but you should calculate using points earned rather than simply counting correct answers.</p>
 <p>Use this formula:</p>
 <p><strong>Grade Percentage = (Points Earned ÷ Total Possible Points) × 100</strong></p>
 <p>For example, earning 18 points out of 20 gives you 90%.</p>
-<h3 id="9-can-i-use-the-calculator-for-half-point-and-quarter-point-scores">9. Can I use the calculator for half-point and quarter-point scores?</h3>
+</div></details>
+<details class="faq-item" id="9-can-i-use-the-calculator-for-half-point-and-quarter-point-scores"><summary><h3>9. Can I use the calculator for half-point and quarter-point scores?</h3></summary><div class="body">
 <p>Yes. Enable partial credit in the calculator and select the appropriate scoring increment. You can then calculate decimal scores, such as 9.5 or 8.75 out of 10, when those increments are supported by your test&#x27;s scoring rules.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>A 10 question grading scale helps you quickly understand how your test answers translate into percentages and letter grades. When all questions have equal value, each correct answer is worth 10 percentage points, so even one missed question can noticeably change your score.</p>
 <p>Use the calculator and complete chart on this page to check your correct answers, wrong answers, percentage, and letter grade. If your test allows partial credit, you can also calculate decimal scores.</p>

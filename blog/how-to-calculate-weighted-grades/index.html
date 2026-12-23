@@ -629,6 +629,21 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 @media(max-width:640px){.site-nav .blog-current{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}}
 .article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head><body>
 <div class="wrap">
   <header class="site-header">
@@ -890,39 +905,51 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 <p>Rounding each assignment contribution before adding everything can create small calculation differences.</p>
 <p>Keep the full available precision during the calculation and round the final result according to your instructor&#x27;s policy.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3 id="1-how-do-you-calculate-weighted-grades">1. How do you calculate weighted grades?</h3>
+<details class="faq-item" id="1-how-do-you-calculate-weighted-grades"><summary><h3>1. How do you calculate weighted grades?</h3></summary><div class="body">
 <p>Multiply each grade by its corresponding weight in decimal form, then add the results together. For a complete final course grade, the weights should total 100%.</p>
-<h3 id="2-what-is-the-formula-for-weighted-grades">2. What is the formula for weighted grades?</h3>
+</div></details>
+<details class="faq-item" id="2-what-is-the-formula-for-weighted-grades"><summary><h3>2. What is the formula for weighted grades?</h3></summary><div class="body">
 <p>The formula is:</p>
 <p>Weighted Grade = Σ (Grade × Weight)</p>
 <p>For example, a grade of 90% with a weight of 20% contributes 18 percentage points toward the overall course grade.</p>
-<h3 id="3-how-do-you-calculate-a-weighted-average-grade">3. How do you calculate a weighted average grade?</h3>
+</div></details>
+<details class="faq-item" id="3-how-do-you-calculate-a-weighted-average-grade"><summary><h3>3. How do you calculate a weighted average grade?</h3></summary><div class="body">
 <p>Convert each weight into a decimal, multiply each grade by its weight, and add the weighted contributions. If the weights do not total 100%, divide by their sum when calculating a normalized weighted average.</p>
-<h3 id="4-how-do-you-calculate-weighted-assignment-categories">4. How do you calculate weighted assignment categories?</h3>
+</div></details>
+<details class="faq-item" id="4-how-do-you-calculate-weighted-assignment-categories"><summary><h3>4. How do you calculate weighted assignment categories?</h3></summary><div class="body">
 <p>First, calculate the average for each category using the method specified by your instructor. Then multiply each category average by its assigned course weight and add the contributions together.</p>
-<h3 id="5-how-do-you-calculate-your-current-grade-with-weights">5. How do you calculate your current grade with weights?</h3>
+</div></details>
+<details class="faq-item" id="5-how-do-you-calculate-your-current-grade-with-weights"><summary><h3>5. How do you calculate your current grade with weights?</h3></summary><div class="body">
 <p>Multiply each completed category grade by its weight, add the contributions, and divide by the total completed weight. This gives your average across completed coursework when ungraded categories are excluded.</p>
-<h3 id="6-how-do-you-calculate-a-final-grade-with-weighted-categories">6. How do you calculate a final grade with weighted categories?</h3>
+</div></details>
+<details class="faq-item" id="6-how-do-you-calculate-a-final-grade-with-weighted-categories"><summary><h3>6. How do you calculate a final grade with weighted categories?</h3></summary><div class="body">
 <p>Multiply every category average by its assigned weight and add the results. Include all categories, including the final exam, once their grades are available and the weights total 100%.</p>
-<h3 id="7-what-happens-if-grade-weights-don-t-add-up-to-100">7. What happens if grade weights don&#x27;t add up to 100%?</h3>
+</div></details>
+<details class="faq-item" id="7-what-happens-if-grade-weights-don-t-add-up-to-100"><summary><h3>7. What happens if grade weights don&#x27;t add up to 100%?</h3></summary><div class="body">
 <p>The weights may represent only completed coursework, or some course components may be missing from your calculation. If you are calculating a current grade, divide the completed weighted contributions by the completed weight. Do not assume the missing portion is zero unless your course policy says so.</p>
-<h3 id="8-how-do-you-calculate-the-grade-you-need-on-your-final-exam">8. How do you calculate the grade you need on your final exam?</h3>
+</div></details>
+<details class="faq-item" id="8-how-do-you-calculate-the-grade-you-need-on-your-final-exam"><summary><h3>8. How do you calculate the grade you need on your final exam?</h3></summary><div class="body">
 <p>Use this formula:</p>
 <p>Required Final Exam Grade = [Target Grade − (Current Grade × Completed Weight)] ÷ Final Exam Weight</p>
 <p>This estimates the score required to reach your target, assuming your current average and remaining exam weight are accurate.</p>
-<h3 id="9-can-a-weighted-grade-be-lower-than-an-unweighted-average">9. Can a weighted grade be lower than an unweighted average?</h3>
+</div></details>
+<details class="faq-item" id="9-can-a-weighted-grade-be-lower-than-an-unweighted-average"><summary><h3>9. Can a weighted grade be lower than an unweighted average?</h3></summary><div class="body">
 <p>Yes. If you receive lower scores on assignments with higher weights, your weighted average can be lower than your unweighted average. The opposite can also happen when your stronger scores carry more weight.</p>
-<h3 id="10-why-is-my-weighted-grade-different-from-the-grade-shown-in-canvas-or-blackboard">10. Why is my weighted grade different from the grade shown in Canvas or Blackboard?</h3>
+</div></details>
+<details class="faq-item" id="10-why-is-my-weighted-grade-different-from-the-grade-shown-in-canvas-or-blackboard"><summary><h3>10. Why is my weighted grade different from the grade shown in Canvas or Blackboard?</h3></summary><div class="body">
 <p>Your learning management system may use grading rules that differ from your manual calculation. For example, it may use weighted assignment groups, total points, equal or proportional category calculations, dropped-score rules, or settings that exclude ungraded assignments.</p>
 <p>Check the syllabus and gradebook settings to confirm which assignments and weights are included.</p>
-<h3 id="11-do-weighted-grades-include-missing-assignments">11. Do weighted grades include missing assignments?</h3>
+</div></details>
+<details class="faq-item" id="11-do-weighted-grades-include-missing-assignments"><summary><h3>11. Do weighted grades include missing assignments?</h3></summary><div class="body">
 <p>It depends on your instructor&#x27;s grading policy. An ungraded assignment may be excluded from the current average, while a missing assignment recorded as a zero can lower your grade. Check how your course handles missing and ungraded work.</p>
-<h3 id="12-can-i-calculate-weighted-grades-in-excel">12. Can I calculate weighted grades in Excel?</h3>
+</div></details>
+<details class="faq-item" id="12-can-i-calculate-weighted-grades-in-excel"><summary><h3>12. Can I calculate weighted grades in Excel?</h3></summary><div class="body">
 <p>Yes. If your grades are in cells B2:B5 and their decimal weights are in C2:C5, you can use:</p>
 <p><code>=SUMPRODUCT(B2:B5,C2:C5)</code></p>
 <p>This works for a complete weighted grade when the weights total 1.00. For a normalized weighted average when the weights do not total 1.00, use:</p>
 <p><code>=SUMPRODUCT(B2:B5,C2:C5)/SUM(C2:C5)</code></p>
 <p>Make sure your grades and weights use consistent formats.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>Learning how to calculate weighted grades makes it easier to understand your academic performance, evaluate assignment results, and plan for upcoming exams.</p>
 <p>The key is to identify the correct grading weights, convert percentages into decimals, multiply each grade by its weight, and add the weighted contributions together.</p>

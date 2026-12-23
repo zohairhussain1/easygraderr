@@ -469,6 +469,21 @@ footer .social-links a{display:inline-flex!important;align-items:center!importan
 footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
 footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head>
 <body data-page="weighted-grade" class="redesign-page">
 <div class="wrap"><header class="site-header">
@@ -794,44 +809,55 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 <p>That is why the calculator lets you choose a rounding method rather than assuming every school follows the same rule.</p>
 <p>Always use your course&#x27;s official grading policy when determining your final letter grade.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3>1. Does a blank score count as zero in a weighted grade calculator?</h3>
+<details class="faq-item"><summary><h3>1. Does a blank score count as zero in a weighted grade calculator?</h3></summary><div class="body">
 <p>No. A blank score represents work that has not been graded yet. Its weight is counted as pending and is excluded from your current weighted grade.</p>
 <p>A score of 0% is different. It represents a graded category where you earned zero, so it counts toward your current result.</p>
-<h3>2. What should I do if my category weights do not add up to 100%?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>2. What should I do if my category weights do not add up to 100%?</h3></summary><div class="body">
 <p>Check your course syllabus to make sure every category and weight has been entered correctly.</p>
 <p>If the total is above 100%, the calculator displays a normalization warning. If it is below 100%, it warns that some course weight may be missing.</p>
 <p>Do not assume the missing weight is distributed automatically. Confirm the correct grading structure first.</p>
-<h3>3. How do I know if I have already secured my target grade?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>3. How do I know if I have already secured my target grade?</h3></summary><div class="body">
 <p>Compare your target with your worst possible result.</p>
 <p>If your worst possible result is still at or above your target, you have already secured it under the entered course weights and scores.</p>
 <p>The calculator also shows when the required score on remaining work is 0% or below.</p>
-<h3>4. What if I need more than 100% on my remaining work?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>4. What if I need more than 100% on my remaining work?</h3></summary><div class="body">
 <p>If the required score is above 100%, your target cannot be reached through the remaining work alone under the current calculation.</p>
 <p>Check your best possible result. If your instructor offers extra credit, you can explore whether it changes your result.</p>
-<h3>5. Can I drop my lowest assignment score?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>5. Can I drop my lowest assignment score?</h3></summary><div class="body">
 <p>Yes. Open <strong>More options</strong>, select <strong>Assignments in a category</strong>, choose the relevant category, and enter your assignment scores.</p>
 <p>Then enter the number of lowest scores to drop. The calculator excludes those scores when calculating the category average.</p>
 <p>For example, dropping the lowest score from 80, 62, 95, and 88 leaves an average of 87.67%.</p>
 <p>Only use this option if your instructor&#x27;s grading policy allows dropped assignments.</p>
-<h3>6. Can I enter letter grades or scores such as 42/50?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>6. Can I enter letter grades or scores such as 42/50?</h3></summary><div class="body">
 <p>Yes. The calculator supports percentage scores, letter grades, and points-based scores.</p>
 <p>For example, B+ is treated as 88% assumed under the default scale, while 42/50 is converted to 84%.</p>
 <p>The assumed percentage is displayed so you can check the conversion.</p>
-<h3>7. Does the calculator round my final grade?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>7. Does the calculator round my final grade?</h3></summary><div class="body">
 <p>The default setting is no rounding for letter-grade decisions.</p>
 <p>You can choose nearest 0.1% or nearest whole percentage in <strong>More options</strong>. However, your instructor&#x27;s official rounding policy should always take priority.</p>
-<h3>8. Is a weighted grade the same as a simple average?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>8. Is a weighted grade the same as a simple average?</h3></summary><div class="body">
 <p>No. A simple average treats all entered scores equally, while a weighted grade considers how much each category contributes to the course.</p>
 <p>For example, a test worth 40% has more influence on your overall grade than homework worth 20%.</p>
 <p>Use a weighted grade calculation when your syllabus assigns different weights to course categories.</p>
-<h3>9. Can I use this calculator to calculate my GPA?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>9. Can I use this calculator to calculate my GPA?</h3></summary><div class="body">
 <p>No. This calculator is designed for course grades based on weighted categories, not GPA or weighted GPA.</p>
 <p>If you want to estimate your grade-point average, use our <a href="/gpa-calculator/">GPA Calculator</a>.</p>
-<h3>10. Is a weighted grade calculator the same as a final grade calculator?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>10. Is a weighted grade calculator the same as a final grade calculator?</h3></summary><div class="body">
 <p>Not exactly. A weighted grade calculator considers multiple course categories and their contributions to your overall grade.</p>
 <p>If you only want to find the score needed on a final exam to reach a target grade, use our <a href="https://easygraderr.com/final-grade-calculator/">Final Grade Calculator</a>.</p>
-<h3>11. Can I calculate my college grade using total points instead of category weights?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>11. Can I calculate my college grade using total points instead of category weights?</h3></summary><div class="body">
 <p>This calculator focuses on weighted categories. If your instructor calculates grades using total earned points divided by total possible points, use our <a href="https://easygraderr.com/college-grade-calculator/">College Grade Calculator</a> instead.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>Understanding your weighted grade helps you see how each part of your course affects your overall performance. Instead of guessing where you stand, you can calculate your current grade, check how much work is still pending, and find the score needed to reach your target.</p>
 <p>Use the Weighted Grade Calculator with the category weights from your syllabus, keep your scores updated, and explore different scenarios when planning for upcoming assignments or exams. For the most accurate estimate, always follow your instructor&#x27;s grading scale, extra credit rules, and rounding policy.</p></div>

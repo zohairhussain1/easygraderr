@@ -637,7 +637,22 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 .article table{width:100%;border-collapse:collapse}.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
 .article th{background:var(--teal-soft)}
 @media(max-width:640px){.wrap{padding:0 14px}.toc{padding:14px 16px}.article{font-size:1rem;line-height:1.65}}
-</style></head><body>
+</style><style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
+</head><body>
 <div class="wrap">
   <header class="site-header">
     <div class="inner">
@@ -1012,26 +1027,36 @@ load('ten');tab(0);
 <p>If your gradebook shows a different result from a general grading calculator, the difference may come from weighted assignments, ungraded work, dropped scores, rounding, or course-specific rules.</p>
 <p>Always compare your calculation with the grading method described in your syllabus.</p>
 <h2 id="frequently-asked-questions-about-grading-scales">Frequently Asked Questions About Grading Scales</h2>
-<h3 id="1-what-is-a-standard-grading-scale">1. What is a standard grading scale?</h3>
+<details class="faq-item" id="1-what-is-a-standard-grading-scale"><summary><h3>1. What is a standard grading scale?</h3></summary><div class="body">
 <p>A common illustrative whole-letter grading scale assigns A to 90–100%, B to 80–89%, C to 70–79%, D to 60–69%, and F to scores below 60%. However, schools and instructors can use different percentage boundaries.</p>
-<h3 id="2-what-is-a-10-point-grading-scale">2. What is a 10-point grading scale?</h3>
+</div></details>
+<details class="faq-item" id="2-what-is-a-10-point-grading-scale"><summary><h3>2. What is a 10-point grading scale?</h3></summary><div class="body">
 <p>A 10-point grading scale is an example of a system that uses percentage ranges separated by approximately ten points. A typical illustrative format is A for 90–100%, B for 80–89%, C for 70–79%, D for 60–69%, and F below 60%.</p>
-<h3 id="3-what-is-a-7-point-grading-scale">3. What is a 7-point grading scale?</h3>
+</div></details>
+<details class="faq-item" id="3-what-is-a-7-point-grading-scale"><summary><h3>3. What is a 7-point grading scale?</h3></summary><div class="body">
 <p>A 7-point grading scale can use narrower percentage ranges than a 10-point scale. The exact cutoffs depend on the school or instructor, so check the course syllabus before interpreting your result.</p>
-<h3 id="4-is-90-an-a-or-an-a">4. Is 90% an A or an A−?</h3>
+</div></details>
+<details class="faq-item" id="4-is-90-an-a-or-an-a"><summary><h3>4. Is 90% an A or an A−?</h3></summary><div class="body">
 <p>It depends on the grading policy. In some scales, 90% is an A. In a plus/minus system where A begins at 93%, 90% may be an A−.</p>
-<h3 id="5-is-60-a-passing-grade">5. Is 60% a passing grade?</h3>
+</div></details>
+<details class="faq-item" id="5-is-60-a-passing-grade"><summary><h3>5. Is 60% a passing grade?</h3></summary><div class="body">
 <p>A 60% score is considered passing under some grading policies, but not all. Some courses require a higher minimum grade, particularly for major requirements, prerequisites, or specific academic programs.</p>
-<h3 id="6-does-an-a-always-equal-a-4-0-gpa">6. Does an A always equal a 4.0 GPA?</h3>
+</div></details>
+<details class="faq-item" id="6-does-an-a-always-equal-a-4-0-gpa"><summary><h3>6. Does an A always equal a 4.0 GPA?</h3></summary><div class="body">
 <p>No. Many institutions assign 4.0 grade points to an A, but GPA policies differ. Some institutions use different values for A+, while others have different grading systems.</p>
-<h3 id="7-can-i-create-my-own-grading-scale">7. Can I create my own grading scale?</h3>
+</div></details>
+<details class="faq-item" id="7-can-i-create-my-own-grading-scale"><summary><h3>7. Can I create my own grading scale?</h3></summary><div class="body">
 <p>Yes. You can use the custom grading scale builder above to define letter-grade boundaries and optional GPA values. For an academic course, use the cutoffs approved by your instructor or institution.</p>
-<h3 id="8-how-do-i-convert-points-into-a-letter-grade">8. How do I convert points into a letter grade?</h3>
+</div></details>
+<details class="faq-item" id="8-how-do-i-convert-points-into-a-letter-grade"><summary><h3>8. How do I convert points into a letter grade?</h3></summary><div class="body">
 <p>First, divide the points earned by the total possible points and multiply by 100. Then compare the resulting percentage with your selected grading scale to find the corresponding letter grade.</p>
-<h3 id="9-can-a-grading-scale-include-a-and-f">9. Can a grading scale include A+ and F?</h3>
+</div></details>
+<details class="faq-item" id="9-can-a-grading-scale-include-a-and-f"><summary><h3>9. Can a grading scale include A+ and F?</h3></summary><div class="body">
 <p>Yes. Some grading systems include A+ as the highest grade and F as the failing grade. Other institutions do not award A+ or may use different failing-grade labels. Check the official grading policy for your course.</p>
-<h3 id="10-what-is-the-difference-between-a-grading-scale-and-a-gpa-scale">10. What is the difference between a grading scale and a GPA scale?</h3>
+</div></details>
+<details class="faq-item" id="10-what-is-the-difference-between-a-grading-scale-and-a-gpa-scale"><summary><h3>10. What is the difference between a grading scale and a GPA scale?</h3></summary><div class="body">
 <p>A grading scale converts a percentage or score into a letter grade. A GPA scale assigns numerical grade points to letter grades. GPA calculations may also account for course credit hours.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>A grading scale helps you understand how numerical scores translate into academic results. However, percentage cutoffs and GPA values are not identical across all schools and colleges.</p>
 <p>Use the grading scale calculator to check a percentage or points-based score, customize grade boundaries, and generate a chart that matches your requirements. For the most accurate academic result, always compare your selected scale with the grading policy in your course syllabus or institution&#x27;s official guidelines. For a short quiz, see the <a href="/10-question-grading-scale/">10 Question Grading Scale</a> chart.</p>

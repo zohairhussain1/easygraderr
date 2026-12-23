@@ -500,6 +500,21 @@ footer .social-links a{display:inline-flex!important;align-items:center!importan
 footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
 footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
 </style>
+<style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
 </head>
 <body data-page="home" class="redesign-page">
 <div class="wrap">
@@ -786,22 +801,30 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 <p>When you want to get a specific grade, your final exam may be stressful. But there&#x27;s still time to boost your score. Try these strategies to plan more effectively and focus on achieving your goals.</p>
 <ul><li>Complete assignments and projects before the deadline.</li><li>Revisit past quiz errors and work on challenging areas.</li><li>Seek explanations from the teacher for lessons that are difficult.</li><li>Use review sessions to address questions or concerns before the final exam.</li><li>Take sample tests timed.</li><li>Spend extra time on challenging subjects.</li><li>It is important to keep your current grade up to date in the final grade calculator so you can monitor your needed exam grade.</li><li>Use <a href="/">EZ Grader</a> to convert your test scores into percentages and understand your performance.</li></ul>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
-<h3>How Much Does the Final Exam Affect Your Grade?</h3>
+<details class="faq-item"><summary><h3>How Much Does the Final Exam Affect Your Grade?</h3></summary><div class="body">
 <p>It depends on the exam weight. A 50% final exam affects your grade more than a 20% exam.</p>
-<h3>What Score Do You Need on Your Final Exam?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>What Score Do You Need on Your Final Exam?</h3></summary><div class="body">
 <p>Your required score depends on your current grade, exam weight, and target grade. Enter these values into the calculator to get your result.</p>
-<h3>Can You Find the Score Needed to Pass?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>Can You Find the Score Needed to Pass?</h3></summary><div class="body">
 <p>Yes, enter your school&#x27;s passing grade as your target to find the exam score you need.</p>
-<h3>Can My Final Grade Change After the Exam?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>Can My Final Grade Change After the Exam?</h3></summary><div class="body">
 <p>Yes, your final course grade changes when your final exam score is added to your completed coursework. Your result depends on your exam performance and its assigned weight.</p>
-<h3>Does It Support Weighted Grades?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>Does It Support Weighted Grades?</h3></summary><div class="body">
 <p>Yes, it uses your current grade and final exam weight to calculate your required score.</p>
-<h3>What If My Required Score Exceeds 100%?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>What If My Required Score Exceeds 100%?</h3></summary><div class="body">
 <p>It means your target is not reachable through the final exam alone. Check your grades or ask about extra credit. You can also consider a lower target.</p>
-<h3>How Accurate Is the Calculator?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>How Accurate Is the Calculator?</h3></summary><div class="body">
 <p>It gives accurate results when you enter correct values and follow the weighted grading method.</p>
-<h3>How Is a Final Grade Different from GPA?</h3>
+</div></details>
+<details class="faq-item"><summary><h3>How Is a Final Grade Different from GPA?</h3></summary><div class="body">
 <p>A final grade represents your result in one course. GPA measures your performance across multiple courses. Both help you understand your academic progress.</p>
+</div></details>
 <h2 id="conclusion">Conclusion</h2>
 <p>Your final exam can make a big difference to your overall grade, but preparing without a clear target can feel stressful. A final grade calculator helps you understand the score you need before exam day. Enter your current grade, exam weight, and target grade to get your result. Use it to plan your studies, focus on important topics, and give your best effort to reach your academic goal.</p>
 </article>
