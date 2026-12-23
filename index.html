@@ -460,6 +460,60 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 @media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
 @media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
 </style>
+
+<style id="homepage-polish-preview">
+/* Homepage professional polish preview: Calm Classroom tokens only */
+.hero{padding-top:48px}
+.hero h1{max-width:900px}
+.hero .lede{font-size:1.08rem;line-height:1.7}
+.badges{margin-top:20px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-weight:600}
+.badge::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);font-size:.72rem;font-weight:800;flex:none}
+#grader{padding-top:28px}
+.card,.result,.table-wrap,.toc{box-shadow:0 12px 32px rgba(23,32,51,.07)}
+.btn{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.btn:hover{border-color:var(--teal);color:var(--teal-dark);transform:translateY(-1px)}
+.btn.primary:hover{color:#fff}
+.step-btn{transition:background .18s ease,border-color .18s ease}
+.step-btn:hover{background:var(--teal-soft);border-color:var(--teal)}
+.popular-tools{padding:42px 0 10px}
+.popular-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.popular-head h2{margin:0}
+.popular-head p{color:var(--muted);max-width:58ch;margin-top:8px}
+.popular-eyebrow{color:var(--teal-dark);font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+.trust-strip{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 20px;padding:14px 16px;background:var(--teal-soft);border:1px solid #CFE5DF;border-radius:14px;color:var(--teal-dark);font-size:.92rem;font-weight:650}
+.trust-strip span{display:inline-flex;align-items:center;gap:7px}
+.trust-strip span::before{content:"✓";font-weight:800}
+.popular-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.popular-card{display:flex;flex-direction:column;min-height:190px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px;color:var(--ink);text-decoration:none;box-shadow:0 8px 24px rgba(23,32,51,.05);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.popular-card:hover{transform:translateY(-3px);border-color:#B9D8D1;box-shadow:0 16px 34px rgba(23,32,51,.09);color:var(--ink)}
+.popular-card:focus-visible{outline:3px solid rgba(15,118,110,.35);outline-offset:3px}
+.popular-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--teal-soft);color:var(--teal-dark);font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:700;margin-bottom:16px}
+.popular-card:nth-child(3n+2) .popular-icon{background:var(--amber-soft);color:#92400E}
+.popular-card h3{font-size:1.04rem;line-height:1.35;margin:0 0 8px}
+.popular-card p{color:var(--muted);font-size:.92rem;line-height:1.55;flex:1}
+.popular-link{color:var(--teal);font-weight:750;font-size:.9rem;margin-top:16px}
+.popular-link::after{content:" →"}
+.sec-head h2{margin-bottom:8px}
+.article .toc{padding:20px 22px}
+@media(max-width:980px){.popular-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .hero{padding-top:30px}
+ .hero .lede{font-size:1rem}
+ .badges{gap:7px}.badge{font-size:.79rem;padding:6px 10px}
+ #grader{padding-top:20px}
+ .popular-tools{padding:32px 0 6px}
+ .popular-head{display:block;margin-bottom:16px}
+ .trust-strip{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;padding:14px;font-size:.86rem}
+ .popular-grid{grid-template-columns:1fr;gap:11px}
+ .popular-card{min-height:0;padding:17px}
+ .popular-icon{margin-bottom:12px}
+ .popular-link{margin-top:12px}
+}
+@media(max-width:380px){.trust-strip{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.btn,.popular-card,.step-btn{transition:none}.btn:hover,.popular-card:hover{transform:none}}
+</style>
 </head>
 <body data-page="home" class="redesign-home">
 <div class="wrap">
@@ -657,6 +711,30 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
     </div>
   </section>
 
+
+
+  <section class="popular-tools" id="popular-calculators" aria-labelledby="popular-calculators-heading">
+    <div class="popular-head">
+      <div>
+        <p class="popular-eyebrow">More free tools</p>
+        <h2 id="popular-calculators-heading">Popular Calculators</h2>
+        <p>Choose the calculator that matches your class, assignment or exam. Every tool is free and ready to use on your phone.</p>
+      </div>
+    </div>
+    <div class="trust-strip" aria-label="Why students and teachers use EasyGraderr">
+      <span>Free to use</span><span>No sign-up</span><span>Works on phone</span><span>Grades stay in your browser</span>
+    </div>
+    <div class="popular-grid">
+      <a class="popular-card" href="/final-grade-calculator/"><span class="popular-icon" aria-hidden="true">FG</span><h3>Final Grade Calculator</h3><p>Find the score you need on your final exam to reach your target grade.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/weighted-grade-calculator/"><span class="popular-icon" aria-hidden="true">%</span><h3>Weighted Grade Calculator</h3><p>Calculate grades from categories, weights and assignment scores.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/gpa-calculator/"><span class="popular-icon" aria-hidden="true">GPA</span><h3>GPA Calculator</h3><p>Work out semester, cumulative and target GPA from your courses.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/average-grade-calculator/"><span class="popular-icon" aria-hidden="true">AVG</span><h3>Average Grade Calculator</h3><p>Find the average of percentages, letter grades or points.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/college-grade-calculator/"><span class="popular-icon" aria-hidden="true">CG</span><h3>College Grade Calculator</h3><p>See your current college grade and what you need next.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/grade-curve-calculator/"><span class="popular-icon" aria-hidden="true">GC</span><h3>Grade Curve Calculator</h3><p>Curve individual or class scores with common grading methods.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/grading-scale-calculator/"><span class="popular-icon" aria-hidden="true">A+</span><h3>Grading Scale Calculator</h3><p>Build a clear grading scale for percentages and letter grades.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/10-question-grading-scale/"><span class="popular-icon" aria-hidden="true">10</span><h3>10 Question Grading Scale</h3><p>Check every score, percentage and letter grade for a 10-question quiz.</p><span class="popular-link">Open calculator</span></a>
+    </div>
+  </section>
 
 <section id="guide" class="article">
     <p>Do you spend too much time checking test papers and calculating student scores? Grading a full class can be tiring, especially when you have to count wrong answers and work out percentages for every student. A small calculation mistake can also affect the final result.</p>
