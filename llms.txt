@@ -1,0 +1,34 @@
+# EasyGraderr
+
+> EasyGraderr is a free grade calculator website for teachers and students. It provides easy grader tools, grading charts, grade calculators, and simple guides for calculating test, assignment, semester, weighted, college, and final exam grades.
+
+## Tools
+
+- [Easy Grader](https://easygraderr.com/): Calculate test grades, percentages, letter grades, and grading charts.
+- [Final Grade Calculator](https://easygraderr.com/final-grade-calculator/): Find the score needed on a final exam to reach a target grade.
+- [Average Grade Calculator](https://easygraderr.com/average-grade-calculator/): Calculate the average of grades using percentage, letter, or points mode.
+- [College Grade Calculator](https://easygraderr.com/college-grade-calculator/): Calculate a college course grade from weighted categories or total points.
+- [Weighted Grade Calculator](https://easygraderr.com/weighted-grade-calculator/): Calculate a weighted grade and the score needed on remaining work.
+- [GPA Calculator](https://easygraderr.com/gpa-calculator/): Calculate GPA from course grades and credits.
+- [Grade Curve Calculator](https://easygraderr.com/grade-curve-calculator/): Curve test scores and grades.
+- [Grading Scale Calculator](https://easygraderr.com/grading-scale-calculator/): Create and check grading scales.
+- [10 Question Grading Scale](https://easygraderr.com/10-question-grading-scale/): Grade chart for a 10-question test.
+- [Extra Credit Grade Calculator](https://easygraderr.com/extra-credit-grade-calculator/): Calculate a grade after extra credit points.
+- [Printable Grading Chart](https://easygraderr.com/printable-grading-chart/): Create printable custom grading charts for tests and classrooms.
+- [20 Question Grading Scale](https://easygraderr.com/20-question-grading-scale/): Grade chart for a 20-question test.
+
+## Blog
+
+- [Blog](https://easygraderr.com/blog/): Grade calculation guides for teachers and students.
+- [How to Calculate Grades](https://easygraderr.com/blog/how-to-calculate-grades/): A simple guide to calculating grades.
+- [Letter Grade Scale](https://easygraderr.com/blog/letter-grade-scale/): Letter grades, percentages, and grade points explained.
+- [How to Calculate Weighted Grades](https://easygraderr.com/blog/how-to-calculate-weighted-grades/): How weighted grades work with examples.
+- [How to Calculate Semester Grades](https://easygraderr.com/blog/how-to-calculate-semester-grades/): How to calculate a semester grade.
+- [How to Calculate Final Exam Grade](https://easygraderr.com/blog/how-to-calculate-final-exam-grade/): How to find the final exam grade needed.
+
+## Company
+
+- [About Us](https://easygraderr.com/about-us/): About EasyGraderr.
+- [Contact Us](https://easygraderr.com/contact-us/): Contact EasyGraderr.
+- [Privacy Policy](https://easygraderr.com/privacy-policy/): Privacy policy.
+- [Terms and Conditions](https://easygraderr.com/terms-and-conditions/): Terms and conditions.
