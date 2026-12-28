@@ -20,9 +20,9 @@
 <meta name="twitter:title" content="Easy Grader (EZ Grader) | Grade Calculator To Check Test Scores">
 <meta name="twitter:description" content="Use the free Easy Grader (EZ Grader) to check test scores. Enter total questions and wrong answers to calculate percentages and grade results easily online.">
 <meta name="twitter:image" content="https://easygraderr.com/og-image.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="https://easygraderr.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="https://easygraderr.com/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://easygraderr.com/apple-touch-icon.png">
 <title>Easy Grader (EZ Grader) | Grade Calculator To Check Test Scores</title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -514,6 +514,29 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 @media(max-width:380px){.trust-strip{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.btn,.popular-card,.step-btn{transition:none}.btn:hover,.popular-card:hover{transform:none}}
 </style>
+<style id="homepage-fixes-preview">
+.example-label{display:inline-flex;align-self:flex-start;background:#FEF3C7;color:#92400E;border:1px solid #F1DFB8;border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:750}
+.btn:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+.chart-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.chart-controls .btn-row{margin-top:0}
+.chart-scroll{max-height:320px}
+.chart-scroll.chart-expanded{max-height:none}
+.bulk-sample{display:inline-flex;background:#FEF3C7;color:#92400E;border:1px solid #F1DFB8;border-radius:999px;padding:5px 11px;font-size:.86rem;font-weight:750;margin:0 0 12px}
+.bulk-live-note{display:flex;align-items:center;min-height:52px;color:var(--teal-dark);font-weight:700}
+.popular-card-title{display:block;font-size:1.04rem;line-height:1.35;font-weight:650;color:var(--ink);margin:0 0 8px}
+.popular-note{color:var(--muted);font-size:.92rem;margin-top:14px}
+.sticky-result{display:none}
+@media(max-width:760px){.keyboard-hint{display:none!important}}
+@media(hover:none),(pointer:coarse){.keyboard-hint{display:none!important}}
+@media(max-width:640px){
+ .sticky-result{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:65;background:#0B4F4A;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px rgba(23,32,51,.22);align-items:center;justify-content:space-between;gap:12px;font-weight:750}
+ .sticky-result.show{display:flex}
+ .sticky-result .sticky-grade{background:#D97706;border-radius:9px;padding:3px 10px}
+ .chart-controls .btn{flex:1 1 42%}
+}
+@media print{.sticky-result,.example-label,.chart-controls{display:none!important}.chart-scroll{max-height:none!important;overflow:visible!important}}
+
+</style>
 </head>
 <body data-page="home" class="redesign-home">
 <div class="wrap">
@@ -547,6 +570,7 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 </div>
 
 <div class="wrap home-view">
+
   <header class="hero">
     <h1>Free Easy Grader: <span class="hl">EZ Grader</span> To Calculate Test Scores Online</h1>
     <p class="lede">Use the free Easy Grader (EZ Grader) to calculate test scores in seconds. Enter the total number of questions and the number of wrong answers to get the percentage and check student grades easily.</p>
@@ -636,6 +660,7 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 
         <div class="btn-row no-print">
           <button class="btn primary" id="btn-copy-result">Copy result</button>
+          <button class="btn" id="btn-print-result" type="button">Print / Save PDF</button>
           <button class="btn" id="btn-reset">Reset</button>
         </div>
         <p class="small muted keyboard-hint" style="margin-top:12px">Keyboard: <span class="mono">↑ ↓</span> adjust wrong answers · <span class="mono">Q</span> +1 question · <span class="mono">W</span> +1 wrong · <span class="mono">E</span> +½ wrong · <span class="mono">R</span> reset. Letter grade is taken from the exact percentage, before rounding.</p>
@@ -643,6 +668,7 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 
       <div>
         <div class="result" aria-live="polite">
+          <div class="example-label" id="example-label">Example — enter your numbers</div>
           <div class="big">
             <div>
               <div class="small" style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75">Your score</div>
@@ -662,23 +688,28 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
       </div>
     </div>
   </section>
+  <div class="sticky-result no-print" id="sticky-result" aria-live="polite"><span id="sticky-text">90.0%</span><span class="sticky-grade" id="sticky-grade">A−</span></div>
 
   <section id="chart-sec">
     <div class="sec-head">
       <h2 id="chart">Full grading chart</h2>
       <p id="chart-sub">Every possible score for a 20-question test on the US Plus/Minus scale. Your current row is highlighted.</p>
     </div>
-    <div class="table-wrap chart-scroll">
+    <div class="chart-controls no-print">
+      <div class="btn-row">
+        <button class="btn primary" id="btn-copy-chart">Copy chart</button>
+        <button class="btn" id="btn-csv">Download CSV</button>
+      </div>
+      <button class="btn" id="btn-half-points" type="button" aria-pressed="false">Show half points</button>
+      <button class="btn" id="btn-full-chart" type="button" aria-expanded="false">Show full chart</button>
+    </div>
+    <div class="table-wrap chart-scroll" id="chart-scroll">
       <table aria-label="Grading chart">
         <thead><tr><th class="num" id="th-wrong">Wrong</th><th class="num" id="th-correct">Correct</th><th class="num">Percentage</th><th>Grade</th><th class="num">Points</th></tr></thead>
         <tbody id="chart-body"></tbody>
       </table>
     </div>
-    <div class="btn-row no-print">
-      <button class="btn primary" id="btn-copy-chart">Copy chart</button>
-      <button class="btn" id="btn-csv">Download CSV</button>
-    </div>
-    <p class="small muted" style="margin-top:10px">Tip: use your browser's Print (Ctrl/Cmd + P) to print the chart. The print layout shows the chart only.</p>
+    <p class="small muted" style="margin-top:10px">Tip: use Print / Save PDF above to print the chart. The print layout shows the chart only.</p>
     <p class="small muted" style="margin-top:10px">Free printable charts are the feature other graders lock behind a $2.99 Pro plan. Here they are free for any test length and any scale.</p>
   </section>
 </div>
@@ -687,13 +718,14 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
   <section id="bulk">
     <div class="sec-head">
       <h2>Bulk Checker</h2>
-      <p>Check a whole set of papers at once. Enter one wrong count per line. No names needed. It uses the grade scale selected in the grader above, and gives you the average, median and grade distribution for the set.</p>
+      <p>Check a whole set of papers at once. Enter one wrong count per line. No names needed. It uses the grade scale selected in the grader above, and gives you the average, median and grade distribution for the set. Results update live as you type, and the total and grade scale stay in sync with the grader above.</p>
     </div>
     <div class="card tool">
       <div class="field-row stack-mobile">
         <div class="field"><label for="b-total">Total questions</label><input type="number" id="b-total" value="20" min="1" max="1000"></div>
-        <div class="field" style="display:flex;align-items:end"><button class="btn primary" id="b-run" style="width:100%">Check all grades</button></div>
+        <div class="field"><label>Results</label><div class="bulk-live-note">Updates live as you type</div></div>
       </div>
+      <div class="bulk-sample" id="bulk-sample">Sample — replace with your counts</div>
       <div class="field"><label for="b-list">Wrong counts (one per line)</label><textarea id="b-list" style="min-height:130px">1
 3
 0
@@ -737,7 +769,12 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
       <a class="popular-card" href="/grade-curve-calculator/"><span class="popular-icon" aria-hidden="true">GC</span><h3>Grade Curve Calculator</h3><p>Curve individual or class scores with common grading methods.</p><span class="popular-link">Open calculator</span></a>
       <a class="popular-card" href="/grading-scale-calculator/"><span class="popular-icon" aria-hidden="true">A+</span><h3>Grading Scale Calculator</h3><p>Build a clear grading scale for percentages and letter grades.</p><span class="popular-link">Open calculator</span></a>
       <a class="popular-card" href="/10-question-grading-scale/"><span class="popular-icon" aria-hidden="true">10</span><h3>10 Question Grading Scale</h3><p>Check every score, percentage and letter grade for a 10-question quiz.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/extra-credit-grade-calculator/"><span class="popular-icon" aria-hidden="true">EC</span><span class="popular-card-title">Extra Credit Grade Calculator</span><p>See how bonus points change a grade before and after extra credit.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/printable-grading-chart/"><span class="popular-icon" aria-hidden="true">PC</span><span class="popular-card-title">Printable Grading Chart</span><p>Create a custom grading chart you can print for your classroom.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/20-question-grading-scale/"><span class="popular-icon" aria-hidden="true">20</span><span class="popular-card-title">20 Question Grading Scale</span><p>Check every score, percentage and letter grade for a 20-question test.</p><span class="popular-link">Open calculator</span></a>
+      <a class="popular-card" href="/25-question-grading-scale/"><span class="popular-icon" aria-hidden="true">25</span><span class="popular-card-title">25 Question Grading Scale</span><p>Check every score, percentage and letter grade for a 25-question test.</p><span class="popular-link">Open calculator</span></a>
     </div>
+    <p class="popular-note">Easy Grader is this homepage. With it, these are all 13 live tools.</p>
   </section>
 
 <section id="guide" class="article">
@@ -1156,8 +1193,28 @@ function downloadCSV(filename, text){
 var mode = "q"; // "q" questions, "m" marks
 var lastResult = null; // {total, wrong, correct, pct, band, scale}
 var chartRows = []; // {wrong, correct, pct, band}
+var userEdited = false;
+var showHalfPoints = false;
+var chartExpanded = false;
+function markEdited(){ userEdited = true; var el=$("example-label"); if(el) el.style.display="none"; }
+function setActionState(valid){
+  ["btn-copy-result","btn-print-result","btn-copy-chart","btn-csv"].forEach(function(id){ var el=$(id); if(el) el.disabled=!valid; });
+}
+function updateSticky(text, grade){
+  var bar=$("sticky-result"); if(!bar) return;
+  $("sticky-text").textContent=text; $("sticky-grade").textContent=grade;
+}
 
 function setMode(m){
+  if (m !== mode){
+    if (m === "m"){
+      var qt=num("q-total",0), qw=num("q-wrong",0);
+      if (qt>0){ $("m-total").value=fmtNum(qt); $("m-obtained").value=fmtNum(Math.round((qt-qw)*100)/100); }
+    } else {
+      var mt=num("m-total",0), mo=num("m-obtained",0);
+      if (mt>0){ $("q-total").value=fmtNum(mt); $("q-wrong").value=fmtNum(Math.round((mt-mo)*100)/100); }
+    }
+  }
   mode = m;
   $("tab-q").setAttribute("aria-selected", m==="q" ? "true" : "false");
   $("tab-m").setAttribute("aria-selected", m==="m" ? "true" : "false");
@@ -1186,12 +1243,21 @@ function calcMain(){
 
   if (invalid){
     err.textContent = invalid; err.style.display = "block";
-    $("r-verdict").textContent = "";
+    $("r-pct").textContent = "—";
+    $("r-letter").textContent = "—";
+    $("r-k1").textContent = mode==="q" ? "Correct" : "Obtained";
+    $("r-correct").textContent = "—";
+    $("r-gpa").textContent = "—";
+    $("r-scale").textContent = scale.name;
+    $("r-verdict").textContent = "Fix the numbers above to see your grade.";
     $("miss-box").innerHTML = "";
-    chartRows = []; renderChart(scale, total, -1);
+    chartRows = []; $("chart-body").innerHTML = "";
     lastResult = null;
+    setActionState(false);
+    updateSticky("Check your numbers", "—");
     return;
   }
+  setActionState(true);
   err.style.display = "none";
   var correct = total - wrong;
   var pct = (correct / total) * 100;
@@ -1225,11 +1291,19 @@ function calcMain(){
   ["A","B","C"].forEach(function(L){
     if (familyMin[L] === undefined) return;
     var maxWrong = Math.floor(total - (familyMin[L]/100)*total + 1e-9);
-    if (maxWrong >= 0) targets.push("<strong>" + L + " range:</strong> miss up to " + maxWrong);
+    if (maxWrong >= 0) targets.push("<strong>" + L + " range:</strong> " + (mode==="q" ? "miss up to " + maxWrong : "lose up to " + maxWrong + " marks"));
   });
   $("miss-box").innerHTML = targets.length
-    ? "<strong>How many can you miss</strong> on a " + fmtNum(total) + (mode==="q" ? "-question test" : "-mark test") + "? &nbsp;" + targets.join(" &nbsp;·&nbsp; ")
+    ? "<strong>" + (mode==="q" ? "How many can you miss" : "How many marks can you lose") + "</strong> on a " + fmtNum(total) + (mode==="q" ? "-question test" : "-mark test") + "? &nbsp;" + targets.join(" &nbsp;·&nbsp; ")
     : "";
+  updateSticky(fmtPct(pct) + " · " + fmtNum(correct) + " / " + fmtNum(total), b.letter);
+  var hint=document.querySelector(".keyboard-hint");
+  if (hint) hint.innerHTML = mode==="q"
+    ? 'Keyboard: <span class="mono">↑ ↓</span> adjust wrong answers · <span class="mono">Q</span> +1 question · <span class="mono">W</span> +1 wrong · <span class="mono">E</span> +½ wrong · <span class="mono">R</span> reset. Letter grade is taken from the exact percentage, before rounding.'
+    : 'Keyboard: <span class="mono">R</span> reset. Letter grade is taken from the exact percentage, before rounding.';
+  var bTotal=$("b-total");
+  if (bTotal && document.activeElement !== bTotal) bTotal.value = fmtNum(total);
+  if (typeof runBatch === "function" && $("b-list")) runBatch();
 
   renderChart(scale, total, wrong);
   var unit = mode==="q" ? "question" : "mark";
@@ -1251,6 +1325,7 @@ function renderChart(scale, total, currentWrong){
     var pct = (correct/total)*100;
     var b = gradeFor(pct, scale);
     chartRows.push({wrong:w, correct:correct, pct:pct, band:b});
+    if (!showHalfPoints && Math.abs(w - Math.round(w)) > 1e-9) continue;
     var tr = document.createElement("tr");
     if (Math.abs(w - currentWrong) < 1e-9) tr.className = "current";
     tr.innerHTML = "<td class='num'>" + fmtNum(w) + "</td><td class='num'>" + fmtNum(correct) + "</td><td class='num'>" + fmtPct(pct) + "</td><td><span class='pill'>" + b.letter + "</span></td><td class='num'>" + (b.gpa===null ? "N/A" : b.gpa) + "</td>";
@@ -1268,19 +1343,19 @@ document.querySelectorAll(".step-btn").forEach(function(btn){
     if (input.id === "q-total") v = Math.max(1, Math.round(v));
     else v = Math.max(0, Math.round(v*100)/100);
     input.value = v;
-    calcMain();
+    markEdited(); calcMain();
   });
 });
 
 /* Inputs -> recalc */
 ["q-total","q-wrong","m-obtained","m-total","c-a","c-b","c-c","c-d"].forEach(function(id){
-  $(id).addEventListener("input", calcMain);
+  $(id).addEventListener("input", function(){ markEdited(); calcMain(); });
 });
-$("scale-select").addEventListener("change", function(){
+$("scale-select").addEventListener("change", function(){ markEdited();
   $("custom-box").classList.toggle("hidden", this.value !== "custom");
   calcMain();
 });
-$("decimals").addEventListener("change", calcMain);
+$("decimals").addEventListener("change", function(){ markEdited(); calcMain(); });
 
 /* Keyboard shortcuts */
 document.addEventListener("keydown", function(e){
@@ -1299,9 +1374,15 @@ document.addEventListener("keydown", function(e){
   else if (e.key === "r" || e.key === "R"){ resetMain(); }
 });
 function resetMain(){
-  $("q-total").value = 20; $("q-wrong").value = 2;
-  $("m-obtained").value = 43; $("m-total").value = 50;
-  calcMain(); toast("Reset to 20 questions, 2 wrong");
+  userEdited = false;
+  var el=$("example-label"); if(el) el.style.display="";
+  if (mode === "m"){
+    $("m-obtained").value = 43; $("m-total").value = 50;
+    calcMain(); toast("Reset to 43 out of 50 marks");
+  } else {
+    $("q-total").value = 20; $("q-wrong").value = 2;
+    calcMain(); toast("Reset to 20 questions, 2 wrong");
+  }
 }
 $("btn-reset").addEventListener("click", resetMain);
 
@@ -1318,15 +1399,43 @@ $("btn-copy-result").addEventListener("click", function(){
   copyText(text, "Result copied");
 });
 
+$("btn-print-result").addEventListener("click", function(){
+  if (!lastResult){ toast("Fix the inputs first"); return; }
+  window.print();
+});
+$("btn-half-points").addEventListener("click", function(){
+  showHalfPoints = !showHalfPoints;
+  this.setAttribute("aria-pressed", showHalfPoints ? "true" : "false");
+  this.textContent = showHalfPoints ? "Hide half points" : "Show half points";
+  calcMain();
+});
+$("btn-full-chart").addEventListener("click", function(){
+  chartExpanded = !chartExpanded;
+  $("chart-scroll").classList.toggle("chart-expanded", chartExpanded);
+  this.setAttribute("aria-expanded", chartExpanded ? "true" : "false");
+  this.textContent = chartExpanded ? "Show less chart" : "Show full chart";
+});
+(function(){
+  var grader=$("grader"), bar=$("sticky-result");
+  if(!grader || !bar) return;
+  grader.addEventListener("focusin", function(){ bar.classList.add("show"); });
+  grader.addEventListener("input", function(){ bar.classList.add("show"); });
+  grader.addEventListener("focusout", function(){
+    setTimeout(function(){ if(!grader.contains(document.activeElement)) bar.classList.remove("show"); }, 120);
+  });
+})();
+
 function chartText(){
   if (!lastResult) return "";
-  var lines = ["Wrong,Correct,Percentage,Grade,Points"];
+  var lines = [mode==="q" ? "Wrong,Correct,Percentage,Grade,Points" : "Marks lost,Obtained,Percentage,Grade,Points"];
   chartRows.forEach(function(r){ lines.push([r.wrong, r.correct, r.pct.toFixed(2)+"%", r.band.letter, r.band.gpa===null?"":r.band.gpa].join(",")); });
   return lines.join("\n");
 }
 $("btn-copy-chart").addEventListener("click", function(){
   if (!chartRows.length){ toast("Nothing to copy yet"); return; }
-  var lines = chartRows.map(function(r){ return fmtNum(r.wrong) + " wrong → " + fmtNum(r.correct) + " correct → " + r.pct.toFixed(1) + "% → " + r.band.letter; });
+  var lines = chartRows.map(function(r){ return mode==="q"
+    ? fmtNum(r.wrong) + " wrong → " + fmtNum(r.correct) + " correct → " + r.pct.toFixed(1) + "% → " + r.band.letter
+    : fmtNum(r.wrong) + " marks lost → " + fmtNum(r.correct) + " obtained → " + r.pct.toFixed(1) + "% → " + r.band.letter; });
   copyText("Grading chart · " + fmtNum(lastResult.total) + " total · " + lastResult.scale.label + "\n" + lines.join("\n"), "Chart copied as text");
 });
 $("btn-csv").addEventListener("click", function(){
@@ -1387,7 +1496,11 @@ function runBatch(){
   });
   wrap.classList.remove("hidden"); actions.classList.remove("hidden");
 }
-$("b-run").addEventListener("click", runBatch);
+$("b-total").addEventListener("input", runBatch);
+$("b-list").addEventListener("input", function(){
+  var sample=$("bulk-sample"); if(sample) sample.style.display="none";
+  runBatch();
+});
 $("b-csv").addEventListener("click", function(){
   if (!batchRows.length) return;
   var lines = ["Entry,Wrong,Correct,Percentage,Grade"];
@@ -1518,5 +1631,6 @@ calcMain();
   });
 })();
 </script>
+
 </body>
 </html>
