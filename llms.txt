@@ -16,6 +16,8 @@
 - [Extra Credit Grade Calculator](https://easygraderr.com/extra-credit-grade-calculator/): Calculate a grade after extra credit points.
 - [Printable Grading Chart](https://easygraderr.com/printable-grading-chart/): Create printable custom grading charts for tests and classrooms.
 - [20 Question Grading Scale](https://easygraderr.com/20-question-grading-scale/): Grade chart for a 20-question test.
+- [25 Question Grading Scale](https://easygraderr.com/25-question-grading-scale/): Grade chart for a 25-question test.
+- [Points Based Grade Calculator](https://easygraderr.com/points-based-grade-calculator/): Calculate a course grade from total earned and possible points.
 
 ## Blog
 
