@@ -681,7 +681,13 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
 .tools-button,.site-nav>a{font-size:.66rem;padding:8px 2px}
 }
 </style>
-</head>
+<style id="footer-spacing-fix">
+.footer-grid{grid-template-columns:1.45fr 1.05fr .9fr .7fr .75fr 1fr .85fr!important;gap:26px!important;align-items:start}
+.footer-grid h2{margin:0 0 12px!important;line-height:1.3}
+.footer-grid ul{gap:2px!important}
+.footer-grid li a{min-height:0!important;padding:5px 0;line-height:1.35;align-items:flex-start}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}.footer-grid>div:first-child{grid-column:1/-1}}
+</style></head>
 <body data-page="college-grade" class="redesign-page">
 <div class="wrap">
   <header class="site-header">
