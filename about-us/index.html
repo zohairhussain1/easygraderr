@@ -429,6 +429,15 @@ footer .social-links a{display:inline-flex!important;align-items:center!importan
 footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
 footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
 </style>
+<style id="grading-charts-nav">
+.tools-dropdown{max-height:calc(100dvh - 96px);overflow-y:auto}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.25fr 1fr .8fr .55fr .55fr .85fr .8fr!important}}
+.site-nav{flex-wrap:nowrap}.tools-button{white-space:nowrap}
+#tools-dropdown{left:0;right:auto}
+@media(max-width:760px){.site-header .inner{flex-wrap:nowrap}.brand{flex:none}.site-nav{gap:2px}.tools-button,.site-nav>a{padding:8px 7px;font-size:.86rem}}
+@media(max-width:430px){.site-header .inner{padding:7px 8px;gap:4px}.brand span:last-child{font-size:.9rem}.tools-button,.site-nav>a{padding:8px 5px;font-size:.8rem;gap:3px}.logo-mark{width:32px;height:32px}}
+@media(max-width:380px){.brand span:last-child{display:none}.tools-button,.site-nav>a{font-size:.76rem;padding:8px 4px}}
+</style>
 </head>
 <body data-page="home" class="redesign-page">
 <div class="wrap">
@@ -447,12 +456,17 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
             <a href="/gpa-calculator/" role="menuitem">GPA Calculator</a>
             <a href="/grade-curve-calculator/" role="menuitem">Grade Curve Calculator</a>
             <a href="/grading-scale-calculator/" role="menuitem">Grading Scale Calculator</a>
-            <a href="/10-question-grading-scale/" role="menuitem">10 Question Grading Scale</a>
             <a href="/extra-credit-grade-calculator/" role="menuitem">Extra Credit Grade Calculator</a>
+            <a href="/points-based-grade-calculator/" role="menuitem">Points Based Grade Calculator</a>
+          </div>
+        </div>
+        <div class="tools-menu">
+          <button class="tools-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="grading-charts-dropdown">Grading Charts <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="grading-charts-dropdown" role="menu" aria-label="Grading Charts" hidden>
             <a href="/printable-grading-chart/" role="menuitem">Printable Grading Chart</a>
+            <a href="/10-question-grading-scale/" role="menuitem">10 Question Grading Scale</a>
             <a href="/20-question-grading-scale/" role="menuitem">20 Question Grading Scale</a>
             <a href="/25-question-grading-scale/" role="menuitem">25 Question Grading Scale</a>
-            <a href="/points-based-grade-calculator/" role="menuitem">Points Based Grade Calculator</a>
           </div>
         </div>
         <a href="/blog/">Blog</a>
@@ -546,15 +560,20 @@ footer .social-icon{display:inline-grid!important;place-items:center!important;w
           <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
           <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
           <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
-            <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
           <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
           <li><a href="/grading-scale-calculator/">Grading Scale Calculator</a></li>
-          <li><a href="/10-question-grading-scale/">10 Question Grading Scale</a></li>
           <li><a href="/extra-credit-grade-calculator/">Extra Credit Grade Calculator</a></li>
+          <li><a href="/points-based-grade-calculator/">Points Based Grade Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Grading Charts">
+        <h2>Grading Charts</h2>
+        <ul>
           <li><a href="/printable-grading-chart/">Printable Grading Chart</a></li>
+          <li><a href="/10-question-grading-scale/">10 Question Grading Scale</a></li>
           <li><a href="/20-question-grading-scale/">20 Question Grading Scale</a></li>
           <li><a href="/25-question-grading-scale/">25 Question Grading Scale</a></li>
-          <li><a href="/points-based-grade-calculator/">Points Based Grade Calculator</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
@@ -655,48 +674,31 @@ function downloadCSV(filename, text){
 </script>
 <script>
 (function(){
-  var button=document.querySelector('.tools-button');
-  var menu=document.getElementById('tools-dropdown');
-  if(!button||!menu)return;
-  var links=Array.prototype.slice.call(menu.querySelectorAll('a'));
-  function setOpen(open){
-    button.setAttribute('aria-expanded',open?'true':'false');
-    menu.hidden=!open;
-  }
-  function isOpen(){return button.getAttribute('aria-expanded')==='true';}
-  button.addEventListener('click',function(){setOpen(!isOpen());});
-  button.addEventListener('keydown',function(event){
-    if(event.key==='ArrowDown'||event.key==='ArrowUp'){
-      event.preventDefault();setOpen(true);
-      (event.key==='ArrowDown'?links[0]:links[links.length-1]).focus();
-    }else if(event.key==='Escape'&&isOpen()){
-      event.preventDefault();setOpen(false);
-    }
+  var menus=Array.prototype.slice.call(document.querySelectorAll('.tools-menu')).map(function(wrap){
+    return {wrap:wrap,button:wrap.querySelector('.tools-button'),menu:wrap.querySelector('.tools-dropdown')};
+  }).filter(function(m){return m.button&&m.menu;});
+  function setOpen(m,open){m.button.setAttribute('aria-expanded',open?'true':'false');m.menu.hidden=!open;}
+  function isOpen(m){return m.button.getAttribute('aria-expanded')==='true';}
+  function closeOthers(keep){menus.forEach(function(m){if(m!==keep)setOpen(m,false);});}
+  menus.forEach(function(m){
+    var links=Array.prototype.slice.call(m.menu.querySelectorAll('a'));
+    m.button.addEventListener('click',function(){var o=!isOpen(m);closeOthers(m);setOpen(m,o);});
+    m.button.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();closeOthers(m);setOpen(m,true);(e.key==='ArrowDown'?links[0]:links[links.length-1]).focus();}
+      else if(e.key==='Escape'&&isOpen(m)){e.preventDefault();setOpen(m,false);}
+    });
+    m.menu.addEventListener('keydown',function(e){
+      var i=links.indexOf(document.activeElement);
+      if(e.key==='Escape'){e.preventDefault();setOpen(m,false);m.button.focus();}
+      else if(e.key==='ArrowDown'){e.preventDefault();links[(i+1)%links.length].focus();}
+      else if(e.key==='ArrowUp'){e.preventDefault();links[(i-1+links.length)%links.length].focus();}
+      else if(e.key==='Home'){e.preventDefault();links[0].focus();}
+      else if(e.key==='End'){e.preventDefault();links[links.length-1].focus();}
+      else if(e.key==='Tab'){setOpen(m,false);}
+    });
   });
-  menu.addEventListener('keydown',function(event){
-    var index=links.indexOf(document.activeElement);
-    if(event.key==='Escape'){
-      event.preventDefault();setOpen(false);button.focus();
-    }else if(event.key==='ArrowDown'){
-      event.preventDefault();links[(index+1)%links.length].focus();
-    }else if(event.key==='ArrowUp'){
-      event.preventDefault();links[(index-1+links.length)%links.length].focus();
-    }else if(event.key==='Home'){
-      event.preventDefault();links[0].focus();
-    }else if(event.key==='End'){
-      event.preventDefault();links[links.length-1].focus();
-    }else if(event.key==='Tab'){
-      setOpen(false);
-    }
-  });
-  document.addEventListener('click',function(event){
-    if(isOpen()&&!event.target.closest('.tools-menu'))setOpen(false);
-  });
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape'&&isOpen()&&!menu.contains(document.activeElement)){
-      setOpen(false);button.focus();
-    }
-  });
+  document.addEventListener('click',function(e){menus.forEach(function(m){if(isOpen(m)&&!m.wrap.contains(e.target))setOpen(m,false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menus.forEach(function(m){if(isOpen(m)){setOpen(m,false);m.button.focus();}});});
 })();
 </script>
 </body>
