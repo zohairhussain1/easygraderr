@@ -27,6 +27,7 @@
 - [How to Calculate Weighted Grades](https://easygraderr.com/blog/how-to-calculate-weighted-grades/): How weighted grades work with examples.
 - [How to Calculate Semester Grades](https://easygraderr.com/blog/how-to-calculate-semester-grades/): How to calculate a semester grade.
 - [How to Calculate Final Exam Grade](https://easygraderr.com/blog/how-to-calculate-final-exam-grade/): How to find the final exam grade needed.
+- [How Does Extra Credit Work?](https://easygraderr.com/blog/how-does-extra-credit-work/): How extra credit works, assignment types, examples, and classroom rules.
 
 ## Company
 
