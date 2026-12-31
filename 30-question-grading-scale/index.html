@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://easygraderr.com/30-question-grading-scale/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EasyGraderr">
+<meta name="description" content="Calculate your grade on a 30-question test. View the complete grading chart, percentages, letter grades, plus/minus scale, and half-point scores.">
+<meta property="og:title" content="30 Question Grading Scale – Calculator and Complete Chart">
+<meta property="og:description" content="Calculate your grade on a 30-question test. View the complete grading chart, percentages, letter grades, plus/minus scale, and half-point scores.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="30 Question Grading Scale – Calculator and Complete Chart">
+<meta name="twitter:description" content="Calculate your grade on a 30-question test. View the complete grading chart, percentages, letter grades, plus/minus scale, and half-point scores.">
+<meta name="twitter:image" content="https://easygraderr.com/og-image.png">
+
+<meta property="og:url" content="https://easygraderr.com/30-question-grading-scale/">
+<meta property="og:image" content="https://easygraderr.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>30 Question Grading Scale – Calculator and Complete Chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#f4f6f5; --surface:#ffffff; --surface-2:#eef2f0; --ink:#12212b; --muted:#5b6d76;
+  --line:#d8e0dc; --teal:#0c6b5d; --teal-dark:#084c42;
+  --teal-soft:#dff0ea; --amber:#e8930c; --amber-soft:#fdf0da; --red:#b3372e; --red-soft:#fbe7e4;
+  --green-soft:#e2f2e4; --radius:16px; --nav-h:64px;
+  --bottom-padding:0px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-anchor:none}
+body{overflow-anchor:none}
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+section{scroll-margin-top:16px;padding:34px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);margin-top:6px;max-width:62ch}
+
+/* Hero */
+.hero{padding:18px 0 4px}
+.hero .brandline{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none}
+
+.hero h1{margin-top:16px}
+.hero h1 .hl{color:var(--teal)}
+.hero .lede{margin-top:10px;color:var(--muted);max-width:60ch;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.badge strong{color:var(--teal)}
+
+/* Cards & forms */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.grid-2{grid-template-columns:1.05fr .95fr}}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+input[type="number"],input[type="text"],input[type="email"],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;padding:9px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{resize:vertical;min-height:96px}
+.field{margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr 1fr}}
+.stepper{display:flex;gap:6px}
+.stepper input{flex:1;min-width:0;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.step-btn{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:1.15rem;font-weight:600;cursor:pointer}
+.step-btn:active{background:var(--teal-soft)}
+
+/* Mode tabs */
+.tabs{display:flex;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;border-radius:9px;padding:10px 6px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Result */
+.result{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px}
+
+.result .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.result .pct{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:600;line-height:1}
+.result .letter{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1;background:var(--amber);color:#231600;padding:6px 16px;border-radius:12px}
+.result .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.result .stat .k{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.result .stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem;margin-top:2px}
+.result .verdict{font-size:.95rem}
+.result .error{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:500;display:none}
+.miss-box{background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.miss-box strong{color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:10px 16px;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.btn:active{transform:translateY(1px)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.small-btn{padding:7px 12px;min-height:38px;font-size:.85rem}
+
+/* Tables */
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:"IBM Plex Mono",monospace}
+tr.current td{background:var(--amber-soft);font-weight:600}
+tr.current td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.pill{display:inline-block;min-width:2.2em;text-align:center;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-dark)}
+
+.chart-scroll{max-height:520px;overflow-y:auto}
+.chart-scroll thead th{position:sticky;top:0;z-index:1}
+
+/* Bulk checker */
+.tool .out{margin-top:12px;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-weight:500}
+.tool .out .big-out{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600}
+
+
+/* Guide */
+.steps{counter-reset:step;display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step-card .n{counter-increment:step;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal);font-size:1.3rem}
+.formula{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:520px){th,td{padding:8px 7px}table{font-size:.87rem}.pill{min-width:1.9em;padding:1px 5px}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style:none;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details .body{padding:0 16px 16px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px 13px 44px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+.checklist li strong{display:block}
+
+/* Article */
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px}
+.article p{margin:0 0 14px;color:var(--ink)}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.article .table-wrap{margin:14px 0 18px}
+.article details summary h3{display:inline;margin:0;font-size:1rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{columns:2;column-gap:28px;margin:0;padding-left:18px}
+@media(max-width:560px){.toc ul{columns:1}}
+.toc li{margin-bottom:6px;font-size:.93rem}
+.pros-cons{display:grid;gap:16px}
+@media(min-width:640px){.pros-cons{grid-template-columns:1fr 1fr}}
+.pros-cons .card h3{margin-top:0}
+/* No heavy bold in content: emphasis comes from a font change instead */
+strong,b{font-weight:500}
+.article strong,.prose strong,.callout strong,.miss-box strong{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:1.04em;color:var(--teal-dark)}
+
+.badge strong{font-family:inherit;font-style:normal;font-weight:600;font-size:1em;color:var(--teal)}
+/* Pin points: serif font, teal markers, no bold */
+.article ul li,.article ol li,.prose ul li,.prose ol li{font-family:"Lora",Georgia,serif;font-size:1.02em;line-height:1.62}
+.article .toc li{font-family:inherit;font-size:.93rem;line-height:1.55}
+.article li::marker,.prose li::marker{color:var(--teal)}
+/* Example points: mono font so the numbers line up, no bold */
+.article ul.example-points li,.prose ul.example-points li{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92rem;line-height:1.6}
+/* Grading-curve paragraphs are body text in the article, not display headings */
+.article h2.curve-text{font-size:1rem;font-weight:400;line-height:1.65;letter-spacing:0;margin:0 0 14px}
+.article h2.example-text{font-family:"Lora",Georgia,serif;font-size:1.02rem;background:var(--surface-2);border-radius:12px;padding:14px 16px}
+.article .example-line{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.95rem;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+footer{padding:36px 0 10px;color:var(--muted);font-size:.88rem}
+
+/* Site header, pages, tools, charts, footer */
+.site-header{padding:16px 0 2px}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none;min-height:44px}
+.site-nav{display:flex;flex-wrap:wrap;gap:6px}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.site-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.site-nav a.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.page{padding:30px 0 14px}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.breadcrumb a{color:var(--teal);text-decoration:none}
+.page-head{max-width:780px;margin-bottom:24px}
+.page-head h1{margin-bottom:12px}
+.page-head .lede{color:var(--muted);font-size:1.05rem;max-width:64ch}
+.updated{margin-top:14px;color:var(--muted);font-size:.9rem;font-weight:500}
+.prose{max-width:780px;font-size:1rem;line-height:1.68}
+.prose h2{margin:32px 0 10px}
+.prose h2:first-child{margin-top:4px}
+.prose h3{margin:22px 0 8px}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.prose .table-wrap{margin:14px 0 18px}
+.callout{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:22px 0;max-width:780px}
+.callout p{margin:0}
+.callout .btn{margin-top:14px}
+.info-grid{display:grid;gap:14px;margin:20px 0 6px;max-width:980px}
+@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px}
+.info-card h3{margin-bottom:7px}
+.info-card h3 a{color:var(--ink);text-decoration:none}
+.info-card h3 a:hover{color:var(--teal)}
+.info-card p{color:var(--muted);margin:0}
+.directory-grid{display:grid;gap:14px}
+@media(min-width:700px){.directory-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.directory-grid{grid-template-columns:1fr 1fr 1fr}}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+.tool-card .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:500;margin-bottom:10px}
+.tool-card .cat{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 10px}
+.tool-card h2{font-size:1.22rem;margin-bottom:8px}
+.tool-card h2 a{color:var(--ink);text-decoration:none}
+.tool-card h2 a:hover{color:var(--teal)}
+.tool-card p{color:var(--muted);max-width:68ch;flex:1}
+.read-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--teal);font-weight:600;text-decoration:none}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.link-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.link-list li:last-child a{border-bottom:0}
+.link-list a:hover{color:var(--teal)}
+.calc-grid{display:grid;gap:16px;align-items:start;margin-bottom:8px}
+@media(min-width:860px){.calc-grid{grid-template-columns:1.05fr .95fr}}
+.calc-out{background:var(--teal-dark);color:#eafaf3;border-radius:var(--radius);padding:22px;min-height:150px}
+
+.calc-out .big-out{font-family:"IBM Plex Mono",monospace;font-size:clamp(2.2rem,7vw,3.1rem);font-weight:600;line-height:1.05}
+.calc-out .out-detail{margin-top:10px;font-size:.97rem}
+.calc-out .out-detail .pill{background:var(--amber);color:#231600}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.edit-row .field{margin-bottom:0}
+.row-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem;font-weight:600;margin-bottom:6px}
+.contact-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:860px){.contact-grid{grid-template-columns:.9fr 1.1fr}}
+.contact-grid .card h2{font-size:1.25rem;margin-bottom:12px}
+.contact-grid .card p{color:var(--muted);margin-bottom:12px}
+.contact-grid ul{margin:0;padding-left:20px}
+.contact-grid li{margin-bottom:8px}
+.quick-links{display:grid;gap:10px;margin-top:16px}
+.quick-links a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:13px 15px;color:var(--ink);font-weight:600;text-decoration:none;min-height:48px}
+.email-link{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;font-size:1.05rem;text-decoration:none;overflow-wrap:anywhere}
+.email-link:hover{text-decoration:underline}
+.footer-grid{display:grid;gap:24px;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+@media(min-width:1020px){.footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr}}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;margin-bottom:10px}
+.footer-grid .social-links{display:flex;gap:10px;flex-wrap:wrap}.footer-grid .social-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.footer-grid .social-links a:hover{color:var(--teal);border-color:var(--teal)}.footer-grid .social-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;font-weight:700;line-height:1}
+.footer-grid h2{font-size:.95rem;color:var(--ink);margin-bottom:10px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-grid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-weight:500}
+.footer-grid li a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:600;min-height:44px}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--teal)}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+
+/* Mobile-first refinements: most visitors are on phones */
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  section{scroll-margin-top:10px;padding:24px 0 4px}
+  .hero{padding:18px 0 2px}
+  .hero h1{margin-top:12px;font-size:1.72rem}
+  .hero .lede{font-size:.98rem;margin-top:8px}
+  .badges{gap:6px;margin-top:12px}
+  .badge{padding:5px 10px;font-size:.78rem}
+  .card{padding:16px;border-radius:14px}
+  .tabs{margin-bottom:14px}
+  .tab{font-size:.86rem;padding:10px 4px;min-height:48px;line-height:1.25}
+  label{font-size:.86rem}
+  input[type="number"],input[type="text"],input[type="email"],select,textarea{font-size:16px;padding:11px 12px;min-height:48px;border-radius:11px}
+  .step-btn{width:48px;min-height:48px;font-size:1.3rem}
+  .field{margin-bottom:12px}
+  .field-row{gap:10px}
+  .field-row.stack-mobile{grid-template-columns:1fr}
+  .field-row.stack-mobile .field{margin-bottom:0}
+  .field-row.stack-mobile .field + .field{margin-top:12px}
+  .keyboard-hint{display:none}
+  .result{padding:18px;border-radius:14px;gap:12px}
+  .result .big{gap:12px}
+  .result .pct{font-size:2.7rem}
+  .result .letter{font-size:2rem;padding:5px 14px}
+  .result .stats{gap:8px}
+  .result .stat{padding:9px 10px;min-width:0}
+  .result .stat .v{font-size:1rem;overflow-wrap:anywhere}
+  .result .verdict{font-size:.93rem}
+  .btn-row{gap:8px}
+  .btn-row .btn{flex:1 1 0;min-height:48px;padding:11px 10px}
+  .chart-scroll{max-height:440px}
+  th,td{padding:8px 8px;overflow-wrap:break-word}
+  table{font-size:.88rem}
+  .vs-table{table-layout:fixed}
+  .vs-table th:first-child,.vs-table td:first-child{width:24%}
+  .vs-table th,.vs-table td{font-size:.83rem;line-height:1.4}
+  .grade-table th,.grade-table td{font-size:.84rem}
+  .article{font-size:1rem;line-height:1.65}
+  .article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}
+  .article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}
+  .article p{margin-bottom:12px}
+  .article ul,.article ol{padding-left:20px}
+  .toc{padding:14px 16px}
+  .toc li{margin-bottom:2px}
+  .toc a{display:block;padding:7px 0;min-height:36px}
+  details summary{padding:14px;min-height:48px}
+  details .body{padding:0 14px 14px}
+  .pros-cons .card{padding:16px}
+  .bottom-nav a{font-size:.74rem}
+  footer{padding:28px 0 8px}
+  .site-header{padding-top:10px}
+  .site-header .inner{gap:4px}
+  .site-nav{width:100%;flex-wrap:nowrap;gap:2px}
+  .site-nav a{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .page{padding:22px 0 8px}
+  .page-head{margin-bottom:18px}
+  .page-head h1{font-size:1.78rem}
+  .page-head .lede{font-size:1rem}
+  .prose{line-height:1.65}
+  .prose h2{margin:27px 0 9px;font-size:1.3rem}
+  .tool-card,.info-card{padding:17px}
+  .tool-card h2{font-size:1.15rem}
+  .callout{padding:16px}
+  .callout .btn{width:100%}
+  .footer-grid{gap:18px}
+  .footer-grid li a{min-height:40px}
+}
+@media(max-width:380px){
+  .site-nav a{font-size:.78rem;padding:9px 2px}
+  .hero h1{font-size:1.55rem}
+  .result .stat .k{font-size:.64rem}
+  th,td{padding:7px 6px}
+  table{font-size:.84rem}
+}
+@media print{
+  .bottom-nav,.no-print,.hero .badges,.site-header,footer{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{display:none}
+  section#chart-sec{display:block}
+  .chart-scroll{max-height:none;overflow:visible}
+}
+
+/* Header Tools dropdown and footer tool links */
+.site-header{position:relative;z-index:70}
+.tools-menu{position:relative}
+.tools-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+.tools-button:hover{background:var(--surface-2);color:var(--ink)}
+.tools-button.active{background:var(--teal-soft);color:var(--teal-dark)}
+
+.tools-button:focus-visible,.site-nav a:focus-visible,.footer-grid li a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.tools-chevron{font-size:.75rem;line-height:1;transition:transform .18s ease}
+.tools-button[aria-expanded="true"] .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:80;width:min(270px,calc(100vw - 28px));padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 42px rgba(18,33,43,.18);display:grid;gap:2px;box-sizing:border-box}
+.tools-dropdown[hidden]{display:none !important}
+.site-nav .tools-dropdown a{display:flex;justify-content:flex-start;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;box-sizing:border-box;white-space:normal}
+.footer-grid li a{min-height:44px}
+@media(max-width:640px){
+  .tools-menu{flex:1 1 auto}
+  .tools-button{width:100%;padding:9px 4px;font-size:.84rem;white-space:nowrap}
+  .tools-dropdown{left:0;right:auto;width:min(280px,calc(100vw - 28px))}
+  .footer-grid li a{min-height:44px}
+}
+@media(max-width:380px){.tools-button{font-size:.78rem;padding:9px 2px}}
+
+.egavg-root{box-sizing:border-box;max-width:680px;margin:0 auto;padding:0;background:transparent;color:var(--ink);font:400 16px/1.45 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.egavg-root *{box-sizing:border-box;min-width:0}
+.egavg-root [hidden]{display:none!important}
+.egavg-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.egavg-mode{min-height:48px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--teal);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.egavg-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.egavg-title{font-weight:600;font-size:17px;margin:0 0 8px}
+.egavg-acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;touch-action:manipulation}
+.egavg-acc>summary::-webkit-details-marker{display:none}
+.egavg-acc>summary::after{content:"\25BE";color:var(--teal);font-size:20px;line-height:1}
+.egavg-acc[open]>summary{margin-bottom:8px}.egavg-acc[open]>summary::after{transform:rotate(180deg)}
+.egavg-result{background:#084c42;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.egavg-rlabel{font-size:14px;color:#bfe3d9}
+.egavg-rtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.egavg-big{font-size:40px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}
+.egavg-badge{background:var(--amber);color:#231600;font-weight:600;font-size:22px;border-radius:12px;padding:2px 14px;min-width:48px;text-align:center}
+.egavg-rsub{font-size:15px;color:#e6f4ef}
+.egavg-rnote{font-size:14px;color:#ffd9a0;margin-top:4px}
+.egavg-totals{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}
+.egavg-head,.egavg-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.egavg-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.egavg-row{margin-bottom:8px}
+.egavg-n{color:var(--muted);font-weight:500;text-align:center}
+.egavg-in,.egavg-sel{width:100%;min-height:44px;font:400 16px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.egavg-in.egavg-bad,.egavg-sel.egavg-bad{border-color:var(--red);background:var(--red-soft)}
+.egavg-root input:focus-visible,.egavg-root select:focus-visible,.egavg-root button:focus-visible,.egavg-root textarea:focus-visible,.egavg-root summary:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.egavg-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.egavg-sel{flex:1 1 64px}
+.egavg-assume{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:0 6px}
+.egavg-x{min-height:44px;min-width:44px;font:400 22px system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;cursor:pointer;touch-action:manipulation}
+.egavg-x:disabled{opacity:.4;cursor:default}
+.egavg-btn{min-height:44px;padding:0 14px;font:600 16px system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;touch-action:manipulation}
+.egavg-btn:disabled{opacity:.5;cursor:default}
+.egavg-ghost{background:var(--surface);color:var(--teal)}
+.egavg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.egavg-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.egavg-msgs{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--amber);background:var(--surface)7e8;border-radius:8px;font-size:15px}
+.egavg-msgs p{margin:0 0 4px}.egavg-msgs p:last-child{margin:0}
+.egavg-lab{display:block;font-weight:500;font-size:15px;margin:0 0 4px}
+.egavg-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.egavg-out{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-soft);font-weight:500}
+.egavg-out.egavg-hint{background:var(--surface-2);color:var(--muted);font-weight:400}
+.egavg-out.egavg-red{background:var(--red-soft);color:var(--red)}
+.egavg-range{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.egavg-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.egavg-switch input{width:26px;height:26px;margin:0;accent-color:var(--teal)}
+.egavg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.egavg-stat{background:var(--surface-2);border-radius:12px;padding:6px 8px;text-align:center}
+.egavg-stat span{display:block;font-size:12px;color:var(--muted)}
+.egavg-stat div{font-weight:600}
+.egavg-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.egavg-tw{border:1px solid var(--line);border-radius:12px}.egavg-tw table{border-collapse:collapse;width:100%;min-width:0;font-size:14px;table-layout:fixed}.egavg-tw th:nth-child(1),.egavg-tw td:nth-child(1){width:34px}.egavg-tw th:nth-child(3),.egavg-tw td:nth-child(3){width:24%}.egavg-tw th:nth-child(4),.egavg-tw td:nth-child(4){width:29%}
+.egavg-tw th,.egavg-tw td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);font-weight:400;white-space:normal;overflow-wrap:anywhere}.egavg-tw th{background:var(--surface-2);text-transform:none;letter-spacing:0}.egavg-tw tbody tr:last-child td{border-bottom:0}
+.egavg-tw th{font-weight:600;color:var(--muted);font-size:13px}
+.egavg-fb{width:100%;min-height:70px;font:400 16px system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.egavg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:359px){.egavg-big{font-size:34px}.egavg-stats{grid-template-columns:repeat(2,1fr)}}
+
+.egavg-intro{max-width:780px;margin-top:12px}.egavg-intro p{color:var(--muted);font-size:1.02rem}
+.egavg-tool-sec{padding-top:0}.egavg-mode{padding:8px 4px;overflow-wrap:anywhere}
+.egavg-head,.egavg-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px}
+.egavg-in,.egavg-sel{min-height:48px}
+
+@media(max-width:380px){.egavg-card{padding:12px}.egavg-head,.egavg-row{gap:5px}.egavg-in,.egavg-sel{padding:8px 7px}.egavg-two{gap:6px}.egavg-tw table{font-size:13px}.egavg-tw th,.egavg-tw td{padding:7px 4px}}
+
+</style>
+
+<style id="easygraderr-redesign-direction-a">
+/* Direction A: Calm Classroom. Presentation-only override; content and tool logic unchanged. */
+:root{color-scheme:light;--bg:#FAF7F0;--surface:#FFFFFF;--surface-2:#F3EFE5;--ink:#172033;--muted:#5B6472;--line:#E3DDCF;--teal:#0F766E;--teal-dark:#0B4F4A;--teal-soft:#E6F4F1;--amber:#D97706;--amber-soft:#FEF3C7;--red:#B42318;--red-soft:#FEF3F2;--green-soft:#E6F4F1;--radius:18px;--nav-h:68px}
+
+html{background:#FAF7F0}body{background:#FAF7F0!important;color:#172033;font-family:"Libre Franklin",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;padding-bottom:0}
+.wrap,.inner{max-width:1120px}.wrap{padding-left:20px;padding-right:20px}
+h1,h2{font-family:Lora,Georgia,"Times New Roman",serif;color:#172033;letter-spacing:-.018em}h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;font-weight:600}h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.22;font-weight:600}h3{font-family:"Libre Franklin",Inter,system-ui,sans-serif;color:#172033;font-weight:650}
+a{color:#0F766E;text-underline-offset:3px}a:hover{color:#0B4F4A}
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);border-bottom:1px solid #E3DDCF;box-shadow:0 1px 0 rgba(23,32,51,.03)}
+.site-header .inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 20px;margin:0 auto}
+.brand,.footer-brand{color:#172033!important;text-decoration:none;font-weight:750;letter-spacing:-.02em}.logo-mark{background:#0F766E!important;color:#fff!important;border-radius:10px;box-shadow:none}
+.site-nav{display:flex;align-items:center;gap:8px;flex:none}.tools-menu{position:relative}.tools-button,.site-nav>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:#172033!important;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.tools-button:hover,.site-nav>a:hover,.tools-button.active,.site-nav>a.active{background:#E6F4F1;color:#0B4F4A!important}.tools-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;max-width:calc(100vw - 24px);padding:8px;background:#fff;border:1px solid #E3DDCF;border-radius:14px;box-shadow:0 18px 42px rgba(23,32,51,.16)}
+.tools-dropdown a{display:flex;align-items:center;min-height:46px;padding:10px 12px;border-radius:9px;color:#172033;text-decoration:none;font-weight:600}.tools-dropdown a:hover,.tools-dropdown a.active{background:#E6F4F1;color:#0B4F4A}
+.hero,.page-head{padding-top:42px}.lede,.sec-head p,.muted{color:#5B6472}.badges{gap:8px}.badge,.pill{border-radius:8px!important;background:#fff;border:1px solid #E3DDCF;box-shadow:none;color:#3E4756}
+.card,.fg-card,.egavg-card,.info-card,.contact-grid>.card,.quick-links{background:#fff!important;border:1px solid #E3DDCF!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(23,32,51,.06)!important}
+.card{padding:24px}section{scroll-margin-top:88px}.article,.prose{max-width:760px}.article p,.prose p{margin-top:12px}.article h2,.prose h2{margin-top:38px}.article h3,.prose h3{margin-top:24px}
+label,.fg-control label,.egavg-lab{color:#172033;font-weight:650;text-align:left}
+input[type="number"],input[type="text"],input[type="email"],select,textarea,.egavg-in,.egavg-sel{min-height:52px;font-size:16px!important;border:1.5px solid #CFC7B4!important;border-radius:12px!important;background:#fff!important;color:#172033!important;padding:11px 13px;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(15,118,110,.35)!important;outline-offset:2px;border-color:#0F766E!important}
+.btn,.egavg-btn,.fg-row-btn{min-height:48px;border-radius:11px!important;border:1.5px solid #CFC7B4;background:#fff;color:#172033;font-weight:700;box-shadow:none}.btn.primary,.egavg-btn:not(.egavg-ghost){background:#0F766E!important;border-color:#0F766E!important;color:#fff!important}.btn.primary:hover{background:#0B4F4A!important}
+.tabs,.fg-scale,.egavg-modes{background:#E6F4F1!important;border:1px solid #CFE5DF;border-radius:13px!important;padding:4px}.tab,.fg-scale-btn,.egavg-mode{min-height:48px;border-radius:10px!important;font-weight:700;color:#40505A}.tab[aria-selected="true"],.fg-scale-btn.fg-on,.fg-scale-btn.active,.egavg-mode.active,.egavg-mode[aria-selected="true"]{background:#fff!important;color:#0B4F4A!important;box-shadow:0 2px 8px rgba(23,32,51,.10)}
+.result,.fg-output,.egavg-result{background:#0B4F4A!important;color:#fff!important;border-radius:18px!important;border:0!important;box-shadow:none!important}.result .pct,.fg-output .fg-big,.egavg-big{font-variant-numeric:tabular-nums}.result .letter,.fg-output-letter,.egavg-badge{background:#D97706!important;color:#fff!important;border-radius:11px!important}
+.miss-box,.callout,.formula,.example-points,.example-line{background:#FFFBEB!important;border:1px solid #F1DFB8!important;border-radius:13px!important;color:#172033}
+.table-wrap,.chart-scroll,.egavg-tw{max-width:100%;overflow-x:auto;border:1px solid #E3DDCF;border-radius:14px;background:#fff}table{font-variant-numeric:tabular-nums}th{background:#E6F4F1!important;color:#0B4F4A!important}tbody tr:nth-child(even){background:#FAF7F0}th,td{border-color:#E3DDCF!important}
+details,.egavg-acc{border:1px solid #E3DDCF!important;border-radius:14px!important;background:#fff!important}summary{min-height:48px;cursor:pointer;font-weight:700;color:#172033}
+footer{background:#172033!important;color:#E8EAF0;margin-top:64px}footer h2{font-family:"Libre Franklin",Inter,system-ui,sans-serif;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:#F5C26B}footer a{color:#fff!important}footer p{color:#CBD2DE}.footer-grid{max-width:1120px;margin:0 auto;padding:42px 20px;display:grid;grid-template-columns:1.5fr 1fr .8fr .8fr .9fr;gap:28px}.footer-brand{color:#fff!important}.social-links a{border-radius:10px!important}
+.bottom-nav{display:none!important}
+@media(max-width:760px){.wrap{padding-left:16px;padding-right:16px}.site-header .inner{padding:7px 12px;gap:8px}.brand{font-size:1rem;gap:7px}.logo-mark{width:36px;height:36px}.tools-button,.site-nav>a{padding:8px 9px;font-size:.92rem}.hero,.page-head{padding-top:28px}.card{padding:18px}.footer-grid{grid-template-columns:1fr 1fr;padding:34px 18px}.footer-grid>div:first-child{grid-column:1/-1}body.redesign-home{padding-bottom:76px}body.redesign-home .bottom-nav{display:block!important;background:rgba(255,255,255,.98);border-top:1px solid #E3DDCF;box-shadow:0 -8px 24px rgba(23,32,51,.08)}body.redesign-home .bottom-nav a{color:#40505A;min-height:56px}body.redesign-home .bottom-nav a.active{color:#0B4F4A}}
+@media(max-width:430px){.brand span:last-child{font-size:.96rem}.site-nav{gap:2px}.tools-button,.site-nav>a{padding-left:7px;padding-right:7px;font-size:.88rem}.tools-dropdown{right:0;min-width:238px}h1{font-size:2rem}.result .stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:360px){.brand span:last-child{display:none}.tools-dropdown{right:0}}
+@media print{.site-header,.bottom-nav,footer,.no-print{display:none!important}body{background:#fff!important;padding:0}.card,.fg-card,.egavg-card{box-shadow:none!important;border-color:#bbb!important}.wrap{max-width:none;padding:0}h1,h2{color:#000}}
+</style>
+<style>
+  * { box-sizing: border-box; }
+  .egcollege-tool { background:#FFFFFF; border:1px solid #E3DDCF; border-radius:18px; padding:14px 12px 16px; }
+  .egcollege-seg { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:12px; padding:3px; gap:3px; }
+  .egcollege-seg button { flex:1 1 0; min-height:44px; border:0; border-radius:9px; background:transparent; color:#172033; font:inherit; font-size:15px; font-weight:500; cursor:pointer; padding:6px 4px; }
+  .egcollege-seg button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-instruction { margin:10px 0 8px; color:#5B6472; font-size:14px; }
+  .egcollege-inputs { margin-top:4px; }
+  .egcollege-row, .egcollege-catcard { border:1px solid #E3DDCF; border-radius:12px; padding:10px; margin-bottom:8px; }
+  .egcollege-catcard { background:#FDFBF6; }
+  .egcollege-fields { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .egcollege-field { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .egcollege-field-wide { grid-column:1 / -1; }
+  .egcollege-field label { font-size:13px; font-weight:500; color:#5B6472; }
+  .egcollege-field input, .egcollege-field select { width:100%; min-height:44px; font:inherit; font-size:16px; color:#172033; background:#FFFFFF; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; }
+  .egcollege-field input:focus, .egcollege-field select:focus, .egcollege-seg button:focus-visible, .egcollege-btn:focus-visible, .egcollege-remove:focus-visible, .egcollege-toggle button:focus-visible, .egcollege-linkbtn:focus-visible, .egcollege-partly-btn:focus-visible, .egcollege-sticky:focus-visible { outline:2px solid #0F766E; outline-offset:2px; }
+  .egcollege-remove { min-height:44px; min-width:44px; border:1px solid #E3DDCF; background:#FEF3F2; color:#B42318; border-radius:9px; font:inherit; font-size:18px; cursor:pointer; padding:6px 10px; align-self:end; }
+  .egcollege-remove:disabled { opacity:.45; cursor:default; }
+  .egcollege-toggle { display:flex; background:#F3EFE5; border:1px solid #E3DDCF; border-radius:9px; padding:3px; gap:3px; }
+  .egcollege-toggle button { flex:1 1 0; min-height:44px; border:0; border-radius:7px; background:transparent; color:#172033; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:5px 2px; }
+  .egcollege-toggle button.egcollege-active { background:#0F766E; color:#FFFFFF; font-weight:600; }
+  .egcollege-cathead { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px; }
+  .egcollege-catsummary { margin:0 0 8px; font-size:13px; color:#0B4F4A; background:#E6F4F1; border-radius:8px; padding:6px 9px; }
+  .egcollege-assign { border-top:1px solid #E3DDCF; padding-top:10px; margin-top:10px; }
+  .egcollege-assign:first-of-type { border-top:0; padding-top:0; margin-top:0; }
+  .egcollege-partly { grid-column:1 / -1; }
+  .egcollege-partly-btn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-align:left; }
+  .egcollege-partly-body { margin-top:2px; max-width:240px; }
+  .egcollege-btn { min-height:44px; border-radius:10px; font:inherit; font-size:15px; font-weight:600; cursor:pointer; padding:8px 14px; }
+  .egcollege-btn-add { background:#E6F4F1; color:#0B4F4A; border:1px dashed #0F766E; width:100%; margin-top:2px; }
+  .egcollege-btn:disabled { opacity:.5; cursor:default; }
+  .egcollege-linkbtn { min-height:44px; background:none; border:0; font:inherit; font-size:14px; font-weight:500; color:#0F766E; cursor:pointer; padding:6px 2px; text-decoration:underline; }
+  .egcollege-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .egcollege-actions .egcollege-linkbtn { color:#5B6472; }
+  .egcollege-warnings { margin-top:8px; }
+  .egcollege-warning { background:#FEF3C7; border:1px solid #D97706; border-radius:10px; padding:8px 10px; margin:0 0 6px; font-size:14px; }
+  .egcollege-result { margin-top:12px; background:#0B4F4A; color:#FFFFFF; border-radius:16px; padding:14px 14px 12px; }
+  .egcollege-result-label { margin:0; font-size:13px; color:#E6F4F1; }
+  .egcollege-result-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 0; }
+  .egcollege-result-pct { font-size:38px; font-weight:600; line-height:1.1; }
+  .egcollege-badge { background:#D97706; color:#FFFFFF; font-weight:600; font-size:17px; border-radius:999px; padding:3px 13px; min-height:44px; display:inline-flex; align-items:center; }
+  .egcollege-result-points { margin:0; color:#E6F4F1; font-size:14px; }
+  .egcollege-result-sentence { margin:6px 0 10px; font-size:15px; }
+  .egcollege-progress { margin:0 0 10px; }
+  .egcollege-progress-track { height:8px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+  .egcollege-progress-fill { height:100%; background:#D97706; border-radius:999px; width:0; }
+  .egcollege-progress-labels { display:flex; justify-content:space-between; gap:10px; margin-top:4px; font-size:12px; color:#E6F4F1; }
+  .egcollege-result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .egcollege-stat { background:rgba(255,255,255,.1); border-radius:9px; padding:7px 9px; min-width:0; }
+  .egcollege-stat-label { display:block; font-size:12px; color:#E6F4F1; }
+  .egcollege-stat-value { display:block; font-size:16px; font-weight:600; margin-top:1px; overflow-wrap:anywhere; }
+  .egcollege-projected { margin:8px 0 0; font-size:14px; color:#FEF3C7; }
+  .egcollege-target { margin-top:10px; border:1px solid #0F766E; background:#E6F4F1; border-radius:14px; padding:10px 12px; }
+  .egcollege-target-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .egcollege-target-row label { font-weight:600; color:#0B4F4A; font-size:15px; }
+  .egcollege-target-row input { width:76px; min-height:44px; font:inherit; font-size:16px; border:1px solid #E3DDCF; border-radius:9px; padding:7px 9px; background:#FFFFFF; color:#172033; }
+  .egcollege-quick { display:flex; gap:6px; }
+  .egcollege-quick button { min-height:44px; border:1px solid #E3DDCF; background:#FFFFFF; color:#0B4F4A; border-radius:999px; font:inherit; font-size:14px; font-weight:500; cursor:pointer; padding:6px 12px; }
+  .egcollege-target-out { font-size:15px; margin:8px 0 0; }
+  .egcollege-status { font-weight:600; color:#0B4F4A; }
+  .egcollege-status-bad { color:#B42318; }
+  .egcollege-more { margin-top:12px; border:1px solid #E3DDCF; border-radius:14px; background:#FFFFFF; overflow:hidden; }
+  .egcollege-more > summary { min-height:44px; display:flex; align-items:center; padding:10px 14px; font-weight:600; font-size:15px; color:#0B4F4A; cursor:pointer; list-style:none; }
+  .egcollege-more > summary::-webkit-details-marker { display:none; }
+  .egcollege-more > summary::after { content:"+"; margin-left:auto; font-size:20px; color:#0F766E; }
+  .egcollege-more[open] > summary::after { content:"−"; }
+  .egcollege-more-body { padding:2px 14px 14px; }
+  .egcollege-more-body h2 { font-size:15px; font-weight:600; color:#0B4F4A; margin:16px 0 8px; }
+  .egcollege-more-body h2:first-child { margin-top:6px; }
+  .egcollege-more-body p { margin:8px 0; font-size:14px; }
+  .egcollege-note { color:#5B6472; font-size:13px; }
+  .egcollege-tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .egcollege-table { border-collapse:collapse; width:100%; font-size:14px; min-width:420px; }
+  .egcollege-table th, .egcollege-table td { text-align:left; padding:7px; border-bottom:1px solid #E3DDCF; vertical-align:top; }
+  .egcollege-table th { color:#5B6472; font-weight:600; background:#F3EFE5; }
+  .egcollege-table .egcollege-sub td { color:#5B6472; font-size:13px; padding-left:18px; }
+  .egcollege-table .egcollege-total td { font-weight:600; background:#E6F4F1; }
+  .egcollege-customgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .egcollege-copyrow { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .egcollege-btn-copy { background:#FFFFFF; color:#0B4F4A; border:1px solid #0F766E; align-self:flex-start; }
+  .egcollege-copyfb { width:100%; min-height:100px; font:inherit; font-size:14px; border:1px solid #E3DDCF; border-radius:10px; padding:10px; }
+  .egcollege-hidden { display:none !important; }
+  .egcollege-sticky { display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:50; min-height:44px; border:0; border-radius:999px; cursor:pointer; background:#0B4F4A; color:#FFFFFF; font:inherit; font-size:15px; font-weight:600; padding:8px 16px; box-shadow:0 6px 20px rgba(11,79,74,.35); }
+  .egcollege-sticky.egcollege-sticky-hidden { display:none !important; }
+  @media (max-width:719px) {
+    body { padding-bottom:70px; }
+    .egcollege-sticky { display:block; }
+    .egcollege-result-pct { font-size:34px; }
+    .egcollege-fields-simple { grid-template-columns:1.5fr 1fr 1fr; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-simple .egcollege-partly { grid-column:1 / 3; }
+    .egcollege-fields-simple .egcollege-remove { grid-column:3; justify-self:end; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-fields-assign { grid-template-columns:1fr 1fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:1 / -1; }
+    .egcollege-fields-assign .egcollege-field:nth-child(4) { grid-column:1 / 3; }
+  }
+  @media (min-width:720px) {
+    .egcollege-tool { padding:18px; }
+    .egcollege-fields-simple { grid-template-columns:2fr 1fr 1fr auto; }
+    .egcollege-fields-simple .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-assign { grid-template-columns:2fr 1fr 1fr 1.3fr auto; }
+    .egcollege-fields-assign .egcollege-field-wide { grid-column:auto; }
+    .egcollege-fields-total { grid-template-columns:1fr 1fr; }
+    .egcollege-cathead { grid-template-columns:2fr 1fr auto; }
+    .egcollege-result-grid { grid-template-columns:repeat(5,1fr); }
+    .egcollege-customgrid { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+<style>
+/* College preview page additions */
+body.redesign-page{padding-bottom:0}
+.egcollege-tool-sec{max-width:760px;padding:6px 0 10px}
+.article .toc-list{margin:0 0 8px;padding-left:22px}
+.article .toc-list li{font-family:inherit;font-size:.95rem;margin-bottom:6px}
+.article .toc-list a{text-decoration:none}
+.article .toc-list a:hover{text-decoration:underline}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:320px}
+.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.article thead th{background:var(--surface-2);font-weight:600}
+.article tbody tr:last-child td{border-bottom:0}
+.example-card{margin:16px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.example-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.example-card-head span:first-child{color:var(--muted);font-size:.9rem;font-weight:600}
+.example-card-big{font-size:2rem;font-weight:700;color:var(--teal);line-height:1}
+.example-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+@media(max-width:520px){.example-card-grid{grid-template-columns:1fr}}
+.example-card-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.example-card-grid span{color:var(--muted);font-size:.9rem}
+.example-card-grid strong{font-weight:600;white-space:nowrap}
+.example-card figcaption{margin-top:14px;color:var(--muted);font-size:.88rem}
+footer .footer-grid h2{color:#F5C26B}
+footer .social-links a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+</style>
+<style id="footer-consistency-fix">
+:root{color-scheme:light!important}
+footer{background:#F3F6F4!important;color:#475569!important;margin-top:64px!important;padding:36px 0 10px!important}
+footer .footer-grid{max-width:1120px!important;margin:0 auto!important;border-top:1px solid #D8E0DC!important;padding:28px 20px 0!important;display:grid!important;gap:24px!important;grid-template-columns:1fr!important;background:transparent!important}
+@media(min-width:760px){footer .footer-grid{grid-template-columns:1.3fr 1fr 1fr!important}}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.35fr 1fr .65fr .65fr .9fr .85fr!important}}
+footer .footer-brand{color:#172033!important}
+footer p{color:#475569!important}
+footer .footer-grid h2{color:#172033!important;font-family:"Libre Franklin",Inter,system-ui,sans-serif!important;font-size:.95rem!important;letter-spacing:normal!important;text-transform:none!important;margin:0 0 10px!important}
+footer .footer-grid li a{color:#475569!important}
+footer .footer-grid li a:hover{color:#0F766E!important}
+footer a.email-link{color:#0F766E!important}
+footer .social-links{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+footer .social-links a{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #D8E0DC!important;border-radius:999px!important;background:#FFFFFF!important;color:#172033!important;text-decoration:none!important;font-weight:600!important}
+footer .social-links a:hover{color:#0F766E!important;border-color:#0F766E!important}
+footer .social-icon{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#0F766E!important;color:#FFFFFF!important;font-size:.8rem!important;font-weight:700!important;line-height:1!important}
+</style>
+<style id="gpa-article-headings-bold-v10">
+/* v10: bold article headings only; live College padding/layout unchanged */
+.article h2,.article h3,.article .toc h2{font-weight:750}
+</style>
+<style id="gc-article">
+.article{max-width:780px}
+.article h2{margin:38px 0 12px;scroll-margin-top:16px}
+.article h2:first-of-type{margin-top:26px}
+.article h3{margin:24px 0 8px;scroll-margin-top:16px}
+.article h2,.article h3,.article .toc h2{font-weight:750}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 16px;padding-left:22px}
+.article li{margin-bottom:8px}
+.article a{color:var(--teal);font-weight:500;text-underline-offset:3px}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:8px 0 6px}
+.toc h2{margin:0 0 10px;font-size:1.05rem}
+.toc ul{margin:0;padding-left:20px}
+.toc li{margin-bottom:4px}
+.article .table-scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem}
+.article th,.article td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--teal-soft)}
+@media(max-width:640px){.article{font-size:1rem;line-height:1.65}.article h2{margin:30px 0 10px;font-size:1.32rem;overflow-wrap:break-word}.article h3{margin:20px 0 7px;font-size:1.02rem;overflow-wrap:break-word}.toc{padding:14px 16px}.toc a{display:block;padding:7px 0;min-height:36px}}
+</style>
+<style id="blog-preview">
+.site-nav .blog-current{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:.92rem}
+@media(max-width:640px){.site-nav .blog-current{flex:1 1 auto;justify-content:center;padding:9px 4px;font-size:.84rem;white-space:nowrap}}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+</style>
+<style>
+.article{max-width:780px;margin:0 auto}.article h2{font-weight:750;margin:34px 0 12px}.article h3{font-weight:750;margin:24px 0 8px}
+.article p{margin:0 0 14px}.article ul,.article ol{margin:0 0 14px;padding-left:22px}.article li{margin:4px 0}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:26px 0}.toc h2{margin:0 0 10px;font-size:1.15rem}.toc ol{margin:0;padding-left:20px}
+.table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.article table{width:100%;border-collapse:collapse}.article th,.article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--teal-soft)}
+@media(max-width:640px){.wrap{padding:0 14px}.toc{padding:14px 16px}.article{font-size:1rem;line-height:1.65}}
+</style><style id="faq-dropdown">
+/* FAQ dropdown: native details/summary, existing live theme tokens only */
+.article .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:16px}
+.article .faq-item>summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:52px;padding:14px 16px;color:var(--ink)}
+.article .faq-item>summary::-webkit-details-marker{display:none}
+.article .faq-item>summary::after{content:"\25BE";flex:0 0 auto;margin-left:auto;color:var(--teal);font-size:20px;line-height:1;transition:transform .18s ease}
+.article .faq-item[open]>summary::after{transform:rotate(180deg)}
+.article .faq-item>summary:hover h3{color:var(--teal-dark)}
+.article .faq-item>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.article .faq-item>summary h3{display:block;flex:1 1 auto;margin:0;font-size:1rem;line-height:1.45;overflow-wrap:break-word}
+.article .faq-item .body{padding:0 16px 16px;color:var(--ink)}
+.article .faq-item .body p:last-child{margin-bottom:0}
+@media(max-width:640px){.article .faq-item>summary{min-height:52px;padding:14px}.article .faq-item .body{padding:0 14px 14px}}
+@media(prefers-reduced-motion:reduce){.article .faq-item>summary::after{transition:none}}
+</style>
+<style id="grading-charts-nav">
+.tools-dropdown{max-height:calc(100dvh - 96px);overflow-y:auto}
+@media(min-width:1020px){footer .footer-grid{grid-template-columns:1.25fr 1fr .8fr .55fr .55fr .85fr .8fr!important}}
+.site-nav{flex-wrap:nowrap}.tools-button{white-space:nowrap}
+#tools-dropdown{left:0;right:auto}
+@media(max-width:760px){.site-header .inner{flex-wrap:nowrap}.brand{flex:none}.site-nav{gap:2px}.tools-button,.site-nav>a{padding:8px 7px;font-size:.86rem}}
+@media(max-width:430px){.site-header .inner{padding:7px 8px;gap:4px}.brand span:last-child{font-size:.9rem}.tools-button,.site-nav>a{padding:8px 5px;font-size:.8rem;gap:3px}.logo-mark{width:32px;height:32px}}
+@media(max-width:380px){.brand span:last-child{display:none}.tools-button,.site-nav>a{font-size:.76rem;padding:8px 4px}}
+</style>
+<style id="mobile-header-fix">
+@media(max-width:760px){
+.site-header{margin-left:-14px;margin-right:-14px}
+.site-header .inner{flex-wrap:nowrap;padding:7px 8px;gap:4px;min-height:56px}
+.site-header .brand{flex:none;gap:0}
+.site-header .brand span:last-child{display:none}
+.site-header .logo-mark{width:32px;height:32px}
+.site-nav{flex:1 1 auto;flex-wrap:nowrap;gap:1px;min-width:0;justify-content:flex-end}
+.tools-button,.site-nav>a{white-space:nowrap;padding:8px 5px;font-size:.78rem;min-height:44px;gap:2px}
+.tools-menu{position:static}
+.tools-dropdown{left:8px;right:8px;width:auto;min-width:0;max-width:none;top:calc(100% + 6px)}
+}
+@media(max-width:430px){
+.site-header .inner{padding:7px 6px;gap:2px}
+.site-header .logo-mark{width:30px;height:30px}
+.tools-button,.site-nav>a{padding:8px 4px;font-size:.74rem}
+}
+@media(max-width:380px){
+.tools-button,.site-nav>a{padding:8px 3px;font-size:.7rem}
+}
+@media(max-width:340px){
+.site-header .logo-mark{width:28px;height:28px}
+.tools-button,.site-nav>a{font-size:.66rem;padding:8px 2px}
+}
+</style>
+<style id="footer-spacing-fix">
+.footer-grid{grid-template-columns:1.45fr 1.05fr .9fr .7fr .75fr 1fr .85fr!important;gap:26px!important;align-items:start}
+.footer-grid h2{margin:0 0 12px!important;line-height:1.3}
+.footer-grid ul{gap:2px!important}
+.footer-grid li a{min-height:0!important;padding:5px 0;line-height:1.35;align-items:flex-start}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}.footer-grid>div:first-child{grid-column:1/-1}}
+</style><style id="heading-black-bold">h1,h2,h3,h1 strong,h2 strong,h3 strong,.article h2,.article h3,.article h2 strong,.article h3 strong,#eg30 h1,#eg30 h2{color:#000!important;font-weight:700!important;font-style:normal!important;font-family:inherit}</style></head><body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/" aria-label="EasyGraderr home"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="tools-menu">
+          <button class="tools-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="tools-dropdown" role="menu" aria-label="Tools" hidden>
+            <a href="/" role="menuitem">Easy Grader</a>
+            <a href="/final-grade-calculator/" role="menuitem">Final Grade Calculator</a>
+            <a href="/average-grade-calculator/" role="menuitem">Average Grade Calculator</a>
+            <a href="/college-grade-calculator/" role="menuitem">College Grade Calculator</a>
+            <a href="/weighted-grade-calculator/" role="menuitem">Weighted Grade Calculator</a>
+            <a href="/gpa-calculator/" role="menuitem">GPA Calculator</a>
+            <a href="/grade-curve-calculator/" role="menuitem">Grade Curve Calculator</a>
+            <a href="/grading-scale-calculator/" role="menuitem">Grading Scale Calculator</a>
+            <a href="/extra-credit-grade-calculator/" role="menuitem">Extra Credit Grade Calculator</a>
+            <a href="/points-based-grade-calculator/" role="menuitem">Points Based Grade Calculator</a>
+          </div>
+        </div>
+        <div class="tools-menu">
+          <button class="tools-button active" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="grading-charts-dropdown">Grading Charts <span class="tools-chevron" aria-hidden="true">▾</span></button>
+          <div class="tools-dropdown" id="grading-charts-dropdown" role="menu" aria-label="Grading Charts" hidden>
+            <a href="/printable-grading-chart/" role="menuitem">Printable Grading Chart</a>
+            <a href="/10-question-grading-scale/" role="menuitem">10 Question Grading Scale</a>
+            <a href="/20-question-grading-scale/" role="menuitem">20 Question Grading Scale</a>
+            <a href="/25-question-grading-scale/" role="menuitem">25 Question Grading Scale</a>
+            <a href="/30-question-grading-scale/" role="menuitem" class="active" aria-current="page">30 Question Grading Scale</a>
+          </div>
+        </div>
+        <a href="/blog/">Blog</a>
+        <a href="/contact-us/">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+<main class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">30 Question Grading Scale</span></nav><article class="article"><h1>30 Question Grading Scale: Complete Chart, Calculator, and Percentages</h1><p>A 30-question grading scale converts the number of correct answers into a test percentage and letter grade. When all questions have equal value, each correct answer is worth approximately <strong>3.33 percentage points</strong>.</p><p>Use the 30 Question Grading Calculator below to enter your correct answers, select a grading scale, and instantly calculate your percentage and letter grade. You can also enable half-point scoring when partial credit is allowed, then print, copy, or download the grading chart.</p>
+<!-- EasyGraderr 30 Question Grading Scale: paste into a Custom HTML block -->
+<div id="eg30">
+<style>
+#eg30{--b:#0F766E;--n:#172033;--s:#E6F4F1;--l:#D8E0DC;max-width:760px;margin:0 auto;color:var(--n);font-family:inherit;line-height:1.5}
+#eg30 *{box-sizing:border-box}#eg30 h1,#eg30 h2{color:var(--n);margin:0 0 8px}#eg30 h2{font-size:1.2rem}
+#eg30 .card{background:#fff;border:1px solid var(--l);border-radius:18px;padding:16px;margin-top:12px}
+#eg30 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12.5rem,100%),1fr));gap:12px}
+#eg30 label{display:block;font-weight:600}#eg30 p>label{min-height:44px;padding:10px 0}
+#eg30 input:not([type=checkbox]),#eg30 select,#eg30 textarea{display:block;width:100%;min-height:44px;font:inherit;font-size:max(16px,1em);min-width:0;padding:8px;border:1px solid #B9C6C0;border-radius:8px;background:#fff;color:var(--n)}
+#eg30 button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--b);background:#fff;color:var(--b);cursor:pointer}
+#eg30 button.p{background:var(--b);color:#fff}#eg30 :focus-visible{outline:3px solid #D97706;outline-offset:2px}
+#eg30 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr));gap:8px;margin-top:12px}
+#eg30 .stat{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:10px;font-size:.85rem}#eg30 .stat b{display:block;font-size:1.5rem;color:var(--b)}
+#eg30 .e{color:#B42318;font-weight:600}#eg30 .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+#eg30 table{width:100%;border-collapse:collapse;font-size:.95rem}@media(max-width:480px){#eg30 table{font-size:.72rem}#eg30 .card{padding:10px}#eg30 th,#eg30 td{padding:6px 2px}}#eg30 th,#eg30 td{border-bottom:1px solid var(--l);padding:7px 4px;text-align:center}
+#eg30 caption{font-weight:700;padding:8px 0;text-align:left}#eg30 tr[aria-current]{background:var(--s);font-weight:700;box-shadow:inset 4px 0 var(--b)}
+#eg30 .m{display:block;font-size:.75rem;color:var(--b)}#eg30 [hidden]{display:none!important}
+#eg30 select#eg30-scale{font-size:max(16px,min(1em,7vw))}#eg30 .cuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr));gap:12px;margin-top:12px}#eg30-calc,#eg30-reset{margin:0 6px 8px 0}#eg30{overflow-wrap:break-word}#eg30 table{overflow-wrap:normal}#eg30-chart{max-width:100%;overflow-x:auto}
+</style>
+<div class="card">
+<div class="g">
+<label><span id="eg30-lab">Number of Correct Answers</span><input id="eg30-score" inputmode="decimal" value="30" aria-describedby="eg30-err"></label>
+<label>Grading scale<select id="eg30-scale"></select></label>
+</div>
+<div id="eg30-custombox" hidden>
+<p>Enter the minimum percentage for each grade.</p>
+<div class="cuts">
+<label>A minimum %<input id="eg30-cut-a" inputmode="decimal" value="90" aria-describedby="eg30-err"></label>
+<label>B minimum %<input id="eg30-cut-b" inputmode="decimal" value="80" aria-describedby="eg30-err"></label>
+<label>C minimum %<input id="eg30-cut-c" inputmode="decimal" value="70" aria-describedby="eg30-err"></label>
+<label>D minimum %<input id="eg30-cut-d" inputmode="decimal" value="60" aria-describedby="eg30-err"></label>
+</div>
+</div>
+<p><label><input type="checkbox" id="eg30-part"> Include Partial Credit</label></p>
+<label id="eg30-stepbox">Partial credit increment<select id="eg30-step"><option value="0.25">0.25 point</option><option value="0.5">0.5 point</option></select></label>
+<p><button type="button" class="p" id="eg30-calc">Calculate Grade</button> <button type="button" id="eg30-reset">Reset</button></p>
+<p class="e" id="eg30-err" role="alert"></p>
+<div role="status"><p id="eg30-note"></p><div class="stats" id="eg30-out"></div></div>
+<p>These scales are illustrative examples, not universal school standards. Check your syllabus.</p>
+</div>
+<div class="card">
+<h2>30 Question Grading Chart</h2>
+<div class="a"><button type="button" id="eg30-print">Print Chart</button><button type="button" id="eg30-copy">Copy Chart</button><button type="button" id="eg30-csv">Download CSV</button></div>
+<p id="eg30-msg" role="status"></p>
+<label id="eg30-fb" hidden>Select all and copy this text<textarea id="eg30-text" rows="6" readonly></textarea></label>
+<div id="eg30-chart" role="region" aria-label="Grading chart, scrollable" tabindex="0"><table><caption>30 Question Grading Chart</caption><thead><tr><th scope="col">Correct Answers</th><th scope="col">Wrong Answers</th><th scope="col">Percentage</th><th scope="col">Whole-Letter Grade</th><th scope="col">Plus/Minus Grade</th><th scope="col">7-Point Grade</th><th scope="col">Custom Grade</th></tr></thead><tbody><tr><th scope="row">30</th><td>0</td><td>100%</td><td>A</td><td>A+</td><td>A</td><td>A</td></tr><tr><th scope="row">29</th><td>1</td><td>96.67%</td><td>A</td><td>A</td><td>A</td><td>A</td></tr><tr><th scope="row">28</th><td>2</td><td>93.33%</td><td>A</td><td>A</td><td>A</td><td>A</td></tr><tr><th scope="row">27</th><td>3</td><td>90%</td><td>A</td><td>A−</td><td>B</td><td>A</td></tr><tr><th scope="row">26</th><td>4</td><td>86.67%</td><td>B</td><td>B</td><td>B</td><td>B</td></tr><tr><th scope="row">25</th><td>5</td><td>83.33%</td><td>B</td><td>B</td><td>C</td><td>B</td></tr><tr><th scope="row">24</th><td>6</td><td>80%</td><td>B</td><td>B−</td><td>C</td><td>B</td></tr><tr><th scope="row">23</th><td>7</td><td>76.67%</td><td>C</td><td>C</td><td>D</td><td>C</td></tr><tr><th scope="row">22</th><td>8</td><td>73.33%</td><td>C</td><td>C</td><td>D</td><td>C</td></tr><tr><th scope="row">21</th><td>9</td><td>70%</td><td>C</td><td>C−</td><td>D</td><td>C</td></tr><tr><th scope="row">20</th><td>10</td><td>66.67%</td><td>D</td><td>D</td><td>F</td><td>D</td></tr><tr><th scope="row">19</th><td>11</td><td>63.33%</td><td>D</td><td>D</td><td>F</td><td>D</td></tr><tr><th scope="row">18</th><td>12</td><td>60%</td><td>D</td><td>D−</td><td>F</td><td>D</td></tr><tr><th scope="row">17</th><td>13</td><td>56.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">16</th><td>14</td><td>53.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">15</th><td>15</td><td>50%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">14</th><td>16</td><td>46.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">13</th><td>17</td><td>43.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">12</th><td>18</td><td>40%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">11</th><td>19</td><td>36.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">10</th><td>20</td><td>33.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">9</th><td>21</td><td>30%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">8</th><td>22</td><td>26.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">7</th><td>23</td><td>23.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">6</th><td>24</td><td>20%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">5</th><td>25</td><td>16.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">4</th><td>26</td><td>13.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">3</th><td>27</td><td>10%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">2</th><td>28</td><td>6.67%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">1</th><td>29</td><td>3.33%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th scope="row">0</th><td>30</td><td>0%</td><td>F</td><td>F</td><td>F</td><td>F</td></tr></tbody></table></div>
+</div>
+<script>
+(function(){
+var R=document.getElementById('eg30'),$=function(i){return document.getElementById('eg30-'+i)};
+// Shared scale data: used by both the result and the chart
+var SCALES={whole:{name:'Whole-letter (example)',pass:60,cuts:[[90,'A'],[80,'B'],[70,'C'],[60,'D'],[0,'F']]},
+plus:{name:'Plus/minus (example)',pass:60,cuts:[[97,'A+'],[93,'A'],[90,'A−'],[87,'B+'],[83,'B'],[80,'B−'],[77,'C+'],[73,'C'],[70,'C−'],[67,'D+'],[63,'D'],[60,'D−'],[0,'F']]},
+seven:{name:'7-point (example)',pass:70,cuts:[[93,'A'],[85,'B'],[77,'C'],[70,'D'],[0,'F']]},
+custom:{name:'Custom',pass:60,cuts:[[90,'A'],[80,'B'],[70,'C'],[60,'D'],[0,'F']]}};
+function readCustom(){
+  var ids=['cut-a','cut-b','cut-c','cut-d'],vals=[],i,v;
+  for(i=0;i<4;i++){v=$(ids[i]).value.trim();
+    if(!/^-?(\d+(\.\d*)?|\.\d+)$/.test(v))return {error:'Enter each custom cutoff as a number from 0 to 100.'};
+    vals.push(Number(v));}
+  for(i=0;i<4;i++)if(vals[i]<0||vals[i]>100)return {error:'Custom cutoffs must be between 0 and 100.'};
+  if(!(vals[0]>vals[1]&&vals[1]>vals[2]&&vals[2]>vals[3]))return {error:'Custom cutoffs must go down from A to D, such as 90, 80, 70, 60.'};
+  return {scale:{name:'Custom',pass:vals[3],cuts:[[vals[0],'A'],[vals[1],'B'],[vals[2],'C'],[vals[3],'D'],[0,'F']]}};
+}
+function percent(score){return score*100/30}
+function grade(p,scale){return scale.cuts.filter(function(c){return p>=c[0]})[0][1]}
+function fmt(n){return String(Math.round(n*100)/100)}
+var data=[];
+function read(part,step){
+  var v=$('score').value.trim();
+  if(!v)return {error:'Enter a score from 0 to 30.'};
+  if(!/^-?(\d+(\.\d*)?|\.\d+)$/.test(v))return {error:'Enter numbers only, such as 8.'};
+  var n=Number(v);
+  if(n<0)return {error:'The score can’t be negative.'};
+  if(n>30)return {error:'The score can’t be more than 30.'};
+  // Check the typed digits, so long decimals are not silently rounded by Number()
+  var frac=(v.split('.')[1]||'').replace(/0+$/,'');
+  if((step===1?['']:step===0.5?['','5']:['','25','5','75']).indexOf(frac)<0)return {error:part?'Use steps of '+step+', such as '+(7+step)+'.':'Use a whole number, or turn on Include Partial Credit.'};
+  return {n:n};
+}
+function el(tag,text,parent){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+function update(){
+  var part=$('part').checked,step=part?Number($('step').value):1,sel=$('scale').value,custom=readCustom(),scale=sel==='custom'?(custom.scale||SCALES.custom):SCALES[sel],r=read(part,step);
+  $('stepbox').hidden=!part;
+  $('custombox').hidden=sel!=='custom';
+  ['cut-a','cut-b','cut-c','cut-d'].forEach(function(k){$(k).setAttribute('aria-invalid',sel==='custom'&&!!custom.error)});
+  if(sel==='custom'&&custom.error&&!r.error)r={error:custom.error};
+  var right=part?'Points Earned':'Correct Answers',wrong=part?'Points Deducted':'Wrong Answers';
+  $('lab').textContent=part?'Points Earned (out of 30)':'Number of Correct Answers';
+  $('err').textContent=r.error||'';$('score').setAttribute('aria-invalid',!!r.error);$('out').textContent='';$('msg').textContent='';$('fb').hidden=true;
+  if(r.error)$('note').textContent='No result until the score is valid.';
+  else{
+    var p=percent(r.n);
+    $('note').textContent='Scale: '+scale.name+'. Passing on '+(sel==='custom'?'your custom scale':'this example')+': '+scale.pass+'% or higher.';
+    [[right,fmt(r.n)],[wrong,fmt(30-r.n)],['Test Percentage',fmt(p)+'%'],['Letter Grade',grade(p,scale)],['Status',p>=scale.pass?'✓ Pass':'✗ Fail']].forEach(function(c){var d=el('div',c[0],$('out'));d.className='stat';el('b',c[1],d)});
+  }
+  $('chart').textContent='';
+  var t=el('table',undefined,$('chart'));
+  el('caption','30 Question Grading Chart'+(part?': partial credit in '+step+' steps':''),t);
+  var keys=Object.keys(SCALES);
+  var chartScales={whole:SCALES.whole,plus:SCALES.plus,seven:SCALES.seven,custom:custom.scale||(sel==='custom'?null:SCALES.custom)};
+  data=[[right,wrong,'Percentage','Whole-Letter Grade','Plus/Minus Grade','7-Point Grade','Custom Grade']];
+  var head=el('tr',undefined,el('thead',undefined,t)),body=el('tbody',undefined,t);
+  data[0].forEach(function(h,k){var th=el('th',h,head);th.scope='col';if(k>2&&keys[k-3]===sel)el('span','Selected',th).className='m'});
+  for(var i=30/step;i>=0;i--){
+    var s=i*step,q=percent(s),row=[fmt(s),fmt(30-s),fmt(q)+'%'].concat(keys.map(function(k){return chartScales[k]?grade(q,chartScales[k]):'—'}));data.push(row);
+    var tr=el('tr',undefined,body);
+    row.forEach(function(c,k){var cell=el(k?'td':'th',c,tr);if(!k)cell.scope='row'});
+    if(s===r.n){tr.setAttribute('aria-current','true');var mark=el('span','Your score',tr.firstChild);mark.className='m'}
+  }
+}
+function tsv(){return data.map(function(r){return r.join('\t')}).join('\n')}
+function csv(){return data.map(function(r){return r.map(function(c){c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n')}
+R.csv=csv;
+Object.keys(SCALES).forEach(function(k){el('option',SCALES[k].name,$('scale')).value=k});
+['score','scale','part','step','cut-a','cut-b','cut-c','cut-d'].forEach(function(k){$(k).addEventListener('input',update);$(k).addEventListener('change',update)});
+$('calc').onclick=update;
+$('reset').onclick=function(){$('score').value='30';$('scale').value='whole';$('part').checked=false;$('step').value='0.25';$('cut-a').value='90';$('cut-b').value='80';$('cut-c').value='70';$('cut-d').value='60';update()};
+$('score').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();update()}};
+$('copy').onclick=function(){
+  var text=tsv();function ok(){$('fb').hidden=true;$('msg').textContent='Chart copied.'}
+  function manual(){$('fb').hidden=false;$('text').value=text;$('text').focus();$('text').select();var done=false;try{done=document.execCommand('copy')}catch(e){}if(done)ok();else $('msg').textContent='Automatic copy failed. Copy the selected text below.'}
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,manual);else manual();
+};
+$('csv').onclick=function(){var url=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv;charset=utf-8'})),a=el('a',undefined,R);a.href=url;a.download='30-question-grading-chart.csv';a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000)};
+// Print only the chart, from a hidden frame
+$('print').onclick=function(){
+  var fr=el('iframe',undefined,document.body);fr.style.cssText='position:fixed;width:0;height:0;border:0';
+  var w=fr.contentWindow,d=fr.contentDocument;
+  el('style','body{font-family:sans-serif}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:3px;text-align:center;font-size:11px}caption{font-weight:bold;font-size:15px;padding:6px}.m{display:none}thead{display:table-header-group}tr{break-inside:avoid}',d.head);
+  d.body.appendChild(d.importNode($('chart').firstChild,true));
+  w.onafterprint=function(){fr.remove()};w.focus();w.print();
+};
+update();
+})();
+</script>
+</div>
+
+<nav class="toc" aria-label="Table of contents"><h2>Table of Contents</h2><ol><li><a href="#30-question-grading-calculator">30 Question Grading Calculator</a></li><li><a href="#30-question-grading-chart">30 Question Grading Chart</a></li><li><a href="#how-to-calculate-a-grade-on-a-30-question-test">How to Calculate a Grade on a 30-Question Test</a></li><li><a href="#what-percentage-is-each-question-worth-out-of-30">What Percentage Is Each Question Worth Out of 30?</a></li><li><a href="#30-question-grade-examples">30 Question Grade Examples</a></li><li><a href="#how-many-questions-can-you-miss-and-still-get-an-a">How Many Questions Can You Miss and Still Get an A?</a></li><li><a href="#30-question-plus-minus-grading-scale">30 Question Plus/Minus Grading Scale</a></li><li><a href="#what-is-a-7-point-grading-scale-for-30-questions">What Is a 7-Point Grading Scale for 30 Questions?</a></li><li><a href="#how-does-partial-credit-work-on-a-30-question-test">How Does Partial Credit Work on a 30-Question Test?</a></li><li><a href="#how-to-use-the-30-question-grading-calculator">How to Use the 30 Question Grading Calculator</a></li><li><a href="#frequently-asked-questions">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav><h2 id="30-question-grading-calculator"><strong>30 Question Grading Calculator</strong></h2><p>Enter the number of correct answers out of 30 and select the <a href="/grading-scale-calculator/">grading scale</a> that matches your course. The calculator supports whole-letter, plus/minus, 7-point, and custom grading scales.</p><p>Your results include:</p><ul><li><strong>Correct Answers:</strong> Questions answered correctly.</li><li><strong>Wrong Answers:</strong> Questions answered incorrectly.</li><li><strong>Test Percentage:</strong> Your score as a percentage out of 100.</li><li><strong>Letter Grade:</strong> Your grade based on the selected grading scale.</li><li><strong>Status:</strong> Whether your score meets the calculator&#x27;s passing threshold.</li></ul><p>If your teacher awards partial credit, enable the half-point option before calculating your grade.</p><p>You can also print the grading chart, copy its contents, or download it as a CSV file for use in a spreadsheet.</p><p><em>Grading boundaries vary between schools and teachers. Select the scale that matches your course requirements rather than assuming one system applies everywhere.</em></p><h2 id="30-question-grading-chart"><strong>30 Question Grading Chart</strong></h2><p>The following chart uses a common whole-letter grading scale:</p><div class="table-wrap"><table><tr><th>Letter Grade</th><th>Percentage Range</th></tr><tr><td>A</td><td>90–100%</td></tr><tr><td>B</td><td>80–89.99%</td></tr><tr><td>C</td><td>70–79.99%</td></tr><tr><td>D</td><td>60–69.99%</td></tr><tr><td>F</td><td>Below 60%</td></tr></table></div><p>It assumes all 30 questions have equal value. Find your number of correct answers to see the corresponding wrong answers, percentage, and letter grade.</p><div class="table-wrap"><table><tr><th>Correct Answers</th><th>Wrong Answers</th><th>Percentage</th><th>Letter Grade</th></tr><tr><td>30</td><td>0</td><td>100.00%</td><td>A</td></tr><tr><td>29</td><td>1</td><td>96.67%</td><td>A</td></tr><tr><td>28</td><td>2</td><td>93.33%</td><td>A</td></tr><tr><td>27</td><td>3</td><td>90.00%</td><td>A</td></tr><tr><td>26</td><td>4</td><td>86.67%</td><td>B</td></tr><tr><td>25</td><td>5</td><td>83.33%</td><td>B</td></tr><tr><td>24</td><td>6</td><td>80.00%</td><td>B</td></tr><tr><td>23</td><td>7</td><td>76.67%</td><td>C</td></tr><tr><td>22</td><td>8</td><td>73.33%</td><td>C</td></tr><tr><td>21</td><td>9</td><td>70.00%</td><td>C</td></tr><tr><td>20</td><td>10</td><td>66.67%</td><td>D</td></tr><tr><td>19</td><td>11</td><td>63.33%</td><td>D</td></tr><tr><td>18</td><td>12</td><td>60.00%</td><td>D</td></tr><tr><td>17</td><td>13</td><td>56.67%</td><td>F</td></tr><tr><td>16</td><td>14</td><td>53.33%</td><td>F</td></tr><tr><td>15</td><td>15</td><td>50.00%</td><td>F</td></tr><tr><td>14</td><td>16</td><td>46.67%</td><td>F</td></tr><tr><td>13</td><td>17</td><td>43.33%</td><td>F</td></tr><tr><td>12</td><td>18</td><td>40.00%</td><td>F</td></tr><tr><td>11</td><td>19</td><td>36.67%</td><td>F</td></tr><tr><td>10</td><td>20</td><td>33.33%</td><td>F</td></tr><tr><td>9</td><td>21</td><td>30.00%</td><td>F</td></tr><tr><td>8</td><td>22</td><td>26.67%</td><td>F</td></tr><tr><td>7</td><td>23</td><td>23.33%</td><td>F</td></tr><tr><td>6</td><td>24</td><td>20.00%</td><td>F</td></tr><tr><td>5</td><td>25</td><td>16.67%</td><td>F</td></tr><tr><td>4</td><td>26</td><td>13.33%</td><td>F</td></tr><tr><td>3</td><td>27</td><td>10.00%</td><td>F</td></tr><tr><td>2</td><td>28</td><td>6.67%</td><td>F</td></tr><tr><td>1</td><td>29</td><td>3.33%</td><td>F</td></tr><tr><td>0</td><td>30</td><td>0.00%</td><td>F</td></tr></table></div><p><em>This is an example grading chart, not a universal school grading policy. Your actual letter grade depends on the percentage boundaries used by your teacher or institution.</em></p><h2 id="how-to-calculate-a-grade-on-a-30-question-test"><strong>How to Calculate a Grade on a 30-Question Test</strong></h2><p>To calculate your grade, divide your correct answers by the total number of questions and multiply by 100.</p><p><strong>Formula:</strong></p><p class="formula">Percentage = (Correct Answers ÷ Total Questions) × 100</p><p>For a 30-question test, the calculation becomes:</p><p class="formula">Percentage = (Correct Answers ÷ 30) × 100</p><p><strong>Example: 24 correct answers</strong></p><ul><li>Divide 24 by 30: (24 ÷ 30 = 0.80).</li><li>Multiply by 100: (0.80 × 100 = 80%).</li><li>Compare the result with your grading scale.</li></ul><p>Your score is <strong>80%</strong>, which is a B on the example whole-letter scale.</p><p>The calculator performs this calculation automatically. It uses the underlying percentage to determine your grade rather than relying on a rounded display value.</p><h2 id="what-percentage-is-each-question-worth-out-of-30"><strong>What Percentage Is Each Question Worth Out of 30?</strong></h2><p>Each equally weighted question is worth approximately <strong>3.33%</strong> of the total test score.</p><p>The calculation is:</p><p class="formula">100 ÷ 30 = 3.3333…%</p><p>The percentage is a repeating decimal, so it is generally displayed rounded to two decimal places.</p><p>For example:</p><div class="table-wrap"><table><tr><th>Correct Answers</th><th>Percentage</th></tr><tr><td>30</td><td>100.00%</td></tr><tr><td>29</td><td>96.67%</td></tr><tr><td>28</td><td>93.33%</td></tr><tr><td>27</td><td>90.00%</td></tr><tr><td>26</td><td>86.67%</td></tr><tr><td>25</td><td>83.33%</td></tr><tr><td>24</td><td>80.00%</td></tr><tr><td>21</td><td>70.00%</td></tr><tr><td>18</td><td>60.00%</td></tr></table></div><p>Every additional correct answer increases your score by approximately 3.33 percentage points. This calculation assumes that all questions carry equal marks.</p><h2 id="30-question-grade-examples"><strong>30 Question Grade Examples</strong></h2><p>These examples show how common scores translate into percentages and letter grades using the example whole-letter scale.</p><div class="table-wrap"><table><tr><th>Test Score</th><th>Wrong Answers</th><th>Percentage</th><th>Grade</th></tr><tr><td>30/30</td><td>0</td><td>100.00%</td><td>A</td></tr><tr><td>29/30</td><td>1</td><td>96.67%</td><td>A</td></tr><tr><td>28/30</td><td>2</td><td>93.33%</td><td>A</td></tr><tr><td>27/30</td><td>3</td><td>90.00%</td><td>A</td></tr><tr><td>26/30</td><td>4</td><td>86.67%</td><td>B</td></tr><tr><td>25/30</td><td>5</td><td>83.33%</td><td>B</td></tr><tr><td>24/30</td><td>6</td><td>80.00%</td><td>B</td></tr><tr><td>20/30</td><td>10</td><td>66.67%</td><td>D</td></tr><tr><td>18/30</td><td>12</td><td>60.00%</td><td>D</td></tr></table></div><p>For instance, 29 correct answers produce an A on this scale, while 20 correct answers produce a D. The same calculation applies to every score; only the grading boundary determines the letter grade.</p><h2 id="how-many-questions-can-you-miss-and-still-get-an-a"><strong>How Many Questions Can You Miss and Still Get an A?</strong></h2><p>On the example whole-letter scale, an A starts at 90%. You can therefore miss <strong>up to 3 questions</strong> on a 30-question test and still earn an A.</p><div class="table-wrap"><table><tr><th>Correct Answers</th><th>Wrong Answers</th><th>Percentage</th><th>Grade</th></tr><tr><td>30</td><td>0</td><td>100.00%</td><td>A</td></tr><tr><td>29</td><td>1</td><td>96.67%</td><td>A</td></tr><tr><td>28</td><td>2</td><td>93.33%</td><td>A</td></tr><tr><td>27</td><td>3</td><td>90.00%</td><td>A</td></tr><tr><td>26</td><td>4</td><td>86.67%</td><td>B</td></tr></table></div><p>Missing four questions lowers your score to 86.67%, which falls below the 90% A threshold.</p><p>If your teacher requires 93% or another percentage for an A, the maximum number of missed questions will be different.</p><h2 id="30-question-plus-minus-grading-scale"><strong>30 Question Plus/Minus Grading Scale</strong></h2><p>A plus/minus grading scale divides traditional letter grades into smaller percentage ranges. It can distinguish between an A+, A, and A−, for example, instead of assigning the same letter to every score within the A range.</p><p>The following is an example plus/minus scale:</p><div class="table-wrap"><table><tr><th>Letter Grade</th><th>Minimum Percentage</th></tr><tr><td>A+</td><td>97%</td></tr><tr><td>A</td><td>93%</td></tr><tr><td>A−</td><td>90%</td></tr><tr><td>B+</td><td>87%</td></tr><tr><td>B</td><td>83%</td></tr><tr><td>B−</td><td>80%</td></tr><tr><td>C+</td><td>77%</td></tr><tr><td>C</td><td>73%</td></tr><tr><td>C−</td><td>70%</td></tr><tr><td>D+</td><td>67%</td></tr><tr><td>D</td><td>63%</td></tr><tr><td>D−</td><td>60%</td></tr><tr><td>F</td><td>Below 60%</td></tr></table></div><p>Not every grade in this scale is necessarily achievable with whole-number answers because each question represents approximately 3.33%.</p><p>For example, 26 correct answers equal 86.67%. This is below the 87% B+ threshold, so the result is a B.</p><p>The calculator applies the selected plus/minus boundaries to your score. Check your course requirements if your teacher uses a different scale.</p><h2 id="what-is-a-7-point-grading-scale-for-30-questions"><strong>What Is a 7-Point Grading Scale for 30 Questions?</strong></h2><p>A 7-point grading scale uses percentage intervals that differ from the common whole-letter and plus/minus systems.</p><p>One example uses these minimum thresholds:</p><div class="table-wrap"><table><tr><th>Letter Grade</th><th>Minimum Percentage</th></tr><tr><td>A</td><td>93%</td></tr><tr><td>B</td><td>85%</td></tr><tr><td>C</td><td>77%</td></tr><tr><td>D</td><td>70%</td></tr><tr><td>F</td><td>Below 70%</td></tr></table></div><p>For example, 26 correct answers equal 86.67%, which earns a B on this scale. A score of 28 correct answers equals 93.33%, which earns an A.</p><p>These boundaries are examples. Use the 7-point option in the calculator when its thresholds match your teacher&#x27;s grading policy.</p><h2 id="how-does-partial-credit-work-on-a-30-question-test"><strong>How Does Partial Credit Work on a 30-Question Test?</strong></h2><p>Partial credit allows you to receive some marks for an answer that is partly correct instead of receiving either full credit or zero.</p><p>For example, if a teacher awards half a point for a partially correct answer, you might earn 28.5 points out of 30.</p><p class="formula">(28.5 ÷ 30) × 100 = 95%</p><p>Your score is <strong>95%</strong>.</p><p>The calculator supports half-point scores when its partial-credit option is enabled. You can therefore calculate scores such as 28.5 or 29.5 out of 30.</p><p>Only use half-point scoring when your teacher allows partial credit. If questions are marked strictly correct or incorrect, use whole-number answers.</p><h2 id="how-to-use-the-30-question-grading-calculator"><strong>How to Use the 30 Question Grading Calculator</strong></h2><p>Follow these steps to calculate your test grade:</p><ol><li><strong>Enter correct answers:</strong> Type the number of questions you answered correctly out of 30.</li><li><strong>Select a grading scale:</strong> Choose whole-letter, plus/minus, 7-point, or custom grading.</li><li><strong>Enable partial credit if needed:</strong> Turn on the half-point option if your teacher awards half points.</li><li><strong>Calculate your grade:</strong> Select the Calculate button to view your result.</li><li><strong>Review your results:</strong> Check your correct answers, wrong answers, percentage, letter grade, and status.</li></ol><p>After calculating your grade, use the chart controls to save or share your results:</p><ul><li><strong>Print Chart:</strong> Print a copy of the grading chart.</li><li><strong>Copy Chart:</strong> Copy the chart data.</li><li><strong>Download CSV:</strong> Save the chart in a spreadsheet-compatible format.</li></ul><p>These options are useful when you need a reusable grading reference for classroom activities, test preparation, or score checking.</p><h2 id="frequently-asked-questions"><strong>Frequently Asked Questions</strong></h2><details class="faq-item"><summary><h3 id="1-how-many-correct-answers-do-you-need-to-pass-a-30-question-test"><strong>1- How many correct answers do you need to pass a 30-question test?</strong></h3></summary><div class="body"><p>If your passing threshold is 60%, you need at least <strong>18 correct answers out of 30</strong>. This means you can miss up to 12 questions and still reach 60%.</p><p>If your school requires 70% to pass, you need 21 correct answers. The required score depends on your course&#x27;s passing policy.</p></div></details><details class="faq-item"><summary><h3 id="2-is-70-a-passing-grade-on-a-30-question-test"><strong>2. Is 70% a passing grade on a 30-question test?</strong></h3></summary><div class="body"><p>Yes, if your school considers 70% a passing score. A result of 70% means you answered 21 questions correctly and missed 9.</p><p>Some schools use a different passing threshold, so check your course grading policy.</p></div></details><details class="faq-item"><summary><h3 id="3-does-every-question-count-equally-on-a-30-question-test"><strong>3. Does every question count equally on a 30-question test?</strong></h3></summary><div class="body"><p>Not necessarily. This chart assumes all 30 questions have equal value.</p><p>If some questions carry more marks than others, counting correct answers alone will not give you an accurate percentage. Calculate the <a href="/points-based-grade-calculator/">total points earned</a> and divide them by the total possible points instead.</p></div></details><details class="faq-item"><summary><h3 id="4-can-i-use-a-30-question-grading-chart-for-a-different-test-length"><strong>4. Can I use a 30-question grading chart for a different test length?</strong></h3></summary><div class="body"><p>A 30-question chart is designed for tests containing 30 equally weighted questions. For a test with a different number of questions, use a <a href="/printable-grading-chart/">chart or calculator</a> that matches the total.</p></div></details><details class="faq-item"><summary><h3 id="5-can-i-use-a-custom-grading-scale"><strong>5. Can I use a custom grading scale?</strong></h3></summary><div class="body"><p>Yes. The calculator includes a custom grading-scale option. You can use it to apply the percentage boundaries specified by your teacher or school.</p></div></details><details class="faq-item"><summary><h3 id="6-are-these-grading-percentages-used-by-every-school"><strong>6. Are these grading percentages used by every school?</strong></h3></summary><div class="body"><p>No. Schools, colleges, and individual teachers may use different grading policies. Some use whole-letter grades, while others use plus/minus, 7-point, or custom scales.</p><p>The examples in this article are reference systems. Your syllabus or teacher&#x27;s instructions determine your actual letter grade.</p></div></details><h2 id="conclusion"><strong>Conclusion</strong></h2><p>A 30-question grading scale makes it easier to understand how correct and incorrect answers affect your test score. When every question has equal value, each correct answer adds approximately 3.33 percentage points to your result.</p><p>Use the 30 Question Grading Calculator to check your percentage and letter grade, compare different grading scales, and account for half-point scores when partial credit is allowed. For an accurate result, always select the grading scale used by your teacher or school.</p></article></main>
+<footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark" aria-hidden="true">E=</span><span>easygraderr</span></div>
+        <p>Free Easy Grader, grading chart and Bulk Checker for teachers, students, tutors and parents. Everything free. No account. Your school grading scale always wins if it differs.</p>
+        <p style="margin-top:8px"><a class="email-link" href="mailto:info@easygraderr.com">info@easygraderr.com</a></p>
+      </div>
+      <nav aria-label="Tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/">Easy Grader</a></li>
+          <li><a href="/final-grade-calculator/">Final Grade Calculator</a></li>
+          <li><a href="/average-grade-calculator/">Average Grade Calculator</a></li>
+          <li><a href="/college-grade-calculator/">College Grade Calculator</a></li>
+          <li><a href="/weighted-grade-calculator/">Weighted Grade Calculator</a></li>
+          <li><a href="/gpa-calculator/">GPA Calculator</a></li>
+          <li><a href="/grade-curve-calculator/">Grade Curve Calculator</a></li>
+          <li><a href="/grading-scale-calculator/">Grading Scale Calculator</a></li>
+          <li><a href="/extra-credit-grade-calculator/">Extra Credit Grade Calculator</a></li>
+          <li><a href="/points-based-grade-calculator/">Points Based Grade Calculator</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Grading Charts">
+        <h2>Grading Charts</h2>
+        <ul>
+          <li><a href="/printable-grading-chart/">Printable Grading Chart</a></li>
+          <li><a href="/10-question-grading-scale/">10 Question Grading Scale</a></li>
+          <li><a href="/20-question-grading-scale/">20 Question Grading Scale</a></li>
+          <li><a href="/25-question-grading-scale/">25 Question Grading Scale</a></li>
+          <li><a href="/30-question-grading-scale/" aria-current="page">30 Question Grading Scale</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Blog">
+        <h2>Blog</h2>
+        <ul>
+          <li><a href="/blog/how-does-extra-credit-work/">How Does Extra Credit Work?</a></li>
+          <li><a href="/blog/how-to-calculate-final-exam-grade/">How to Calculate Final Exam Grade</a></li>
+          <li><a href="/blog/how-to-calculate-semester-grades/">How to Calculate Semester Grades</a></li>
+          <li><a href="/blog/how-to-calculate-weighted-grades/">How to Calculate Weighted Grades</a></li>
+          <li><a href="/blog/letter-grade-scale/">Letter Grade Scale</a></li>
+          <li><a href="/blog/how-to-calculate-grades/">How to Calculate Grades</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Follow EasyGraderr">
+        <h2>Follow</h2>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Easygraderr/61597730275213/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Facebook"><span class="social-icon" aria-hidden="true">f</span>Facebook</a>
+          <a href="https://www.pinterest.com/easygraderr/" target="_blank" rel="noopener noreferrer" aria-label="EasyGraderr on Pinterest"><span class="social-icon" aria-hidden="true">P</span>Pinterest</a>
+        </div>
+      </nav>
+      </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var menus=Array.prototype.slice.call(document.querySelectorAll('.tools-menu')).map(function(wrap){
+    return {wrap:wrap,button:wrap.querySelector('.tools-button'),menu:wrap.querySelector('.tools-dropdown')};
+  }).filter(function(m){return m.button&&m.menu;});
+  function setOpen(m,open){m.button.setAttribute('aria-expanded',open?'true':'false');m.menu.hidden=!open;}
+  function isOpen(m){return m.button.getAttribute('aria-expanded')==='true';}
+  function closeOthers(keep){menus.forEach(function(m){if(m!==keep)setOpen(m,false);});}
+  menus.forEach(function(m){
+    var links=Array.prototype.slice.call(m.menu.querySelectorAll('a'));
+    m.button.addEventListener('click',function(){var o=!isOpen(m);closeOthers(m);setOpen(m,o);});
+    m.button.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();closeOthers(m);setOpen(m,true);(e.key==='ArrowDown'?links[0]:links[links.length-1]).focus();}
+      else if(e.key==='Escape'&&isOpen(m)){e.preventDefault();setOpen(m,false);}
+    });
+    m.menu.addEventListener('keydown',function(e){
+      var i=links.indexOf(document.activeElement);
+      if(e.key==='Escape'){e.preventDefault();setOpen(m,false);m.button.focus();}
+      else if(e.key==='ArrowDown'){e.preventDefault();links[(i+1)%links.length].focus();}
+      else if(e.key==='ArrowUp'){e.preventDefault();links[(i-1+links.length)%links.length].focus();}
+      else if(e.key==='Home'){e.preventDefault();links[0].focus();}
+      else if(e.key==='End'){e.preventDefault();links[links.length-1].focus();}
+      else if(e.key==='Tab'){setOpen(m,false);}
+    });
+  });
+  document.addEventListener('click',function(e){menus.forEach(function(m){if(isOpen(m)&&!m.wrap.contains(e.target))setOpen(m,false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menus.forEach(function(m){if(isOpen(m)){setOpen(m,false);m.button.focus();}});});
+})();
+</script>
+</body>
+</html>
