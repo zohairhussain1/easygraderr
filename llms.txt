@@ -19,6 +19,7 @@
 - [25 Question Grading Scale](https://easygraderr.com/25-question-grading-scale/): Grade chart for a 25-question test.
 - [Points Based Grade Calculator](https://easygraderr.com/points-based-grade-calculator/): Calculate a course grade from total earned and possible points.
 - [30 Question Grading Scale](https://easygraderr.com/30-question-grading-scale/): Grade chart for a 30-question test.
+- [40 Question Grading Scale](https://easygraderr.com/40-question-grading-scale/): Grade chart for a 40-question test.
 
 ## Blog
 
